@@ -199,7 +199,8 @@ Update this section at the end of every session. Treat this as the source of tru
 
 ### ⏳ To ship / verify (the remaining work)
 - [x] **Applied `0005_clear_votes_on_new_game.sql` to the live project** (2026-09-16) — fixes the vote-lock bug (a previous game's votes were read as the new game's, disabling every player's vote button so the host had to skip). Also cleans up rows already on file, which unblocks any room stuck on the voting screen
-- [ ] **Apply SQL migrations to Supabase** in order: `0001 → 0002 → 0003 → 0004 → 0005`. `0002` rewrites RLS + column grants — review against the existing dashboard config first
+- [x] **Applied `0006_atomic_role_assignment.sql` to the live project** (2026-12-12) — `start_game` / `next_round` assign the spy in the same `UPDATE` that resets every player, so no realtime event singles out the spy's row
+- [ ] **Apply SQL migrations to Supabase** in order: `0001 → 0002 → 0003 → 0004 → 0005 → 0006`. `0002` rewrites RLS + column grants — review against the existing dashboard config first
 - [ ] **Verify realtime column secrecy** — a `players` subscription must NOT deliver `is_spy` (see `supabase/README.md`); this is the linchpin of the anti-cheat model
 - [ ] End-to-end multiplayer playtest: create → join → start → reveal → accuse → vote → results → play again (plus host-leaves promotion + refresh reconnect)
 - [ ] Commit + push `feat/play-and-join-pages`; open PR
