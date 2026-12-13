@@ -85,6 +85,16 @@ test setup is wanted, ask before adding one (it would be a new dependency).
 Env vars (local `.env`, git-ignored; also set on Vercel): `VITE_SUPABASE_URL`,
 `VITE_SUPABASE_ANON_KEY`. Commit a `.env.example` with blank values only.
 
+### Releases & version numbers
+
+The footer shows `v<version> · <commit>`. The version comes from `package.json`. The commit is
+Vercel's `VERCEL_GIT_COMMIT_SHA`, baked in at build time by `vite.config.js`, so it changes on
+every deploy even if the version doesn't.
+
+Every `dev` → `main` release bumps the version first, on `dev`:
+`npm version <patch|minor> --no-git-tag-version`. Use `patch` for bug-fix-only releases and
+`minor` when players get new behaviour. This updates `package.json` and `package-lock.json`.
+
 ---
 
 ## Hard Rules
