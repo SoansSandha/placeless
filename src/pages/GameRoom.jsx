@@ -86,13 +86,13 @@ export default function GameRoom() {
 
         {!loading && !closed && (
           <>
+            {phase === 'lobby' && <Lobby game={game} />}
             {phase === 'playing' && <Playing game={game} />}
-            {/* The lobby, the vote and the result keep their current look inside the
-                frame until their own tasks (3.2, 3.6, 3.7) rebuild them. */}
-            {phase !== 'playing' && (
+            {/* The vote and the result keep their current look inside the frame until
+                their own tasks (3.6, 3.7) rebuild them. */}
+            {(phase === 'voting' || phase === 'ended') && (
               <RoomFrame game={game}>
                 <div className="px-6 pt-3 min-[760px]:px-0 min-[760px]:pt-10">
-                  {phase === 'lobby' && <Lobby game={game} />}
                   {phase === 'voting' && <Voting game={game} />}
                   {phase === 'ended' && <Results game={game} />}
                 </div>

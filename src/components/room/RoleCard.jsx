@@ -9,14 +9,6 @@ const CLICK_SHOW_MS = 4000;
 // that press. Only a click with no press around it is a screen reader's.
 const PRESS_CLICK_WINDOW_MS = 700;
 
-// The ticket number printed on the stub. It comes from the player's public row id, so
-// it's the same all game and says nothing about the role.
-function serialFor(rowId) {
-  if (!rowId) return null;
-  const number = parseInt(rowId.replace(/-/g, '').slice(0, 8), 16) % 1_000_000;
-  return String(number).padStart(6, '0');
-}
-
 // What the field holds. The Spy's stub differs from everyone else's only in these
 // words (DESIGN.md, the No Tell Rule).
 function describeSecret(me) {
@@ -143,7 +135,7 @@ export function RoleCard({ me, className = '' }) {
   const coverPlace = open ? '-translate-y-[104%] motion-reduce:translate-y-0 motion-reduce:opacity-0' : '';
 
   return (
-    <Stub labelledBy={labelId} name={me?.username} serial={serialFor(me?.id)} className={className}>
+    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id} className={className}>
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Your location
       </p>

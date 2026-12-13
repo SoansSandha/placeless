@@ -341,7 +341,9 @@ site, entry flow, How to Play and the full game room are all live.
 **Database:** migrations `0001`–`0008` are all on the production Supabase project. `0005`–`0008`
 were applied on 2026-09-16, 2026-12-12 (`0006`, `0007`) and 2026-12-13; the live game runs on
 the schema and RPCs that `0001`–`0004` create. A second project, `placeless-dev`, was built
-from `0001`–`0008` on 2026-12-13 for local testing; the maintainer's local `.env` points at it.
+from `0001`–`0008` on 2026-12-13 for local testing, and `0009` (secret votes) ran there the
+same day; the maintainer's local `.env` points at it. The `redesign` client needs `0009`, so
+it must run on production before that client ships.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live

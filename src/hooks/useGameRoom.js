@@ -34,7 +34,9 @@ export function useGameRoom(code) {
   const [room, setRoom] = useState(null);
   const [players, setPlayers] = useState([]);
   const [me, setMe] = useState(null); // { id, username, is_host, is_ready, is_spy, location }
-  const [votes, setVotes] = useState([]);
+  // Who you voted for this round, or null. Nobody else's vote is readable while a
+  // vote is open (0009); the room carries only the count, as rooms_public.votes_cast.
+  const [myVote, setMyVote] = useState(null);
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -70,11 +72,13 @@ export function useGameRoom(code) {
     return mine;
   }, [playerUuid, roomCode]);
 
-  const fetchVotes = useCallback(async () => {
-    const { data, error } = await supabase.from('votes').select('*').eq('room_code', roomCode);
-    if (error) { console.error('fetchVotes', error); return; }
-    setVotes(data || []);
-  }, [roomCode]);
+  const fetchMyVote = useCallback(async () => {
+    const { data, error } = await supabase.rpc('get_my_vote', {
+      p_player_uuid: playerUuid, p_room_code: roomCode,
+    });
+    if (error) { console.error('fetchMyVote', error); return; }
+    setMyVote(data ?? null);
+  }, [playerUuid, roomCode]);
 
   const fetchResults = useCallback(async () => {
     const { data, error } = await supabase.rpc('get_results', { p_room_code: roomCode });
@@ -101,12 +105,12 @@ export function useGameRoom(code) {
       }
       await fetchPlayers();
       // if we reconnected mid-vote / after the round, load that phase's data too
-      if (r.status === 'voting') await fetchVotes();
+      if (r.status === 'voting') await fetchMyVote();
       if (r.status === 'ended') await fetchResults();
       if (active) setLoading(false);
     })();
     return () => { active = false; };
-  }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults, navigate]);
+  }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchMyVote, fetchResults, navigate]);
 
   // --- full re-sync ------------------------------------------------------------
   // Realtime events can be missed: a backgrounded tab or a dropped socket misses
@@ -118,11 +122,13 @@ export function useGameRoom(code) {
     if (!r) return; // fetch failed, or the room is gone (the page shows it closed)
     // drop a finished round's results so they can't flash up when the next round ends
     if (r.status !== 'ended') setResults(null);
+    // a vote from an earlier round is not this round's pick
+    if (r.status !== 'voting') setMyVote(null);
     const reads = [fetchMe(), fetchPlayers()];
-    if (r.status === 'voting') reads.push(fetchVotes());
+    if (r.status === 'voting') reads.push(fetchMyVote());
     if (r.status === 'ended') reads.push(fetchResults());
     await Promise.all(reads);
-  }, [fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults]);
+  }, [fetchRoom, fetchMe, fetchPlayers, fetchMyVote, fetchResults]);
 
   const refetchTimer = useRef(null);
   const scheduleRefetch = useCallback(() => {
@@ -138,6 +144,9 @@ export function useGameRoom(code) {
   }, []);
 
   // --- realtime: any change to this room is a signal to re-sync ---------------
+  // Not the votes table: players can't read it (0009), and a binding to a table
+  // you can't read leaves the whole channel joined but silent. A vote still
+  // arrives: cast_vote touches the room row, and rooms_public carries the count.
   useEffect(() => {
     // removeChannel reports CLOSED on the way out; that's us leaving, not a drop.
     let active = true;
@@ -154,9 +163,6 @@ export function useGameRoom(code) {
         scheduleRefetch)
       .on('postgres_changes',
         { event: '*', schema: 'public', table: 'players', filter: `room_code=eq.${roomCode}` },
-        scheduleRefetch)
-      .on('postgres_changes',
-        { event: '*', schema: 'public', table: 'votes', filter: `room_code=eq.${roomCode}` },
         scheduleRefetch)
       // SUBSCRIBED fires on the first join and again after every automatic rejoin,
       // so this catches up on whatever changed while the socket was down (and in
@@ -320,7 +326,7 @@ export function useGameRoom(code) {
   const phase = room ? room.status : null; // lobby | playing | voting | ended
 
   return {
-    roomCode, room, players, me, votes, results, phase,
+    roomCode, room, players, me, myVote, results, phase,
     loading, notFound, clockOffset, connection,
     actionError: actionError && actionError.phase === phaseKey ? actionError.message : null,
     setTimer, setRounds, startGame, nextRound, callVote, promoteToHost, castVote,

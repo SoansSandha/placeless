@@ -5,7 +5,17 @@
 // the edges.
 //
 // `className` places it (margins, width); the stub itself decides how it looks.
-export function Stub({ labelledBy, name, serial, className = '', children }) {
+
+// The ticket number in the stub's foot: six digits from the player's public row id,
+// so it stays the same all game and reveals nothing.
+function serialFor(rowId) {
+  if (!rowId) return null;
+  const number = parseInt(rowId.replace(/-/g, '').slice(0, 8), 16) % 1_000_000;
+  return String(number).padStart(6, '0');
+}
+
+export function Stub({ labelledBy, name, playerId, className = '', children }) {
+  const serial = serialFor(playerId);
   return (
     // A mask clips box-shadow, so the notched stub casts its shadow from this wrapper.
     <section

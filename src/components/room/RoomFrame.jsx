@@ -48,7 +48,13 @@ export function RoomFrame({ game, notice, status, actions, stub, children }) {
       </div>
 
       {status && (
-        <div className="px-5 pb-4 min-[760px]:px-0 min-[760px]:pt-6 min-[760px]:pb-0 min-[760px]:[grid-area:status]">
+        // From 760px the actions sit between the status and the board; without them the
+        // status keeps that gap itself.
+        <div
+          className={`px-5 pb-4 min-[760px]:px-0 min-[760px]:pt-6 min-[760px]:[grid-area:status] ${
+            actions ? 'min-[760px]:pb-0' : 'min-[760px]:pb-6'
+          }`}
+        >
           {status}
         </div>
       )}

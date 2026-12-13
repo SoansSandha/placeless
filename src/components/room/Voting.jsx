@@ -19,23 +19,24 @@ function useAwayGraceOver(votingStartedAt, offsetMs) {
 }
 
 export function Voting({ game }) {
-  const { players, me, votes, room, castVote, skipVote, clockOffset } = game;
+  const { players, me, myVote, room, castVote, skipVote, clockOffset } = game;
   // Optimistic pick: marks the row and locks the list while the vote round-trips,
   // so a fast double-tap can't look like a changed vote (the server only honours
   // the first anyway).
   const [pickedId, setPickedId] = useState(null);
 
-  // only count votes from the current round (supports "Play Again")
-  const roundVotes = votes.filter((v) => v.round === room.current_round);
   // Once my vote is stored, that's the truth; until then, the optimistic pick.
-  const selectedId = roundVotes.find((v) => v.voter_id === me?.id)?.accused_id ?? pickedId;
+  const selectedId = myVote ?? pickedId;
+  // Only the count is readable while the vote is open (0009), not who voted.
+  const votesCast = room.votes_cast ?? 0;
   const locked = selectedId !== null;
 
   // who the vote is still waiting for: everyone, minus away players once the
-  // grace period is over (anyone who already voted always counts)
+  // grace period is over. The server also counts an away player who already
+  // voted; who voted isn't readable any more, so the count is at least votesCast.
   const graceOver = useAwayGraceOver(room.voting_started_at, clockOffset);
-  const votedIds = new Set(roundVotes.map((v) => v.voter_id));
-  const expected = players.filter((p) => votedIds.has(p.id) || !p.is_away || !graceOver).length;
+  const present = players.filter((p) => !p.is_away || !graceOver).length;
+  const expected = Math.max(present, votesCast);
 
   // No per-player tallies while the vote is open: seeing where votes land would
   // let later voters pile on. Only the number of votes cast is shown.
@@ -53,7 +54,7 @@ export function Voting({ game }) {
         <p className="text-[#64748d] dark:text-[#8b95b8] font-medium mt-2">
           {locked ? 'Vote locked in. Waiting for everyone… ' : 'Tap the player you suspect. '}
           <span className="tnum font-bold text-[#533afd] dark:text-[#b9b9f9]">
-            {roundVotes.length} of {expected} voted
+            {votesCast} of {expected} voted
           </span>
         </p>
       </div>
