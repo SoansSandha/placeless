@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T20:14:22.826Z",
+  "title": "Design System: Placeless",
+  "extensions": {
+    "colorMeta": {
+      "coral": {
+        "role": "primary",
+        "displayName": "Coral ticket stock",
+        "canonical": "#ff6b4a",
+        "tonalRamp": [
+          "#200000",
+          "#4a0700",
+          "#7a1801",
+          "#ac2c0a",
+          "#d45235",
+          "#ed836b",
+          "#ffb29e",
+          "#ffe0d2"
+        ]
+      },
+      "coral-hatch": {
+        "role": "primary",
+        "displayName": "Coral hatch",
+        "canonical": "#e5543a",
+        "tonalRamp": [
+          "#200000",
+          "#4a0700",
+          "#791907",
+          "#ac2c15",
+          "#d4523b",
+          "#ec836e",
+          "#ffb1a0",
+          "#ffe0d3"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Yellow stub",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "#150800",
+          "#372000",
+          "#5d3b00",
+          "#855800",
+          "#a87a00",
+          "#c59f48",
+          "#e2c689",
+          "#ffedc5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy ink",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink hover",
+        "canonical": "#26306a",
+        "tonalRamp": [
+          "#070a1a",
+          "#1c233f",
+          "#353f69",
+          "#4f5d95",
+          "#6f7fba",
+          "#95a3d4",
+          "#bdc8ed",
+          "#e6eeff"
+        ]
+      },
+      "ink-on-stock": {
+        "role": "neutral",
+        "displayName": "Ink on stock",
+        "canonical": "#3a1f2a",
+        "tonalRamp": [
+          "#11080c",
+          "#2f2026",
+          "#503b43",
+          "#755863",
+          "#977984",
+          "#b79da6",
+          "#d7c3ca",
+          "#f8eaef"
+        ]
+      },
+      "quiet-on-ink": {
+        "role": "neutral",
+        "displayName": "Quiet on ink",
+        "canonical": "#a9b1e0",
+        "tonalRamp": [
+          "#090a15",
+          "#212337",
+          "#3b405c",
+          "#585e84",
+          "#797fa7",
+          "#9da3c4",
+          "#c3c8e1",
+          "#eaedff"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder",
+        "canonical": "#5b6488",
+        "tonalRamp": [
+          "#080b14",
+          "#202434",
+          "#3b4159",
+          "#575f80",
+          "#7881a3",
+          "#9ca4c0",
+          "#c2c8de",
+          "#eaeefd"
+        ]
+      },
+      "counter": {
+        "role": "neutral",
+        "displayName": "Counter (night)",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "on-counter": {
+        "role": "neutral",
+        "displayName": "Text on the counter (night)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "row": {
+        "role": "neutral",
+        "displayName": "Row (night)",
+        "canonical": "#222c5e",
+        "tonalRamp": [
+          "#070a18",
+          "#1d233c",
+          "#364064",
+          "#515e90",
+          "#717fb3",
+          "#96a3ce",
+          "#bec8e9",
+          "#e7eeff"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row hover (night)",
+        "canonical": "#2b3670",
+        "tonalRamp": [
+          "#070a1a",
+          "#1c233f",
+          "#353f68",
+          "#4f5d95",
+          "#6f7fb9",
+          "#95a3d3",
+          "#bdc8ed",
+          "#e6eeff"
+        ]
+      },
+      "row-away": {
+        "role": "neutral",
+        "displayName": "Row away (night)",
+        "canonical": "#1b2453",
+        "tonalRamp": [
+          "#070a18",
+          "#1d233b",
+          "#364063",
+          "#515e8e",
+          "#7180b2",
+          "#97a3cd",
+          "#bec8e8",
+          "#e7eeff"
+        ]
+      },
+      "perforation": {
+        "role": "neutral",
+        "displayName": "Perforation holes (night)",
+        "canonical": "#2e3a75",
+        "tonalRamp": [
+          "#060a1a",
+          "#1c233f",
+          "#343f69",
+          "#4f5d96",
+          "#6f7fba",
+          "#95a3d4",
+          "#bcc8ee",
+          "#e6eeff"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet text (night)",
+        "canonical": "#a9b1e0",
+        "tonalRamp": [
+          "#090a15",
+          "#212337",
+          "#3b405c",
+          "#585e84",
+          "#797fa7",
+          "#9da3c4",
+          "#c3c8e1",
+          "#eaedff"
+        ]
+      },
+      "outline-quiet": {
+        "role": "neutral",
+        "displayName": "Outline quiet (night)",
+        "canonical": "#4a5596",
+        "tonalRamp": [
+          "#07091a",
+          "#1d2240",
+          "#363e6a",
+          "#515c97",
+          "#717ebc",
+          "#96a2d5",
+          "#bec7ef",
+          "#e7edff"
+        ]
+      },
+      "vote-print": {
+        "role": "secondary",
+        "displayName": "The vote, printed on the counter (night)",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "#150800",
+          "#372000",
+          "#5d3b00",
+          "#855800",
+          "#a87a00",
+          "#c59f48",
+          "#e2c689",
+          "#ffedc5"
+        ]
+      },
+      "coral-print": {
+        "role": "primary",
+        "displayName": "Coral printed on the counter (night)",
+        "canonical": "#ff6b4a",
+        "tonalRamp": [
+          "#200000",
+          "#4a0700",
+          "#7a1801",
+          "#ac2c0a",
+          "#d45235",
+          "#ed836b",
+          "#ffb29e",
+          "#ffe0d2"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus ring (night)",
+        "canonical": "#ffc83d",
+        "tonalRamp": [
+          "#150800",
+          "#372000",
+          "#5d3b00",
+          "#855800",
+          "#a87a00",
+          "#c59f48",
+          "#e2c689",
+          "#ffedc5"
+        ]
+      },
+      "disabled-fill": {
+        "role": "neutral",
+        "displayName": "Disabled fill (night)",
+        "canonical": "#222c5e",
+        "tonalRamp": [
+          "#070a18",
+          "#1d233c",
+          "#364064",
+          "#515e90",
+          "#717fb3",
+          "#96a3ce",
+          "#bec8e9",
+          "#e7eeff"
+        ]
+      },
+      "disabled-text": {
+        "role": "neutral",
+        "displayName": "Disabled label (night)",
+        "canonical": "#6871a3",
+        "tonalRamp": [
+          "#080a17",
+          "#1f2339",
+          "#3a3f60",
+          "#565e8a",
+          "#767fad",
+          "#9ba3c9",
+          "#c1c8e5",
+          "#e9edff"
+        ]
+      },
+      "backdrop": {
+        "role": "neutral",
+        "displayName": "Backdrop (night)",
+        "canonical": "rgba(6, 10, 30, 0.72)"
+      },
+      "counter-day": {
+        "role": "neutral",
+        "displayName": "Counter (day)",
+        "canonical": "#d7ddf3",
+        "tonalRamp": [
+          "#0a0b10",
+          "#22252d",
+          "#3e414e",
+          "#5c6072",
+          "#7d8294",
+          "#a0a4b3",
+          "#c5c9d4",
+          "#eceef6"
+        ]
+      },
+      "on-counter-day": {
+        "role": "neutral",
+        "displayName": "Text on the counter (day)",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "row-day": {
+        "role": "neutral",
+        "displayName": "Row (day)",
+        "canonical": "#f2f4fc",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242528",
+          "#414246",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c8c9cd",
+          "#eeeef1"
+        ]
+      },
+      "row-hover-day": {
+        "role": "neutral",
+        "displayName": "Row hover (day)",
+        "canonical": "#e8ecfa",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f424a",
+          "#5e616c",
+          "#7f828d",
+          "#a2a5ae",
+          "#c7c9d0",
+          "#edeef3"
+        ]
+      },
+      "row-away-day": {
+        "role": "neutral",
+        "displayName": "Row away (day)",
+        "canonical": "#e4e8f7",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252b",
+          "#3f424a",
+          "#5e616c",
+          "#7f828e",
+          "#a2a5af",
+          "#c7c9d1",
+          "#edeef3"
+        ]
+      },
+      "perforation-day": {
+        "role": "neutral",
+        "displayName": "Perforation holes (day)",
+        "canonical": "#a9b3dc",
+        "tonalRamp": [
+          "#080a14",
+          "#202435",
+          "#3b4059",
+          "#575f80",
+          "#7880a3",
+          "#9ca4c1",
+          "#c2c8df",
+          "#eaeefd"
+        ]
+      },
+      "quiet-day": {
+        "role": "neutral",
+        "displayName": "Quiet text (day)",
+        "canonical": "#47528c",
+        "tonalRamp": [
+          "#070a19",
+          "#1d233e",
+          "#373f66",
+          "#525d92",
+          "#727eb6",
+          "#97a2d1",
+          "#bec7eb",
+          "#e7edff"
+        ]
+      },
+      "outline-quiet-day": {
+        "role": "neutral",
+        "displayName": "Outline quiet (day)",
+        "canonical": "#66719f",
+        "tonalRamp": [
+          "#080a16",
+          "#1f2438",
+          "#39405e",
+          "#555f87",
+          "#7580aa",
+          "#9aa3c7",
+          "#c1c8e3",
+          "#e9eeff"
+        ]
+      },
+      "vote-print-day": {
+        "role": "secondary",
+        "displayName": "The vote, printed on the counter (day)",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "coral-print-day": {
+        "role": "primary",
+        "displayName": "Coral printed on the counter (day)",
+        "canonical": "#a82f17",
+        "tonalRamp": [
+          "#1d0100",
+          "#460f05",
+          "#732313",
+          "#a43823",
+          "#cb5c45",
+          "#e48975",
+          "#fcb5a5",
+          "#ffe2d7"
+        ]
+      },
+      "focus-day": {
+        "role": "neutral",
+        "displayName": "Focus ring (day)",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "input-edge-day": {
+        "role": "neutral",
+        "displayName": "Input edge on the counter (day)",
+        "canonical": "#17204a",
+        "tonalRamp": [
+          "#070a17",
+          "#1d243a",
+          "#374060",
+          "#525f8a",
+          "#7280ae",
+          "#98a4c9",
+          "#bfc8e5",
+          "#e7eeff"
+        ]
+      },
+      "disabled-fill-day": {
+        "role": "neutral",
+        "displayName": "Disabled fill (day)",
+        "canonical": "#c9d0ec",
+        "tonalRamp": [
+          "#090b11",
+          "#222430",
+          "#3d4151",
+          "#5b6076",
+          "#7b8198",
+          "#9fa4b7",
+          "#c5c8d7",
+          "#ebeef8"
+        ]
+      },
+      "disabled-text-day": {
+        "role": "neutral",
+        "displayName": "Disabled label (day)",
+        "canonical": "#6f78a6",
+        "tonalRamp": [
+          "#080a16",
+          "#202338",
+          "#3a405e",
+          "#575e86",
+          "#777faa",
+          "#9ba3c6",
+          "#c2c8e3",
+          "#e9eeff"
+        ]
+      },
+      "backdrop-day": {
+        "role": "neutral",
+        "displayName": "Backdrop (day)",
+        "canonical": "rgba(23, 32, 74, 0.45)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "the homepage headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "the timer, the secret (\"Beach\", \"You're the Spy\"), the stub's heading, the room code, the verdict."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "sheet headings, the \"Guess Beach?\" and \"Vote for Sam?\" lines."
+      },
+      "value": {
+        "displayName": "Value",
+        "purpose": "printed field values, the cover's \"Hold to read\", a number setting's value."
+      },
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "player names; button labels at 800."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "status lines, notices, paragraphs."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "the rule under a control, tags beside a name, hints, field errors."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "the label of a printed field (\"YOUR LOCATION\")."
+      },
+      "serial": {
+        "displayName": "Serial",
+        "purpose": "serial numbers, points, the build stamp."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket",
+        "value": "drop-shadow(0 22px 34px rgba(4, 8, 30, 0.5))",
+        "day": "drop-shadow(0 22px 34px rgba(23, 32, 74, 0.26))",
+        "purpose": "The homepage ticket and the verdict ticket. A filter, so it follows the notches."
+      },
+      {
+        "name": "stub",
+        "value": "drop-shadow(0 18px 28px rgba(4, 8, 30, 0.45))",
+        "day": "drop-shadow(0 18px 28px rgba(23, 32, 74, 0.22))",
+        "purpose": "The stub beside the board in the wide game room."
+      },
+      {
+        "name": "docked",
+        "value": "0 -10px 24px rgba(4, 8, 30, 0.35)",
+        "day": "0 -10px 24px rgba(23, 32, 74, 0.16)",
+        "purpose": "The phone stub docked at the bottom, lifting the list that scrolls under it."
+      },
+      {
+        "name": "backdrop",
+        "value": "rgba(6, 10, 30, 0.72)",
+        "day": "rgba(23, 32, 74, 0.45)",
+        "purpose": "Behind a sheet or window."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Presses, the peek, windows opening."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "A sheet rising on a phone."
+      },
+      {
+        "name": "press",
+        "value": "scale 0.97, 140ms ease-out; colours 150ms ease",
+        "purpose": "Anything you press. No movement on a keyboard press; reduced motion keeps only the colour change."
+      },
+      {
+        "name": "peek",
+        "value": "translateY(-104%), 220ms ease-out after a 90ms hold; 160ms back",
+        "purpose": "The cover lifting off the secret. Reduced motion: a 120ms fade."
+      },
+      {
+        "name": "window-in",
+        "value": "200ms ease-out from scale 0.97 and transparent",
+        "purpose": "A dialog opening from 760px. Reduced motion: fade-in."
+      },
+      {
+        "name": "sheet-in",
+        "value": "320ms ease-drawer from translateY(100%)",
+        "purpose": "A sheet rising on a phone. Reduced motion: fade-in."
+      },
+      {
+        "name": "fade-in",
+        "value": "150ms ease from transparent",
+        "purpose": "The reduced-motion version of windows and sheets."
+      },
+      {
+        "name": "colour-change",
+        "value": "150–200ms ease",
+        "purpose": "Lit, armed, picked, the timer going coral."
+      },
+      {
+        "name": "reveal",
+        "value": "150ms fade with a 4px rise, 400ms apart, within 4s in total",
+        "purpose": "The votes printing one by one at the result. Reduced motion: all at once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "site-header",
+        "value": "600px"
+      },
+      {
+        "name": "room-wide",
+        "value": "760px"
+      },
+      {
+        "name": "home-ticket-lies-down",
+        "value": "980px"
+      },
+      {
+        "name": "room-wider",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action, always printed on paper (a stub or a ticket).",
+      "html": "<div class=\"ds-paper\"><button class=\"ds-btn-ink\">Start the round</button></div>",
+      "css": ".ds-paper { background: #ff6b4a; padding: 20px; border-radius: 10px; } .ds-btn-ink { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; height: 58px; border: 0; background: #17204a; color: #ffffff; } .ds-btn-ink:focus-visible { outline: 3px solid #17204a; outline-offset: 3px; } @media (hover: hover) { .ds-btn-ink:hover { background: #26306a; } } .ds-btn-ink:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-ink:active:not(:focus-visible) { scale: none; } }"
+    },
+    {
+      "name": "Vote Button",
+      "kind": "button",
+      "refersTo": "button-vote",
+      "description": "Ask for a vote, on the counter. Fills yellow while your request stands.",
+      "html": "<button class=\"ds-btn-vote\" aria-pressed=\"false\">Ask for a vote</button> <button class=\"ds-btn-vote\" aria-pressed=\"true\">Cancel your vote request</button>",
+      "css": ".ds-btn-vote { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; border: 3px solid var(--counter-vote-print, #ffc83d); background: transparent; color: var(--counter-vote-print, #ffc83d); } .ds-btn-vote[aria-pressed=\"true\"] { background: #ffc83d; color: #17204a; } .ds-btn-vote:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-vote:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-vote:active:not(:focus-visible) { scale: none; } }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions on the counter: Locations, Not yet, Reload.",
+      "html": "<button class=\"ds-btn-quiet\">Locations</button> <button class=\"ds-btn-quiet\" disabled>Waiting</button>",
+      "css": ".ds-btn-quiet { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; border: 3px solid var(--counter-outline-quiet, #4a5596); background: transparent; color: var(--counter-text, #ffffff); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-quiet:disabled { border-color: transparent; background: var(--counter-disabled-fill, #222c5e); color: var(--counter-disabled-text, #6871a3); cursor: not-allowed; } .ds-btn-quiet:not(:disabled):active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet:not(:disabled):active:not(:focus-visible) { scale: none; } }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, ink text. A 3px ink border on stock, and on the day counter.",
+      "html": "<label class=\"ds-label\">Your name <input class=\"ds-input\" placeholder=\"e.g. Sam\"></label>",
+      "css": ".ds-label { font-family: \"Archivo\", system-ui, sans-serif; display: grid; gap: 8px; font-size: 15px; font-weight: 700; color: var(--counter-text, #ffffff); } .ds-input { font-family: \"Archivo\", system-ui, sans-serif; height: 58px; padding: 0 16px; border: 3px solid var(--counter-input-edge, transparent); border-radius: 4px; background: #ffffff; color: #17204a; font-size: 19px; } .ds-input::placeholder { color: #5b6488; } .ds-input:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; }"
+    },
+    {
+      "name": "Player Row",
+      "kind": "custom",
+      "refersTo": "player-row",
+      "description": "A player on the counter: resting, lit (asking for a vote) and away.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-name\">Priya</span><span class=\"ds-tag\">You · Host</span><span class=\"ds-pts\">2</span></li><li class=\"ds-row ds-lit\"><span class=\"ds-name\">Sam</span><span class=\"ds-tag\">Wants a vote</span><span class=\"ds-pts\">1</span></li><li class=\"ds-row ds-away\"><span class=\"ds-name\">Jordan</span><span class=\"ds-tag\">Away</span><span class=\"ds-pts\">1</span></li></ul>",
+      "css": ".ds-rows { font-family: \"Archivo\", system-ui, sans-serif; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .ds-row { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); transition: background-color 200ms ease, color 200ms ease; } .ds-name { flex: 1; font-size: 18px; font-weight: 650; } .ds-tag { font-size: 13px; font-weight: 600; color: var(--counter-quiet, #a9b1e0); } .ds-pts { font-size: 14px; font-weight: 700; font-stretch: 70%; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--counter-quiet, #a9b1e0); } .ds-lit { background: #ffc83d; color: #17204a; } .ds-lit .ds-tag, .ds-lit .ds-pts { color: #17204a; } .ds-away { background: var(--counter-row-away, #1b2453); color: var(--counter-quiet, #a9b1e0); }"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "A flat statement on the counter: what happened, then what to do.",
+      "html": "<div class=\"ds-notice\" role=\"alert\"><p><b>Couldn't reach the room.</b> Check your connection, then reload.</p></div>",
+      "css": ".ds-notice { font-family: \"Archivo\", system-ui, sans-serif; padding: 12px 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); font-size: 15px; line-height: 1.45; } .ds-notice p { margin: 0; } .ds-notice b { font-weight: 700; }"
+    },
+    {
+      "name": "Stub with Cover",
+      "kind": "custom",
+      "refersTo": "stub",
+      "description": "Signature: your secret on a coral stub, covered until you press and hold.",
+      "html": "<section class=\"ds-stub\"><p class=\"ds-flabel\">Your location</p><div class=\"ds-field\"><div class=\"ds-secret\">Beach</div><button class=\"ds-cover\"><strong>Hold to read</strong></button></div><p class=\"ds-foot\"><span>Priya</span><span class=\"ds-serial\">No 004217</span></p></section>",
+      "css": ".ds-stub { font-family: \"Archivo\", system-ui, sans-serif; position: relative; max-width: 320px; padding: 30px 20px 16px; border-radius: 10px; background: #ff6b4a; color: #17204a; } .ds-stub::before { content: \"\"; position: absolute; left: 22px; right: 22px; top: 9px; height: 12px; background: radial-gradient(circle, var(--counter-ground, #17204a) 4px, transparent 4.5px) left center / 18px 12px; background-repeat: space no-repeat; } .ds-flabel { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1f2a; } .ds-field { position: relative; margin-top: 8px; height: 124px; overflow: hidden; border: 3px solid #17204a; border-radius: 4px; background: #17204a; } .ds-secret { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff; font-size: 58px; font-weight: 850; font-stretch: 66%; line-height: 0.95; } .ds-cover { font-family: \"Archivo\", system-ui, sans-serif; position: absolute; inset: 0; width: 100%; border: 0; display: grid; place-items: center; cursor: grab; color: #17204a; background: repeating-linear-gradient(45deg, #e5543a 0 3px, #ff6b4a 3px 10px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-cover strong { font-size: 26px; font-weight: 850; font-stretch: 75%; } .ds-cover:active { transform: translateY(-104%); transition-duration: 220ms; transition-delay: 90ms; } .ds-cover:focus-visible { outline: 3px solid #17204a; outline-offset: -6px; } @media (prefers-reduced-motion: reduce) { .ds-cover { transition: opacity 120ms ease; } .ds-cover:active { transform: none; opacity: 0; } } .ds-foot { display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 13px; font-weight: 700; color: #3a1f2a; } .ds-serial { font-stretch: 70%; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Place Option",
+      "kind": "button",
+      "refersTo": "place-option",
+      "description": "A location in the Locations sheet; picked by the Spy, it fills coral.",
+      "html": "<div class=\"ds-places\"><button class=\"ds-place\" aria-pressed=\"false\">Airport</button><button class=\"ds-place\" aria-pressed=\"true\">Beach</button></div>",
+      "css": ".ds-places { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ds-place { font-family: \"Archivo\", system-ui, sans-serif; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 4px; text-align: left; font-size: 16px; font-weight: 650; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-place[aria-pressed=\"true\"] { background: #ff6b4a; color: #17204a; font-weight: 800; } .ds-place:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } @media (hover: hover) { .ds-place:not([aria-pressed=\"true\"]):hover { background: var(--counter-row-hover, #2b3670); } } .ds-place:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-place:active:not(:focus-visible) { scale: none; } }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "custom",
+      "description": "Two printed choices; the current one is filled in the counter's text colour.",
+      "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Theme\"><button aria-pressed=\"true\">Dark</button><button aria-pressed=\"false\">Light</button></div>",
+      "css": ".ds-theme { display: inline-flex; border: 3px solid var(--counter-outline-quiet, #4a5596); border-radius: 4px; } .ds-theme button { font-family: \"Archivo\", system-ui, sans-serif; height: 38px; padding: 0 12px; border: 0; border-radius: 1px; background: transparent; color: var(--counter-text, #ffffff); font-size: 14px; font-weight: 650; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-theme button[aria-pressed=\"true\"] { background: var(--counter-text, #ffffff); color: var(--counter-ground, #17204a); } .ds-theme button:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Ticket Counter",
+    "overview": "Placeless is a ticket. Every player holds admission to the same secret place, except the Spy,\nwhose ticket names no place at all. The interface is working stationery on a night-blue\ncounter: coral and yellow ticket stock printed in navy ink, with printed fields, perforations,\nedge notches, serial numbers and a stub you tear along the dotted line. It is a real object\nthat a host hands round a call or a table, not a party-game skin and not a SaaS landing page.\n\nThe world is designed for dim rooms and phones held close: a dark counter, high-contrast\nstock, big condensed numerals for the things people glance at (the timer, the secret, the\nroom code). Secrets are covered until the player presses and holds, so a neighbour's glance\nreads nothing. Your ticket stays in the same place through the whole game: it holds the room\ncode in the lobby, your secret in the round, your vote, and finally the verdict.\n\nThere are two lightings. By night the counter is navy; by day it is the same blue with the\nlights on, for bright rooms and classroom projectors. The game follows the device's light or\ndark setting until the player picks one, and then keeps that pick. The tickets never change\nbetween them: only the counter, the rows on it, and what is printed straight onto it.\n\nThe look is themed; the words are not. Copy speaks the rules page's plain voice and never\nleans on ticket puns.",
+    "keyCharacteristics": [
+      "One counter and two ticket stocks (coral, yellow), all printed in navy ink.",
+      "Two lightings, one set of tickets: the counter changes between night and day, the paper doesn't.",
+      "Colour by job: in the game room, yellow is the vote and coral is you and your secret.",
+      "Lit means live: what is active now is lit in colour; idle and away things go flat and pale.",
+      "No tells: the Spy's screen looks exactly like everyone else's, open or covered.",
+      "Perforations and notches divide regions. There are no hairline rules.",
+      "One typeface, Archivo, stretched from 66% width for display to normal width for reading.",
+      "Small, square-ish corners (4px) on everything you press or read; 10px on a whole ticket.",
+      "One soft shadow, under the ticket. Everything else is flat.",
+      "Motion only where something changes: a press, a peek, a sheet, the reveal. Nothing animates in on load, and nothing loops."
+    ],
+    "rules": [
+      {
+        "name": "The Same Ticket Rule",
+        "body": "Lights change the counter, never the paper. Coral and yellow stock, the navy secret field, white inputs and everything printed on them look identical by night and by day.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colour by Job Rule",
+        "body": "In the game room each colour carries one job. Yellow is the vote. Coral is you and your secret. The one exception is the timer, which turns coral in its last 30 seconds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lit Means Live Rule",
+        "body": "Colour marks what is happening now. A vote request is lit yellow until the vote starts; an away player's row goes flat and pale; a disabled button goes flat. Nothing stays lit once it stops being live. By day this is why the vote button rests in ink and only turns yellow once you've asked.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Tell Rule",
+        "body": "Outside the words inside the covered field, nothing on the Spy's screen differs from anyone else's: no colour, no extra button, no label, no layout. The Spy's secret is printed in the same white, at the same size range, as a location; the way to guess is the same Locations button everyone has. A glance at any phone, covered or open, gives no role away.",
+        "section": "colors"
+      },
+      {
+        "name": "The Daylight Ink Rule",
+        "body": "Yellow and coral stock can't be read as text or as a border on the day counter (1.2:1 and 2.2:1). By day, yellow appears only as a fill, and coral printed on the counter switches to deep coral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Ink Rule",
+        "body": "Text on coral, yellow or white is navy ink or ink on stock, never white and never grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Field Rule",
+        "body": "A fact on a ticket is a small uppercase label over a condensed value, never a sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Every number that changes or lines up (timer, points, serials, codes, vote counts) uses tabular figures, so nothing shifts as it counts.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Only paper casts a shadow, and only one. No glows, no coloured halos, no hard offset shadows. A menu or a notice on the counter is flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Hairline Rule",
+        "body": "Regions are divided by perforations, notches or a change of paper, never by a thin line.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep every secret (the location, the Spy's role) covered until the player presses and holds.",
+      "**Do** make the Spy's screen identical to everyone else's outside the words in the field.",
+      "**Do** give each colour its job: yellow for the vote, coral for you and your secret.",
+      "**Do** put primary actions on paper as ink buttons; keep the counter to outline buttons.",
+      "**Do** divide regions with perforations and notches (radial-gradient holes in the colour behind the paper).",
+      "**Do** set facts as printed fields: a 12px uppercase label over a condensed value.",
+      "**Do** use tabular figures for the timer, points, serials, codes and vote counts.",
+      "**Do** make consequential actions pick-then-confirm.",
+      "**Do** use 4px corners on controls and 10px on a whole ticket or sheet.",
+      "**Do** show the focus ring (3px, 3px offset) in yellow on the night counter and in ink on the day counter and on stock.",
+      "**Do** say what went wrong and what to do next in words, on a flat notice.",
+      "**Do** keep the tickets identical by night and by day; only the counter changes."
+    ],
+    "donts": [
+      "**Don't** use pill buttons, large rounded cards, or any radius above 10px.",
+      "**Don't** use purple, gradients, gradient meshes, glass or blur as decoration.",
+      "**Don't** load a second typeface or a monospace; Archivo's width axis covers display, body and numerals.",
+      "**Don't** use springs or bounce on UI, entrance animations on pages or primary actions, looping animations (no pulsing timer), or any animation on a keyboard-triggered action.",
+      "**Don't** draw hairline dividers, coloured halos or hard offset shadows.",
+      "**Don't** fill a surface with white except a text input, a code box, or the chosen half of the theme switch by night.",
+      "**Don't** print the Spy's secret in its own colour, or show the Spy a button no one else has.",
+      "**Don't** colour an error coral or yellow; those colours have jobs.",
+      "**Don't** use yellow or coral stock as text or a border on the day counter; use ink, a yellow fill, or deep coral.",
+      "**Don't** write ticket puns (\"Admit one\", \"boarding\", \"your ticket to…\"); the look is themed, the words are plain.",
+      "**Don't** use emoji or Unicode glyphs as icons, or cartoon illustration.",
+      "**Don't** rotate anything but the homepage ticket."
+    ]
+  }
+}

@@ -1,23 +1,42 @@
-@import "tailwindcss";
-
-/* Tailwind scans the whole repo for class names. Keep the vendored agent skills in
-   .claude/ out of that scan, or class names in their docs and scripts add about 2 KB
-   of unused utilities to the bundle. */
-@source not "../.claude";
+/* Tailwind only looks for class names in the app itself. Left to scan the whole repo, it
+   also reads the docs and the vendored agent skills (.claude/, .gemini/), whose class
+   names add kilobytes of unused utilities to the bundle. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../src";
 
 /* Manual (class-based) dark mode: `dark:` applies whenever a `.dark` ancestor is
    present. useTheme + the no-flash script in index.html toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ------------------------------------------------------------------------------------
+   Tokens. The Ticket stubs tokens follow DESIGN.md; CLAUDE.md lists their class names.
+   The old purple tokens stay until the last screen in the old look is rebuilt.
+   ------------------------------------------------------------------------------------ */
 @theme {
-  /* Colors from GEMINI.md */
+  /* Clear Tailwind's palette so a colour class can only mean a Placeless colour:
+     `bg-yellow` is the ticket yellow, and `bg-red-500` doesn't exist. `white` stays.
+     `transparent` and `current` are built into Tailwind and don't need the palette. */
+  --color-*: initial;
+  --color-white: #ffffff;
+
+  /* Paper. The tickets are the same by night and by day; only the counter changes. */
+  --color-coral: #ff6b4a;
+  --color-yellow: #ffc83d;
+  --color-ink: #17204a;
+  --color-ink-hover: #26306a;
+  --color-ink-on-stock: #3a1f2a;
+  --color-quiet-on-ink: #a9b1e0;
+  --color-placeholder: #5b6488;
+
+  /* Old look. Its ink is renamed so `ink` can mean the ticket ink. */
   --color-primary: #533afd;
   --color-primary-deep: #4434d4;
   --color-primary-press: #2e2b8c;
   --color-primary-soft: #665efd;
   --color-primary-bg-subdued-hover: #b9b9f9;
   --color-brand-dark-900: #1c1e54;
-  --color-ink: #0d253d;
+  --color-ink-legacy: #0d253d;
   --color-ink-secondary: #273951;
   --color-ink-mute: #64748d;
   --color-on-primary: #ffffff;
@@ -28,7 +47,12 @@
   --color-hairline-input: #a8c3de;
   --color-ruby: #ea2261;
 
-  /* Border Radius from GEMINI.md */
+  /* Shape. 4px on everything you press or read, 10px on the outside of a whole ticket,
+     stub or sheet. rounded-full is for true circles only. */
+  --radius-control: 4px;
+  --radius-ticket: 10px;
+
+  /* Old look radii */
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -36,7 +60,9 @@
   --radius-xl: 16px;
   --radius-pill: 9999px;
 
-  /* Spacing from GEMINI.md (1 unit = 4px) */
+  /* Old look spacing (1 unit = 4px). The Ticket stubs spacing (4, 8, 16, 24, 32, 48px)
+     uses Tailwind's numeric scale (1, 2, 4, 6, 8, 12), because DESIGN.md's names would
+     clash with these. */
   --spacing-xxs: 0.125rem; /* 2px */
   --spacing-xs: 0.25rem;   /* 4px */
   --spacing-sm: 0.5rem;    /* 8px */
@@ -46,10 +72,80 @@
   --spacing-xxl: 2rem;     /* 32px */
   --spacing-huge: 4rem;    /* 64px */
 
-  /* Typography Base */
+  /* Motion. `ease-out` replaces Tailwind's weak default with a strong curve, for presses,
+     the peek and windows. `ease-drawer` is for a sheet rising on a phone. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Windows and sheets opening. Pair each with its reduced-motion version:
+     `animate-window-in motion-reduce:animate-fade-in`. Exits use framer-motion's
+     AnimatePresence with the same curves. */
+  --animate-window-in: window-in 200ms var(--ease-out);
+  --animate-sheet-in: sheet-in 320ms var(--ease-drawer);
+  --animate-fade-in: fade-in 150ms ease;
+
+  @keyframes window-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Type. Archivo is the only Ticket stubs face; its width axis does display and body.
+     Width isn't part of a text token: condensed roles add font-stretch-[66%] (or 70/75%). */
+  --font-archivo: "Archivo", system-ui, sans-serif;
   --font-inter: "Inter", system-ui, sans-serif;
 
-  /* Display + heading type tokens (playful scale from GEMINI.md) */
+  --text-display: clamp(2.875rem, 6.6vw, 6rem); /* 46–96px */
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 850;
+
+  --text-headline: 3.5rem; /* 56px */
+  --text-headline--line-height: 0.9;
+  --text-headline--font-weight: 850;
+
+  --text-title: 2.25rem; /* 36px */
+  --text-title--line-height: 1;
+  --text-title--font-weight: 850;
+
+  --text-value: 1.625rem; /* 26px */
+  --text-value--line-height: 1.05;
+  --text-value--font-weight: 800;
+
+  --text-body-lg: 1.125rem; /* 18px; buttons set 800 */
+  --text-body-lg--line-height: 1.3;
+  --text-body-lg--font-weight: 650;
+
+  --text-body: 0.9375rem; /* 15px */
+  --text-body--line-height: 1.45;
+  --text-body--font-weight: 500;
+
+  --text-small: 0.8125rem; /* 13px */
+  --text-small--line-height: 1.45;
+  --text-small--font-weight: 600;
+
+  --text-label: 0.75rem; /* 12px, used with `uppercase` */
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 700;
+
+  --text-serial: 0.8125rem; /* 13px, used with tabular-nums */
+  --text-serial--line-height: 1.2;
+  --text-serial--letter-spacing: 0.08em;
+  --text-serial--font-weight: 700;
+
+  /* Old look type scale */
   --text-display-xxl: 3.5rem;   /* 56px */
   --text-display-xxl--line-height: 1.05;
   --text-display-xxl--letter-spacing: -0.0875rem; /* -1.4px */
@@ -76,9 +172,38 @@
   --text-heading-md--font-weight: 500;
 }
 
+/* Counter colours: the ground and everything printed straight on it. They switch between
+   night and day, so each reads a variable the theme sets (see the base layer below).
+   `inline` puts the var() into the utility, so it follows `.dark` wherever it is used. */
+@theme inline {
+  --color-counter: var(--counter-ground);
+  --color-on-counter: var(--counter-text);
+  --color-row: var(--counter-row);
+  --color-row-hover: var(--counter-row-hover);
+  --color-row-away: var(--counter-row-away);
+  --color-quiet: var(--counter-quiet);
+  --color-outline-quiet: var(--counter-outline-quiet);
+  --color-vote-print: var(--counter-vote-print);
+  --color-coral-print: var(--counter-coral-print);
+  --color-focus: var(--counter-focus);
+  --color-input-edge: var(--counter-input-edge);
+
+  /* A disabled button's fill and label differ, so `disabled` has one value for bg-*
+     and another for text-*. Tailwind reads these namespaces before --color-*. */
+  --background-color-disabled: var(--counter-disabled-fill);
+  --text-color-disabled: var(--counter-disabled-text);
+
+  /* Only paper casts a shadow, and only one. By day the shadows take the ink's hue at
+     lower strength. drop-shadow follows a ticket's notches; box-shadow would not. */
+  --drop-shadow-ticket: var(--counter-shadow-ticket);
+  --drop-shadow-stub: var(--counter-shadow-stub);
+  --shadow-docked: var(--counter-shadow-docked);
+  --color-backdrop: var(--counter-backdrop);
+}
+
 @layer base {
   body {
-    @apply font-inter text-ink bg-canvas;
+    @apply font-inter text-ink-legacy bg-canvas;
     font-feature-settings: "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -94,8 +219,133 @@
     color: #eef1fb;
   }
 
+  /* The counter by day: the same blue with the lights on. Until the player picks a
+     theme, the device's setting decides which of these two applies. */
+  :root {
+    --counter-ground: #d7ddf3;
+    --counter-text: #17204a;
+    --counter-row: #f2f4fc;
+    --counter-row-hover: #e8ecfa;
+    --counter-row-away: #e4e8f7;
+    --counter-perforation: #a9b3dc;
+    --counter-quiet: #47528c;
+    --counter-outline-quiet: #66719f;
+    --counter-vote-print: #17204a; /* by day the vote is a yellow fill with ink on it */
+    --counter-coral-print: #a82f17; /* coral printed on a light counter fails contrast */
+    --counter-focus: #17204a;
+    --counter-input-edge: #17204a;
+    --counter-disabled-fill: #c9d0ec;
+    --counter-disabled-text: #6f78a6;
+    --counter-shadow-ticket: 0 22px 34px rgba(23, 32, 74, 0.26);
+    --counter-shadow-stub: 0 18px 28px rgba(23, 32, 74, 0.22);
+    --counter-shadow-docked: 0 -10px 24px rgba(23, 32, 74, 0.16);
+    --counter-backdrop: rgba(23, 32, 74, 0.45);
+  }
+
+  /* The counter by night */
+  .dark {
+    --counter-ground: #17204a;
+    --counter-text: #ffffff;
+    --counter-row: #222c5e;
+    --counter-row-hover: #2b3670;
+    --counter-row-away: #1b2453;
+    --counter-perforation: #2e3a75;
+    --counter-quiet: #a9b1e0;
+    --counter-outline-quiet: #4a5596;
+    --counter-vote-print: #ffc83d;
+    --counter-coral-print: #ff6b4a;
+    --counter-focus: #ffc83d;
+    --counter-input-edge: transparent;
+    --counter-disabled-fill: #222c5e;
+    --counter-disabled-text: #6871a3;
+    --counter-shadow-ticket: 0 22px 34px rgba(4, 8, 30, 0.5);
+    --counter-shadow-stub: 0 18px 28px rgba(4, 8, 30, 0.45);
+    --counter-shadow-docked: 0 -10px 24px rgba(4, 8, 30, 0.35);
+    --counter-backdrop: rgba(6, 10, 30, 0.72);
+  }
+
   /* Numeric/Timer content fallback */
   .tnum {
     font-feature-settings: "tnum";
+  }
+}
+
+/* ------------------------------------------------------------------------------------
+   Paper utilities: shapes a class can't express, defined once here.
+   ------------------------------------------------------------------------------------ */
+
+/* A line of punched holes along a strip; size the element as the strip (for example
+   `h-3 w-full`). perforation-x runs across, perforation-y runs down. `space` keeps whole
+   holes at both ends. A hole shows what is behind the paper: by default the perforation
+   colour drawn on the counter; holes-counter or holes-ink when it cuts through a stub or
+   the cover. Adjust with [--hole-radius:3px] (3–4.5px) and [--hole-pitch:14px] (14–22px). */
+@utility perforation-x {
+  background-image: radial-gradient(
+    circle,
+    var(--hole-color, var(--counter-perforation)) var(--hole-radius, 4px),
+    transparent calc(var(--hole-radius, 4px) + 0.5px)
+  );
+  background-size: var(--hole-pitch, 16px) 100%;
+  background-position: left center;
+  background-repeat: space no-repeat;
+}
+
+@utility perforation-y {
+  background-image: radial-gradient(
+    circle,
+    var(--hole-color, var(--counter-perforation)) var(--hole-radius, 4px),
+    transparent calc(var(--hole-radius, 4px) + 0.5px)
+  );
+  background-size: 100% var(--hole-pitch, 16px);
+  background-position: center top;
+  background-repeat: no-repeat space;
+}
+
+/* The colour seen through the holes: holes-counter, holes-ink, … */
+@utility holes-* {
+  --hole-color: --value(--color-*, [color]);
+}
+
+/* Half-circles cut from a ticket's edges where a perforation meets them. notch-x cuts the
+   left and right edges, [--notch-at] from the top (default 50%); notch-y cuts the top and
+   bottom edges, [--notch-at] from the left. [--notch-radius] is 10px by default (10–22px).
+   The cut is a mask, so the counter shows through in either theme. A mask clips
+   box-shadow too: cast a ticket's shadow with drop-shadow on its parent. */
+@utility notch-x {
+  mask-image:
+    radial-gradient(circle var(--notch-radius, 10px) at 0 var(--notch-at, 50%), transparent 98%, black),
+    radial-gradient(circle var(--notch-radius, 10px) at 100% var(--notch-at, 50%), transparent 98%, black);
+  mask-composite: intersect;
+}
+
+@utility notch-y {
+  mask-image:
+    radial-gradient(circle var(--notch-radius, 10px) at var(--notch-at, 50%) 0, transparent 98%, black),
+    radial-gradient(circle var(--notch-radius, 10px) at var(--notch-at, 50%) 100%, transparent 98%, black);
+  mask-composite: intersect;
+}
+
+/* The cover's diagonal hatching, which hides a secret until the player holds it open.
+   #e5543a is {colors.coral-hatch}; it has no class because this is its only job. */
+@utility hatch {
+  background-image: repeating-linear-gradient(45deg, #e5543a 0 3px, --theme(--color-coral) 3px 10px);
+}
+
+/* Press feedback for anything you press: it shrinks a little under a finger or pointer
+   (140ms, ease-out) and changes colour with `ease`. Keyboard presses don't move it, and
+   reduced motion keeps the colour change but drops the shrink. */
+@utility press {
+  transition-property: scale, background-color, border-color, color;
+  transition-duration: 140ms, 150ms, 150ms, 150ms;
+  transition-timing-function: --theme(--ease-out), ease, ease, ease;
+
+  &:active:not(:focus-visible) {
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:focus-visible) {
+      scale: none;
+    }
   }
 }

@@ -1,14 +1,16 @@
 # Design Audit Redesign Plan
 
 **Status:** Phase 1 built on `fix/audit-game-night` (2026-12-13), not yet committed or
-released. D2a is answered. D1–D3 still block Phases 2–4.
+released. D1, D2 and D2a are answered: the Ticket stubs look replaces the purple one, and
+the design rules were rewritten for it (Task 2.6). D3 still blocks Task 3.6.
 
 **Source:** the "Placeless design audit" Claude Doc
 (https://claude.ai/artifact/1ddKCBnWnLs2ozY9L83wSQ). Read it with the Claude Docs
 connector; the artifacts tool can't open it.
 
 **Goal:** Fix what the audit found, in the order it asks for. First the game-night bugs,
-then one organising idea ("Departures"), then rebuild every surface around it. The audit
+then one organising idea (the audit proposed "Departures"; the user chose Ticket stubs in
+Task 2.2), then rebuild every surface around it. The audit
 scores the product 7/10 and the design 4/10. The design scores are low for three reasons:
 - the look is borrowed from Stripe;
 - the three key moments (reveal, vote, verdict) are plain text cards;
@@ -48,7 +50,12 @@ Also found: [App.css](../../../src/App.css) (184 lines) is imported nowhere (Tas
 ## The Hard Rules the audit conflicts with
 
 The audit's direction breaks six rules in `CLAUDE.md` / `GEMINI.md` and most of
-`DESIGN.md`. The rules win until you change them. Impeccable's own guidance agrees that a
+`DESIGN.md`. The rules win until you change them.
+
+**Replaced on 2026-12-13 (D2)**, in the Ticket stubs form rather than the Departures one:
+4px and 10px corners, motion tokens `ease-out` and `ease-drawer` with no springs, Archivo as
+the only face, a counter/coral/yellow/navy palette, and a new rule that secrets stay covered
+until pressed and held. The table below is the original proposal. Impeccable's own guidance agrees that a
 redesign replaces `DESIGN.md` rather than polishing the old look.
 
 | Current rule | The audit asks for | Proposed replacement |
@@ -66,15 +73,15 @@ redesign replaces `DESIGN.md` rather than polishing the old look.
 
 | # | Decision | Recommendation | Blocks |
 |---|---|---|---|
-| D1 | Adopt "Departures" as the organising idea? (Terminal, boarding passes, split-flap boards, wayfinding pictograms. Theme the visuals, not the words: no airline puns.) | **Yes, after Task 2.2.** Prototype the reveal screen and the hero first, then commit. | Phases 2–4 |
-| D2 | Replace the Hard Rules and DESIGN.md as in the table above | **Yes.** Rewrite them in Task 2.6. | Phases 2–4 |
+| D1 | Adopt "Departures" as the organising idea? (Terminal, boarding passes, split-flap boards, wayfinding pictograms. Theme the visuals, not the words: no airline puns.) | **Answered 2026-12-13: no, Ticket stubs instead.** In Task 2.2 the user compared six looks side by side, Departures included, and chose Ticket stubs. | Phases 2–4 |
+| D2 | Replace the Hard Rules and DESIGN.md as in the table above | **Answered 2026-12-13: yes**, with the Ticket stubs look. Done in Task 2.6. | Phases 2–4 |
 | D2a | Drop only the gradient-mesh rule now, so Phase 1 can delete the blobs | **Answered: yes** (2026-12-13). Rule removed from CLAUDE.md, GEMINI.md and DESIGN.md. | Task 1.12 |
 | D3 | Make votes secret on the server: a migration that hides who voted for whom until the vote closes and exposes only "N have voted" | **Yes, in Phase 3.** The one-by-one vote reveal is built on the same data anyway. Needs your sign-off, because it changes RLS. | Task 3.6 |
 | D4 | Show the full destination list to every player during a round (as Spyfall does), so the spy can study it without it being a tell | **Yes.** Static data; no server change. Update the Rules page and the requirements doc. | Task 3.4 |
 | D5 | Replace "Ocean Liner" (too close to "Cruise Ship") with a distinct destination | **Yes, but later**, with the pictograms. It needs a migration plus a matching client list. | Phase 5 |
 | D6 | Add `playwright-core` as a dev dependency so `/fix-layout-shift` can run | **Yes, once the new fonts are in.** Dev-only. | Task 4.7 |
 | D7 | Pictograms for the 33 destinations: our own SVG set, or a licensed one? | **Our own, after launch.** Ship destinations as display type first. The 1974 DOT symbols are public domain but cover few of our destinations. | Phase 5 |
-| D8 | Make dark the default theme (today it follows the system setting) | **Yes.** The audit rates dark as the better theme, and games are played in dim rooms. | Task 2.4 |
+| D8 | Make dark the default theme (today it follows the system setting) | **Answered 2026-12-13: follow the device setting** until the player picks a theme; the pick is saved (`placeless_theme`). `useTheme` and the no-flash script in `index.html` already work this way, so no code changes. **Light theme: kept and designed** (2026-12-13): the same tickets on a day counter (#d7ddf3). | Task 2.4 |
 | D9 | Release shape | Phase 1 alone as **v1.3.0**. Phases 2–4 on one `redesign` branch with Vercel preview URLs, released together as **v1.4.0**, or 2.0.0 if you want to mark it. A half-redesigned site would look broken. | Releases |
 
 ---
@@ -83,7 +90,8 @@ redesign replaces `DESIGN.md` rather than polishing the old look.
 
 - One branch per phase, off `dev`. PR into `dev`, then `dev` → `main` with a version bump
   (see CLAUDE.md, Releases). Commit and push only when asked.
-- Until D2 lands, the current Hard Rules and DESIGN.md decide. Skills advise.
+- The rewritten Hard Rules and DESIGN.md decide (D2, 2026-12-13). Skills advise. A screen
+  keeps its old look until its Phase 3–4 task rebuilds it whole.
 - Every UI change is checked at 375, 768 and 1440px in both themes. Use
   `.claude/skills/impeccable/scripts/impeccable shot <page>`. On Windows without `sh`, use
   `.claude/skills/impeccable/scripts/impeccable.cmd`.
@@ -180,14 +188,99 @@ Deleted: `components/GradientMesh.jsx`, `App.css`.
 |---|---|---|---|
 | 2.1 | [Docs] Capture product context in PRODUCT.md | `/impeccable init` | PRODUCT.md names the audience (friends on a video call, phone first) and the mode per surface: room = Operate, home = Persuade, rules = Read. The voice is the rules page's. |
 | 2.2 | [Design] Prototype the reveal screen and the hero in the Departures world | `/impeccable shape`, `/impeccable generate` or `/prototype` | You've picked one variant of each from 2–3 real ones. D1 is answered. |
-| 2.3 | [Design system] Choose and load the display and mono typefaces | `/impeccable typeset` | One display face (e.g. Archivo at an expanded width) and one mono (e.g. JetBrains Mono or IBM Plex Mono) load in `index.html`, alongside Inter in 2 weights. Only the weights used are loaded. A six-size scale is defined. |
-| 2.4 | [Design system] Replace the colour tokens with ink, paper, amber and magenta | `/impeccable colorize` | New `@theme` tokens in `index.css`. Every text pair ≥ 4.5:1 in both themes. Dark is the default (D8). |
-| 2.5 | [Design system] Define shape, spacing and motion tokens | `/animate` | 2–4px corners. Motion tokens for flap, peek and final call, each with a reduced-motion fallback. |
-| 2.6 | [Docs] Rewrite DESIGN.md, the CLAUDE.md Hard Rules and token table, and GEMINI.md | Impeccable new-work | The rules in "Hard Rules the audit conflicts with" are replaced; nothing still mentions Stripe or Sohne |
-| 2.7 | [Design] Design the flap-tile wordmark and favicon | `/impeccable shape` | New `src/assets/logo.svg` and `public/logo.svg`: a word of tiles with one tile blank |
+| 2.3 | [Design system] Load Archivo and define the type scale | `/impeccable typeset` | **Done 2026-12-13.** Archivo (`wdth,wght@62..100,400..900`) loads in `index.html`. The nine `--text-*` tokens in the CLAUDE.md table exist in `@theme`. Inter stays until the last old screen is rebuilt. |
+| 2.4 | [Design system] Add the ticket colour tokens | `/impeccable colorize` | **Done 2026-12-13.** The colour tokens in the CLAUDE.md table exist in `@theme`, and Tailwind's default palette is cleared except `white`. Paper and counter tokens for both night and day, as in the CLAUDE.md table; the theme switch keeps working. The pairs listed in DESIGN.md stay ≥ 4.5:1. The default theme (D8) is decided. |
+| 2.5 | [Design system] Define the shape, motion and paper utilities | `/animate` | **Done 2026-12-13.** `rounded-control`, `rounded-ticket`, `ease-out` (strong curve) and `ease-drawer` exist. `@utility` classes draw perforations, notches and the cover hatch. Each motion has a reduced-motion fallback. |
+| 2.6 | [Docs] Rewrite DESIGN.md, the CLAUDE.md Hard Rules and token table, and GEMINI.md | Impeccable new-work | **Done 2026-12-13.** DESIGN.md is a seed from the approved prototypes; nothing still mentions Stripe or Sohne as current. |
+| 2.7 | [Design] Design the ticket wordmark and favicon | `/impeccable shape` | New `src/assets/logo.svg` and `public/logo.svg` in the ticket look that read at 16px |
 
-Note: Departure Mono, the audit's "more character" option, isn't on Google Fonts. Using it
-means self-hosting it under `public/` with its OFL licence file.
+**Progress (2026-12-13, `redesign` branch):** 2.1 done. `PRODUCT.md` is written. The
+interview confirmed: players use both video calls and shared rooms, so secret screens must
+be safe from a glance. Audiences are friend groups (primary) and classrooms and clubs.
+Success means groups come back.
+
+2.2 done (2026-12-13). The user compared six looks on Impeccable's decision page (Picture
+signs, Face-down cards, Ticket stubs, Instant photos, Departures, and a standard party-game
+look) and chose **Ticket stubs**. That answers D1.
+- The world: a night-blue counter (#17204a) and coral ticket stock (#ff6b4a) with a yellow
+  stub (#ffc83d), printed in navy ink. Perforations and edge notches divide regions, and
+  printed fields set a small label over a condensed value. Type is Archivo, from 66% width
+  for display to normal width for body.
+- The homepage: one big ticket. Its body holds the headline, four printed fields and the
+  Create a room form. The perforated stub holds Join with a code.
+- The round screen: timer and room at the top, then the player list, with vote requests lit
+  yellow until a vote starts. Your location sits in a coral stub docked at the bottom,
+  covered until you press and hold.
+- The direction contract is in `.impeccable/surfaces/src-pages-home-jsx.md`. The sketches
+  are working files, not in the repo.
+- Tasks 2.3–2.5 and 2.7 were written for Departures; they are re-scoped in the table above
+  (Archivo widths and no mono; counter, coral, yellow and navy; perforations, notches and the
+  peek; a ticket wordmark).
+- After 2.2 the round-screen prototype gained a wide layout (players as a board of tiles
+  beside the stub, from 760px) and a pick-then-confirm guess screen with a filter. Both are
+  in DESIGN.md.
+
+2.6 done (2026-12-13). The user answered D2: replace the rules with the ticket look.
+`DESIGN.md` was rewritten as a seed from the two prototypes (tokens, rules, components and
+the contrast of every text pair). The design Hard Rules, the token table and the Design Skills
+note were rewritten in `CLAUDE.md`, and the rules and table mirrored in `GEMINI.md`. The new
+rules apply to new and rebuilt code; old screens keep their look until rebuilt.
+
+Light theme designed (2026-12-13), at the user's request. The tickets stay the same; only the
+counter changes: a day counter (#d7ddf3) with near-white rows and ink text. Yellow and coral
+stock fail as text on it, so by day the vote button rests in ink and fills yellow once
+asked, the vote status sits on a yellow label, and coral printed on the counter turns deep
+coral (#a82f17). Both prototypes switch themes, the homepage has a Dark/Light switch in its
+top band, and every pair was contrast-checked. Recorded in DESIGN.md and the token tables.
+
+D8 answered (2026-12-13): the theme follows the device setting until the player picks one.
+`useTheme` and the no-flash script already did this, so only the docs changed.
+
+2.3–2.5 done (2026-12-13), in `index.html` and `src/index.css`. The class names are listed in
+the CLAUDE.md token section.
+- 2.3: Archivo loads with Inter in one Google Fonts request. `font-archivo` and the nine
+  `text-*` tokens exist (display is `clamp(46px, 6.6vw, 96px)`, as in the prototype).
+- 2.4: the palette is cleared except `white`. The paper colours are plain `@theme` tokens. The
+  counter colours are `@theme inline` tokens reading `--counter-*` variables: day values on
+  `:root`, night values on `.dark`. The disabled fill and label have separate values through
+  Tailwind's `--background-color-*` and `--text-color-*` namespaces. The old ink is now
+  `ink-legacy`.
+- 2.5: `rounded-control`, `rounded-ticket`, `ease-out`, `ease-drawer`; the utilities
+  `perforation-x`/`-y`, `holes-*`, `notch-x`/`-y` and `hatch`; `press` and the
+  `animate-window-in`/`sheet-in`/`fade-in` tokens, each with its reduced-motion version.
+- Tailwind now scans only `index.html` and `src/`. Before, it also read the docs and the
+  vendored skills, and shipped about 13 kB of utilities nothing used. The CSS bundle went
+  from 42.4 to 29.2 kB.
+- Checks: lint and build pass. All 128 rules that left the CSS were checked against `src/`;
+  none is used. Home, Play, How to Play and Join look the same as before, by night and by day,
+  on desktop and phone. A specimen page rendered every new token and utility in both themes.
+- Not yet tokens: the shadows in DESIGN.md (ticket, stub beside the board, docked stub,
+  backdrop), which also change between night and day. Added the same day (see below).
+
+DESIGN.md finished for Phase 3 (2026-12-13). It keeps everything from the seed and adds:
+- Frontmatter that matches `src/index.css` (every colour checked against the code), a
+  `components` group, and the sidecar `.impeccable/design.json` (shadows, motion,
+  breakpoints, nine component snippets and the narrative, copied verbatim).
+- The shadow and backdrop tokens in code: `drop-shadow-ticket`, `drop-shadow-stub`,
+  `shadow-docked` and `backdrop:bg-backdrop`, switching between night and day.
+- Components Phase 3 needs: the room bar with the timer's last 30 seconds and the connection
+  state, notices, field errors, the row menu, number settings, the site header, printed
+  fields, the stub through the game (lobby, round, vote, result), the vote as
+  pick-then-confirm in yellow, and the verdict ticket with its reveal. These are derived from
+  the system and haven't been prototyped.
+- Two changes to the approved round prototype, under a new **No Tell Rule** (a glance at any
+  screen gives no role away): the Spy's secret is printed in white like a location, not
+  yellow; and the Spy-only "Guess the location" button is replaced by a Locations button
+  everyone has, with the guess made inside that sheet.
+- No filled button on the counter: primary actions sit on paper as ink buttons.
+- Phase 3 and 4 rows that still described Departures (mono tiles, a magenta redaction bar,
+  an amber pulse, a departures board, "destination") are re-scoped to match.
+- The user accepted all six of these decisions on 2026-12-13 (the No Tell Rule's two
+  changes, the verdict ticket, the timer without a pulse, primary actions on paper, and
+  plain notices). Phase 3 builds them as written.
+
+Note: the audit also suggested Departure Mono for "more character". It no longer applies: the
+Ticket stubs look uses Archivo alone, with no monospace (DESIGN.md → Typography).
 
 ---
 
@@ -196,13 +289,13 @@ means self-hosting it under `public/` with its OFL licence file.
 | # | Task | Files | Skill | Done when |
 |---|---|---|---|---|
 | 3.1 | [Game] Rebuild the room top bar as a status strip | `GameRoom.jsx` → new `components/room/RoomBar.jsx` | `/impeccable layout` | Shows the code, round, timer and connection state. Leave sits apart from them. |
-| 3.2 | [Game] Redesign the lobby as a check-in board | `Lobby.jsx` | `/impeccable new-work`, `/choreograph` | Code in mono tiles; "Share invite" is the primary action; players appear as they join; host settings in one collapsible row |
-| 3.3 | [Game] Build the boarding-pass reveal with press-and-hold to peek | `RoleCard.jsx` | `/gestures`, `/interrupt-ui`, `/apple-design` | Hidden by default. Hold (touch, mouse or keyboard) to show; release to hide. Can be interrupted mid-slide. The spy's pass has a magenta redaction bar. Instant under reduced motion. A screen reader doesn't announce the secret unprompted. |
-| 3.4 | [Game] Lay out the round with a fixed action bar and a shared destination grid | `Playing.jsx` | `/mobile-native`, `/impeccable layout` | "Call a vote" (and "Guess destination" for the spy) are in a bar clear of the safe area. Everyone can open the grid (D4). The spy's guess is the same grid, interactive, with fixed-height cells. |
-| 3.5 | [Game] Add the final-call timer state | `Timer.jsx` | `/animate` | Turns amber with a gentle pulse for the last 30 seconds; no pulse under reduced motion |
-| 3.6 | [Game] Build pick-then-confirm voting with a one-by-one reveal | `Voting.jsx`, `Results.jsx`, `useGameRoom.js`, migration `0009` (D3) | `/choreograph`, `/interrupt-ui` | During voting only the number voted is readable, by the UI and by the API. At close, votes flip in about 400ms apart. |
-| 3.7 | [Game] Redesign results as a full-bleed verdict screen | `Results.jsx` | `/impeccable bolder`, `/impeccable clarify` | Full screen in the winning side's colour. The verdict is the headline, the spy's name second. Personalised ("You were caught"). Standings set in mono. |
-| 3.8 | [Game] Use the extra width on laptops | room components | `/impeccable adapt` | Optional. At ≥1024px the destination list sits beside the players. |
+| 3.2 | [Game] Redesign the lobby around your stub | `Lobby.jsx` | `/impeccable new-work`, `/choreograph` | The room code is a printed field on your stub, with "Share invite" as the primary ink button and the host's "Start the round" (disabled with its reason until 3 players are here). Players appear as they join, with no entrance animation. Host settings are number settings in one row the host can open. |
+| 3.3 | [Game] Build the stub reveal with press-and-hold to peek | `RoleCard.jsx` | `/gestures`, `/interrupt-ui`, `/apple-design` | Hidden by default. Hold (touch, mouse or keyboard) to show; release to hide. Can be interrupted mid-lift. The Spy's stub differs only in its words (DESIGN.md, the No Tell Rule). A 120ms fade under reduced motion. A screen reader doesn't announce the secret unprompted. |
+| 3.4 | [Game] Lay out the round with a fixed action bar and a shared Locations sheet | `Playing.jsx` | `/mobile-native`, `/impeccable layout` | "Ask for a vote" and "Locations" are in a bar clear of the safe area, the same for every player (the No Tell Rule). Everyone can open the Locations sheet (D4); the Spy picks and confirms a guess in it. Decide what tapping a place does for other players. The sheet has a fixed height. |
+| 3.5 | [Game] Add the final-call timer state | `Timer.jsx` | `/animate` | Turns coral (deep coral by day) for the last 30 seconds with a 200ms colour change. No pulse. Screen readers hear "30 seconds left" once. |
+| 3.6 | [Game] Build pick-then-confirm voting with a one-by-one reveal | `Voting.jsx`, `Results.jsx`, `useGameRoom.js`, migration `0009` (D3) | `/choreograph`, `/interrupt-ui` | Picking a player fills their row yellow, and the stub turns yellow to confirm. During voting only the number voted is readable, by the UI and by the API. At close, the votes print one at a time, 400ms apart (all at once under reduced motion). |
+| 3.7 | [Game] Redesign results as the verdict ticket | `Results.jsx` | `/impeccable bolder`, `/impeccable clarify` | Your stub grows into the verdict ticket. The personalised verdict is the headline ("You were caught"), the Spy's name second, then printed fields for the Spy, the location and the guess. The yellow stub holds the votes. Standings below in serial numerals. |
+| 3.8 | [Game] Use the extra width on laptops | room components | `/impeccable adapt` | Optional. At ≥1024px the locations list sits beside the players. |
 
 **Verify:** `/review-animations` and the impeccable-motion-reviewer agent on every new
 motion. `/break-ui` again. `/impeccable critique` per screen. A live game with 3+ players
@@ -215,11 +308,11 @@ on real phones.
 | # | Task | Files | Skill | Done when |
 |---|---|---|---|---|
 | 4.1 | [Site] Replace the floating glass nav with a thin text header | `Navbar.jsx` | `/impeccable distill` | Wordmark left; Rules and theme toggle inline at every width; no blur, no pill, no hamburger |
-| 4.2 | [Site] Rebuild the homepage around joining and a sample round | `Home.jsx`; delete `FeatureCard.jsx` | `/impeccable new-work` (Persuade), `/choreograph`, taste-skill review | Split hero with a departures board where one row is redacted, and the join row under the headline. Below: a facts line, "A round in thirty seconds", the destination grid, a rules summary and the footer. The board is the only motion on the page. |
+| 4.2 | [Site] Rebuild the homepage around joining and a sample round | `Home.jsx`; delete `FeatureCard.jsx` | `/impeccable new-work` (Persuade), `/choreograph`, taste-skill review | The ticket from the approved prototype: create a room on the coral body, join with a code on the yellow stub. Below: "A round in thirty seconds", the locations list, a rules summary and the footer. Nothing moves on load. |
 | 4.3 | [Site] Merge Play and Join into one entry form | `PlayHub.jsx`, `JoinRoom.jsx`, new `components/CodeInput.jsx` | `/mobile-native`, `/impeccable harden` | One remembered name field, then "Start a room" or a four-box code input. Code boxes auto-advance and accept paste, with no animation on typing. `/play` and `/play/join?code=` both still work. |
 | 4.4 | [Site] Reset the Rules page as a reference document | `HowToPlay.jsx` | `/impeccable layout`, `typeset` (Read) | Numbered sections with hanging numerals, bold key rules, edge cases as margin notes. "Who wins a round?" set as a board. Copy unchanged except for D4. |
 | 4.5 | [Site] Rewrite the marketing copy in the rules page's voice | all marketing pages | `/impeccable clarify` | Every line in the audit's voice table is replaced or cut |
-| 4.6 | [Site] Restyle the footer and quiet the build stamp | `Footer.jsx` | `/impeccable quieter` | Keeps the Spyfall credit. Keeps `v<version> · <commit>` (releases rely on it), but small and set in mono. |
+| 4.6 | [Site] Restyle the footer and quiet the build stamp | `Footer.jsx` | `/impeccable quieter` | Keeps the Spyfall credit. Keeps `v<version> · <commit>` (releases rely on it), but small and set as a serial (condensed, tabular figures). |
 | 4.7 | [Infra] Remove layout shift from the new fonts | `index.html`, `index.css` | `/fix-layout-shift` (D6) | No shift when fonts load, on a slow connection at 375 and 1440px |
 | 4.8 | [Infra] Split the bundle by route | `App.jsx` | `/impeccable optimize` | Optional, from the backlog. The game room loads separately, and the home page bundle shrinks. |
 
