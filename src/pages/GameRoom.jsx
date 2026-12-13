@@ -88,13 +88,13 @@ export default function GameRoom() {
           <>
             {phase === 'lobby' && <Lobby game={game} />}
             {phase === 'playing' && <Playing game={game} />}
-            {/* The vote and the result keep their current look inside the frame until
-                their own tasks (3.6, 3.7) rebuild them. */}
-            {(phase === 'voting' || phase === 'ended') && (
+            {phase === 'voting' && <Voting game={game} />}
+            {/* The result keeps its current look inside the frame until Task 3.7
+                rebuilds it. */}
+            {phase === 'ended' && (
               <RoomFrame game={game}>
                 <div className="px-6 pt-3 min-[760px]:px-0 min-[760px]:pt-10">
-                  {phase === 'voting' && <Voting game={game} />}
-                  {phase === 'ended' && <Results game={game} />}
+                  <Results game={game} />
                 </div>
               </RoomFrame>
             )}

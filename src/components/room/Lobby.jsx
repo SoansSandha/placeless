@@ -3,21 +3,13 @@ import { RoomFrame } from './RoomFrame';
 import { PlayerBoard } from './PlayerBoard';
 import { Stub } from './Stub';
 import { NumberSetting } from './NumberSetting';
+import { DISABLED, INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
 // The server needs 3 players who aren't away to start (start_game, 0008); a room
 // holds up to 15.
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 15;
 const COPIED_MS = 2500;
-
-// Buttons printed on the coral stub. Both carry a 3px edge, so switching between them
-// doesn't move the label.
-const INK =
-  'press cursor-pointer border-ink bg-ink text-white hover:border-ink-hover hover:bg-ink-hover';
-const INK_OUTLINE = 'press cursor-pointer border-ink bg-transparent text-ink';
-const DISABLED = 'cursor-not-allowed border-transparent bg-disabled text-disabled';
-const STUB_BUTTON =
-  'min-h-[54px] rounded-control border-3 px-2.5 py-1.5 text-body-lg leading-[1.1] font-extrabold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink';
 
 // A setting shows the server's value, except right after the host changes it: the new
 // value shows at once and stays until the server has it, so a quick + + doesn't flicker

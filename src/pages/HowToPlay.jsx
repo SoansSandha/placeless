@@ -34,7 +34,7 @@ const STEPS = [
   {
     step: '6',
     title: 'Vote for the Spy',
-    body: 'Everyone, the Spy included, votes for one other player. You can’t vote for yourself, and you can’t change your vote once it’s in. The vote closes when everyone has voted, after 5 minutes, or when the host chooses “Skip & reveal now”. Once it has been open for 30 seconds, it stops waiting for anyone who’s away.',
+    body: 'Everyone, the Spy included, votes for one other player: pick them, then confirm. You can’t vote for yourself, and you can’t change your vote once it’s in. The vote closes when everyone has voted, after 5 minutes, or when the host chooses “Close the vote now”. Once it has been open for 30 seconds, it stops waiting for anyone who’s away.',
   },
 ];
 
