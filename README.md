@@ -66,6 +66,8 @@ There is no auth server; a player's identity is an unguessable UUID kept in thei
 ## Getting started
 
 **Prerequisites:** Node 22, npm, and a free [Supabase](https://supabase.com) project.
+`package.json` pins Node `22.x`, and version managers like nvm use that pin. If yours says
+Node 22 isn't installed, run `nvm install 22`.
 
 ```bash
 # 1. Install dependencies

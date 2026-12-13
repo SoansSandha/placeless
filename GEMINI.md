@@ -164,9 +164,9 @@ Write clean, production-quality code at all times. These apply to every file you
 
 ## Current Status
 
-Update this section at the end of every session. Treat this as the source of truth for what is and isn't done. _Last updated: 2026-06-13._
+Update this section at the end of every session. Treat this as the source of truth for what is and isn't done. _Last updated: 2026-12-13._
 
-> **Built ≠ shipped.** Everything under "Built this session" is code-complete with lint + build green, but the game does **not** run until the SQL migrations are applied to Supabase (see "To ship / verify").
+> **Live** at https://placeless.vercel.app, on v1.2.1 (`main` @ `5aa4518`, deployed by Vercel on 2026-12-13). Vercel deploys every push to `main`.
 
 ### ✅ Done — scaffold, design, marketing + entry flow
 - [x] Vite + React project initialized
@@ -185,7 +185,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] Join page (`/play/join`) built
 - [x] How to Play (`/play/how-to-play`) built
 
-### 🔨 Built this session — code complete, pending DB apply + playtest
+### ✅ Done — game room + backend
 - [x] Anonymous identity (`src/lib/player.js`) + room create/join moved to server RPCs in `useRoom` (fixes the capacity race + duplicate-name gaps)
 - [x] `useGameRoom` hook — realtime subscribe→refetch, reconnect-on-mount, host auto-promotion, all game actions, subscription cleanup on unmount
 - [x] Room page (`/room/:code`) — Lobby state (roster, code share, host timer selector, start gate)
@@ -197,17 +197,28 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] Adversarial review pass (SQL/RLS, hard rules, React/spec); real findings fixed
 - [x] Lint clean + production build green
 
-### ⏳ To ship / verify (the remaining work)
+### 🚀 Shipped
+- [x] **Launched** (June 2026): play and join pages, the game room, room controls, dark mode and branding (PRs #2–#8)
+- [x] **Vercel** connected to GitHub and deploying `main` to https://placeless.vercel.app, with `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` set. SPA rewrite and Node 22 pin in PR #9; Web Analytics and Speed Insights in PR #11
+- [x] **Room capacity raised to 15** (PR #12, 2026-09-17). Verified live: the 16th player is turned away
+- [x] **Released 2026-12-13:** stale-vote fix (#13); realtime re-sync, host handover and the spy-assignment fix (#17); v1.1.0 version and commit in the footer (#19); v1.1.1 navbar on phones and How to Play rules (#23); v1.2.0 away players, the Spy leaving, the next-round minimum and clearer room codes (#26); v1.2.1 friendlier errors, bold text, lobby and button fixes (#29)
+
+### 🗄️ Database — production Supabase (no staging)
+- [x] **`0001`–`0004` live**: the live game runs on the schema and RPCs they create
 - [x] **Applied `0005_clear_votes_on_new_game.sql` to the live project** (2026-09-16) — fixes the vote-lock bug (a previous game's votes were read as the new game's, disabling every player's vote button so the host had to skip). Also cleans up rows already on file, which unblocks any room stuck on the voting screen
 - [x] **Applied `0006_atomic_role_assignment.sql` to the live project** (2026-12-12) — `start_game` / `next_round` assign the spy in the same `UPDATE` that resets every player, so no realtime event singles out the spy's row
 - [x] **Applied `0007_presence_host_failover.sql` to the live project** (2026-12-12, before the client shipped) — heartbeats + automatic host handover after 90s of host silence (a host who closed the tab without pressing Leave used to freeze the room)
 - [x] **Applied `0008_away_players.sql` to the live project** (2026-12-13, before the client shipped): players with no heartbeat for 90s count as away and are left out of the vote counts; the spy leaving mid-round ends it; `next_round` rechecks the 3-player minimum; room codes drop O/0/I/1
-- [ ] **Apply SQL migrations to Supabase** in order: `0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008`. `0002` rewrites RLS + column grants — review against the existing dashboard config first
-- [ ] **Verify realtime column secrecy** — a `players` subscription must NOT deliver `is_spy` (see `supabase/README.md`); this is the linchpin of the anti-cheat model
-- [ ] End-to-end multiplayer playtest: create → join → start → reveal → accuse → vote → results → play again (plus host-leaves promotion + refresh reconnect)
-- [ ] Commit + push `feat/play-and-join-pages`; open PR
-- [ ] Vercel connected to GitHub and deployed (set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`)
+- New migrations: the maintainer runs them in the Supabase SQL editor. A migration that a new client depends on must be live before that client ships
+
+### 🎨 Redesign prep
+- [x] **Third-party design skills added** (PR #30, 2026-12-13): Impeccable and 20 of Emil Kowalski's skills are copied into `.claude/skills/` and `.claude/agents/`, and taste-skill is a Claude Code plugin declared in `.claude/settings.json`. They are Claude Code tools and advise only: `DESIGN.md` and the Hard Rules still decide. Sources, licenses and setup are in `.claude/skills/SOURCES.md`; which skill to use for what is in `CLAUDE.md` → Design Skills
+
+### ⏳ Still open
+- [ ] **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13: during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or `location`. Still to run: the `anon` `select` check in `supabase/README.md`
+- [ ] **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out), a player who backgrounds the app mid-round, and a refresh mid-game. Live games on 2026-12-13 already confirmed the round start and the host handover
 
 ### 🧊 Backlog / optional
-- [ ] Code-split the bundle (~594 kB; framer-motion + supabase) toward the < 2s-to-interactive goal
+- [ ] Code-split the bundle (~620 kB; framer-motion + supabase) toward the < 2s-to-interactive goal
 - [ ] Reconcile this file's Tech Stack (React 18 / RR v6) with what's installed (React 19 / RR 7)
+- [ ] Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game enforces: away players, host handover, the Spy leaving and the next-round minimum

@@ -217,7 +217,9 @@ versions and how to update them are in `.claude/skills/SOURCES.md`. Don't edit t
 Rules are updated for the redesign, treat palettes, fonts, radii or easings a skill
 proposes as proposals. Inter, pill buttons, the hero gradient mesh and the `motion.*`
 tokens stay. `/pick-ui-library` suggestions still need the user's OK (no new dependencies).
-`/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm before running them.
+`/fix-layout-shift` tells the agent to run `npm i -D playwright-core`; that adds a dependency,
+so ask first. `/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm
+before running them.
 
 **Third-party assets keep their credits.** Photos, icons, logos and fonts a skill brings into
 the app (taste-skill's photo and icon libraries, for example) are licensed separately from
@@ -256,38 +258,35 @@ the skills, and they ship with the game.
 ## Status & Tasks
 
 `GEMINI.md` → **Current Status** is the canonical, session-updated checklist; keep the two
-in sync. Snapshot as of 2026-06-13:
+in sync. Snapshot as of 2026-12-13:
 
-**Done & code-complete (lint + build green):** marketing site (`/`), entry flow (`/play`,
-`/play/join`), `How to Play`, the full game room (`/room/:code`) across all five phases,
-the `useGameRoom` realtime hook, RPC-backed `useRoom`, and the `supabase/migrations/` SQL
-(schema, RLS + column-grant secrecy, `SECURITY DEFINER` RPCs, realtime + cleanup cron).
+**Live:** https://placeless.vercel.app, on v1.2.1 (`main` @ `5aa4518`, deployed 2026-12-13).
+Vercel deploys every push to `main`; see **Releases & version numbers** above. The marketing
+site, entry flow, How to Play and the full game room are all live.
 
-> ⚠️ **Built ≠ shipped.** The game does **not** run until the SQL migrations are applied to
-> Supabase. I can't apply them (no Supabase access; `service_role` is forbidden) — that's a
-> manual step for a maintainer.
+**Database:** migrations `0001`–`0008` are all on the production Supabase project, and there
+is no staging project. `0005`–`0008` were applied on 2026-09-16, 2026-12-12 (`0006`, `0007`)
+and 2026-12-13; the live game runs on the schema and RPCs that `0001`–`0004` create. I can't
+apply migrations (no Supabase access; `service_role` is forbidden): the maintainer runs them
+in the SQL editor, with verification queries I provide. A migration that a new client depends
+on must be live before that client ships.
 
-**Remaining tasks (in order):**
+**Redesign prep (2026-12-13):** third-party design skills were added in PR #30 (Impeccable
+and Emil Kowalski's skills in `.claude/`, taste-skill as a plugin). See **Design Skills** above.
 
-1. **Apply SQL migrations** `0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008` in the Supabase SQL editor. `0002`
-   replaces RLS + re-grants column privileges — review against existing dashboard config first.
-   `0005` is the vote-lock bugfix (stale votes colliding with a new game's rounds); it was
-   applied to the live project on 2026-09-16. `0006` assigns the spy in the same `UPDATE` that
-   resets every player, so no realtime event singles out the spy's row; applied to the live
-   project on 2026-12-12. `0007` adds heartbeats and hands host over when the host has been
-   silent for 90s; it must be live **before** the client that calls `heartbeat` deploys. Applied
-   to the live project on 2026-12-12. `0008` marks players with no heartbeat for 90s as away and
-   leaves them out of the vote counts, ends the round if the spy leaves, rechecks the 3-player
-   minimum in `next_round`, and drops look-alike characters from room codes. Run it before the
-   matching client ships (the old client still works, but its vote counts can read one high).
-   Applied to the live project on 2026-12-13.
-2. **Verify realtime column secrecy** — confirm a `players` subscription does not deliver
-   `is_spy` (per `supabase/README.md`). This is the anti-cheat linchpin.
-3. **End-to-end playtest** — create → join → start → reveal → accuse → vote → results →
-   play again; plus host-leaves promotion and mid-game refresh reconnect.
-4. **Commit + push** `feat/play-and-join-pages` and open a PR (only when asked).
-5. **Deploy** — connect Vercel to GitHub; set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`.
+**Still open:**
 
-**Backlog (optional):** code-split the ~594 kB bundle (framer-motion + supabase) toward the
-< 2s-to-interactive goal; reconcile the React 18 / RR v6 wording with the installed
-React 19 / RR 7.
+1. **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13:
+   during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or
+   `location`. Still to run: the `anon` `select` check in `supabase/README.md`. This is the
+   anti-cheat linchpin.
+2. **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out),
+   a player who backgrounds the app mid-round, and a refresh mid-game. Live games on
+   2026-12-13 already confirmed the round start and the host handover.
+
+**Backlog (optional):**
+
+- Code-split the ~620 kB bundle (framer-motion + supabase) toward the < 2s-to-interactive goal.
+- Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
+- Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
+  enforces: away players, host handover, the Spy leaving and the next-round minimum.

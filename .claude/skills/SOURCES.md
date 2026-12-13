@@ -13,11 +13,13 @@ place: changes get lost on the next update. Put project-specific guidance in
 
 **Taste-skill** ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill), MIT) is
 1,600+ files and 39 MB of photos, icons and demo pages, so it isn't copied in. It's
-declared in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`).
-Claude Code asks each person to install it the first time they trust this folder. It
-lands in `~/.claude/plugins/`, outside the repo. Call it as
+declared in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`). It
+installs to `~/.claude/plugins/`, outside the repo. Call it as
 `/taste-skill:design-taste-frontend`.
 
+- Install: trusting this folder adds the taste-skill marketplace, but it may not install
+  the plugin itself. If `/taste-skill:design-taste-frontend` doesn't show up in the `/`
+  menu, run `/plugin install taste-skill@taste-skill`, then start a new session.
 - Update: `/plugin update`. It isn't pinned. To hold everyone on one version, add
   `"ref": "<full commit id>"` to its `source` in `settings.json`. The version reviewed
   when it was added was tasteskill 2.5.1 at `952435f63acece7d2fcb4b4d3c1786c1c43603e0`.
@@ -45,6 +47,14 @@ lands in `~/.claude/plugins/`, outside the repo. Call it as
   on first use to fetch the engine.
 - Taste-skill's scripts (plugin): Node 22+, Chrome/Edge/Chromium (`CHROME_PATH` if non-standard),
   optional ffmpeg. They install nothing; fonts and extra photos/icons are fetched online.
+  They run from the project folder, so they use the Node that `package.json` pins (22.x).
+  With nvm-windows, "Node.js v22.x.x is not installed" means run `nvm install 22`.
+- Emil's `/fix-layout-shift`: a browser, plus `playwright-core`, which it adds as a dev
+  dependency (ask first, per the Hard Rules), and ffmpeg for its side-by-side videos.
+- ffmpeg is a system program, so install it once per machine, not in this project. The
+  skills need its `libx264` and `libwebp` encoders, which the common builds include.
+  Windows: `winget install Gyan.FFmpeg.Essentials`. macOS: `brew install ffmpeg`. Then
+  restart your editor so it sees the new PATH.
 - When committing on Windows, keep the launcher executable for macOS/Linux:
   `git add --chmod=+x .claude/skills/impeccable/scripts/impeccable`.
 
