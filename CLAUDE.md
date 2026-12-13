@@ -207,6 +207,42 @@ code — translate them to Tailwind utilities / arbitrary values as below.
 
 ---
 
+## Design Skills (`.claude/skills/`)
+
+Third-party design skills are vendored for the redesign. Taste-skill is the exception: it's
+too large to copy in, so it's a plugin declared in `.claude/settings.json`. Sources,
+versions and how to update them are in `.claude/skills/SOURCES.md`. Don't edit them in place.
+
+**They advise; this file and `DESIGN.md` still decide.** Until `DESIGN.md` and the Hard
+Rules are updated for the redesign, treat palettes, fonts, radii or easings a skill
+proposes as proposals. Inter, pill buttons, the hero gradient mesh and the `motion.*`
+tokens stay. `/pick-ui-library` suggestions still need the user's OK (no new dependencies).
+`/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm before running them.
+
+**Third-party assets keep their credits.** Photos, icons, logos and fonts a skill brings into
+the app (taste-skill's photo and icon libraries, for example) are licensed separately from
+the skills, and they ship with the game.
+- Before shipping one, check its license allows the use, and keep the attribution it requires
+  where players can see it. Taste-skill puts photo credits in one footer line: keep that line
+  whenever the footer changes.
+- Brand logos are trademarks too. Only use them to name the brand, never to imply endorsement.
+- Write code from a skill's guidance; don't copy whole files from `.claude/` into `src/`. If a
+  file has to be reused as-is, keep its copyright and license notice at the top.
+
+| Job | Reach for |
+|---|---|
+| Capture product context before redesigning | `/impeccable init` (writes `PRODUCT.md`, leaves `DESIGN.md` alone) |
+| Critique or audit the current UI | `/impeccable critique` · `/impeccable audit` |
+| New visual direction for a screen or flow | `/impeccable` (`shape` first) |
+| Marketing home page (`/`) | `/taste-skill:design-taste-frontend` (plugin; built for landing/company sites, not the game room) |
+| Build an animation · coordinate several | `/animate` · `/choreograph` |
+| Review or clean up motion | `/review-animations` · `/improve-animations` · `/remove-animations` · `/interrupt-ui` |
+| Make it feel native on phones | `/mobile-native` · `/gestures` |
+| Stress-test layouts | `/break-ui` · `/fix-layout-shift` |
+| Not sure which skill | `/ask-emil` |
+
+---
+
 ## When in Doubt
 
 - Ask before installing any new dependency.

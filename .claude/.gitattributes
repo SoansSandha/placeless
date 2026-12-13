@@ -1,0 +1,6 @@
+# This repo has core.autocrlf=true. Without these rules a Windows checkout
+# rewrites the vendored skill launchers with CRLF, and they stop running:
+# sh fails on "\r" and cmd.exe misparses LF-only batch files.
+# Rules copied from pbakaus/impeccable.
+**/scripts/impeccable text eol=lf
+*.cmd text eol=crlf

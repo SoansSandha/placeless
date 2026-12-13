@@ -115,4 +115,19 @@ and apply the Supabase migrations to the same project the deployment points at.
 
 ## License
 
-Open source. Inspired by Spyfall.
+[MIT](LICENSE). Inspired by Spyfall.
+
+### Third-party design skills
+
+Placeless is designed with the help of third-party AI agent skills. They're development
+tools, not part of the deployed game, and they keep their own licenses: the MIT license
+above doesn't cover them. Thanks to their authors.
+
+| Skill | Author | License | In this repo |
+|---|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | copied into `.claude/skills/impeccable/` and `.claude/agents/` |
+| [Skills for designers and engineers](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT | copied into `.claude/skills/` |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | Leonxlnx | MIT | not copied in; installed as a Claude Code plugin |
+
+Pinned versions and the full license texts are in
+[.claude/skills/SOURCES.md](.claude/skills/SOURCES.md).

@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Tailwind scans the whole repo for class names. Keep the vendored agent skills in
+   .claude/ out of that scan, or class names in their docs and scripts add about 2 KB
+   of unused utilities to the bundle. */
+@source not "../.claude";
+
 /* Manual (class-based) dark mode: `dark:` applies whenever a `.dark` ancestor is
    present. useTheme + the no-flash script in index.html toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
