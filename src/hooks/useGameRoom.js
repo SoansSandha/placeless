@@ -1,7 +1,14 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { getPlayerId } from '../lib/player';
+
+// One action fans out into a burst of realtime events (start_game updates every
+// player row and the room), so bursts this close together share one re-sync.
+const REFETCH_DEBOUNCE_MS = 150;
+
+// Must stay well under the 90 seconds heartbeat() waits before handing host over.
+const HEARTBEAT_INTERVAL_MS = 20000;
 
 /**
  * The live game-room data layer. Subscribes to Supabase Realtime as a *signal*
@@ -92,29 +99,67 @@ export function useGameRoom(code) {
     return () => { active = false; };
   }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults, navigate]);
 
-  // --- realtime: refetch on any change to this room --------------------------
+  // --- full re-sync ------------------------------------------------------------
+  // Realtime events can be missed: a backgrounded tab or a dropped socket misses
+  // them outright, and a DELETE on a filtered subscription is never delivered (so
+  // a player leaving only shows up through leave_room's touch of the room row).
+  // So every signal re-reads the whole room instead of guessing which part changed.
+  const refetchAll = useCallback(async () => {
+    const r = await fetchRoom();
+    if (!r) return; // fetch failed, or the room is gone (the page shows it closed)
+    // drop a finished round's results so they can't flash up when the next round ends
+    if (r.status !== 'ended') setResults(null);
+    const reads = [fetchMe(), fetchPlayers()];
+    if (r.status === 'voting') reads.push(fetchVotes());
+    if (r.status === 'ended') reads.push(fetchResults());
+    await Promise.all(reads);
+  }, [fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults]);
+
+  const refetchTimer = useRef(null);
+  const scheduleRefetch = useCallback(() => {
+    clearTimeout(refetchTimer.current);
+    refetchTimer.current = setTimeout(refetchAll, REFETCH_DEBOUNCE_MS);
+  }, [refetchAll]);
+
+  // Don't let a pending re-sync fire after the room unmounts. The ref object is
+  // copied so the cleanup reads the timer that is pending at unmount time.
+  useEffect(() => {
+    const timer = refetchTimer;
+    return () => clearTimeout(timer.current);
+  }, []);
+
+  // --- realtime: any change to this room is a signal to re-sync ---------------
   useEffect(() => {
     const channel = supabase
       .channel(`room:${roomCode}`)
       .on('postgres_changes',
         { event: '*', schema: 'public', table: 'rooms', filter: `room_code=eq.${roomCode}` },
-        () => {
-          fetchRoom().then((r) => {
-            if (r?.status === 'voting') fetchVotes();
-            if (r?.status === 'ended') fetchResults();
-          });
-          fetchMe();
-        })
+        scheduleRefetch)
       .on('postgres_changes',
         { event: '*', schema: 'public', table: 'players', filter: `room_code=eq.${roomCode}` },
-        () => { fetchPlayers(); fetchMe(); })
+        scheduleRefetch)
       .on('postgres_changes',
         { event: '*', schema: 'public', table: 'votes', filter: `room_code=eq.${roomCode}` },
-        () => { fetchVotes(); })
-      .subscribe();
+        scheduleRefetch)
+      // SUBSCRIBED fires on the first join and again after every automatic rejoin,
+      // so this catches up on whatever changed while the socket was down (and in
+      // the gap between the initial load and the subscription going live).
+      .subscribe((status) => { if (status === 'SUBSCRIBED') scheduleRefetch(); });
     // Always clean up the subscription on unmount to avoid leaks / dupes.
     return () => { supabase.removeChannel(channel); };
-  }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults]);
+  }, [roomCode, scheduleRefetch]);
+
+  // A backgrounded tab (phones especially) can sit on a dead socket for minutes
+  // and miss every event in that window, so re-sync as soon as the player is back.
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === 'visible') scheduleRefetch(); };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', scheduleRefetch);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', scheduleRefetch);
+    };
+  }, [scheduleRefetch]);
 
   // --- clock sync: learn the server's clock once so the countdown can correct for
   // a skewed local clock (otherwise a fast client sits stuck at 00:00) -----------
@@ -137,6 +182,28 @@ export function useGameRoom(code) {
       supabase.rpc('promote_host', { p_player_uuid: playerUuid, p_room_code: roomCode });
     }
   }, [players, me, playerUuid, roomCode]);
+
+  // --- heartbeat: tells the server this player is still here, so heartbeat() can
+  // hand host to the next player if the host vanishes without pressing Leave (the
+  // server waits 90s). Beating every 20s stays inside that even when a background
+  // tab's timers are throttled to about once a minute.
+  const meId = me?.id;
+  useEffect(() => {
+    if (!meId) return; // only seated players heartbeat
+    const beat = () => {
+      supabase.rpc('heartbeat', { p_player_uuid: playerUuid, p_room_code: roomCode })
+        .then(({ error }) => { if (error) console.error('heartbeat', error); });
+    };
+    beat();
+    const interval = setInterval(beat, HEARTBEAT_INTERVAL_MS);
+    // a tab coming back from the background reports in at once, not up to 20s later
+    const onVisible = () => { if (document.visibilityState === 'visible') beat(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [meId, playerUuid, roomCode]);
 
   // --- actions ----------------------------------------------------------------
   const call = useCallback(async (fn, extra = {}) => {
