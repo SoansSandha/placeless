@@ -112,7 +112,6 @@ These apply at all times. Do not violate them for any reason.
 - **Never use rounded-rectangle buttons** — always pill shape (`rounded-full` / `border-radius: 9999px`)
 - **Never use sharp corners** — always use the rounded tokens (min `rounded-2xl` for cards)
 - **Never use linear animations for UI triggers** — always use `motion.bounce` (spring) for buttons and transitions
-- **Never remove the gradient mesh from the homepage hero** — a bare canvas hero breaks the brand
 - **Never use default Tailwind color names for brand colors** — use hex arbitrary values as defined in the token translation table above
 - **Never load Sohne** — use Inter from Google Fonts
 - **Never install a new dependency** without being explicitly asked

@@ -113,7 +113,6 @@ These apply at all times. Do not violate them for any reason.
 - **Never use rounded-rectangle buttons** — always pill shape (`rounded-full` / `border-radius: 9999px`).
 - **Never use sharp corners** — always use the rounded tokens (min `rounded-2xl` for cards).
 - **Never use linear animations for UI triggers** — always use `motion.bounce` (spring) for buttons and transitions.
-- **Never remove the gradient mesh from the homepage hero** — a bare canvas hero breaks the brand.
 - **Never use default Tailwind color names for brand colors** — use hex arbitrary values as defined in the token translation table below.
 - **Never load Sohne** — use Inter from Google Fonts.
 - **Never install a new dependency** without being explicitly asked.
@@ -215,8 +214,9 @@ versions and how to update them are in `.claude/skills/SOURCES.md`. Don't edit t
 
 **They advise; this file and `DESIGN.md` still decide.** Until `DESIGN.md` and the Hard
 Rules are updated for the redesign, treat palettes, fonts, radii or easings a skill
-proposes as proposals. Inter, pill buttons, the hero gradient mesh and the `motion.*`
-tokens stay. `/pick-ui-library` suggestions still need the user's OK (no new dependencies).
+proposes as proposals. Inter, pill buttons and the `motion.*` tokens stay. (The hero
+gradient mesh was removed on 2026-12-13: it never rendered. See
+`docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.) `/pick-ui-library` suggestions still need the user's OK (no new dependencies).
 `/fix-layout-shift` tells the agent to run `npm i -D playwright-core`; that adds a dependency,
 so ask first. `/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm
 before running them.
