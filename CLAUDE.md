@@ -233,14 +233,17 @@ the `useGameRoom` realtime hook, RPC-backed `useRoom`, and the `supabase/migrati
 
 **Remaining tasks (in order):**
 
-1. **Apply SQL migrations** `0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007` in the Supabase SQL editor. `0002`
+1. **Apply SQL migrations** `0001 → 0002 → 0003 → 0004 → 0005 → 0006 → 0007 → 0008` in the Supabase SQL editor. `0002`
    replaces RLS + re-grants column privileges — review against existing dashboard config first.
    `0005` is the vote-lock bugfix (stale votes colliding with a new game's rounds); it was
    applied to the live project on 2026-09-16. `0006` assigns the spy in the same `UPDATE` that
    resets every player, so no realtime event singles out the spy's row; applied to the live
    project on 2026-12-12. `0007` adds heartbeats and hands host over when the host has been
    silent for 90s; it must be live **before** the client that calls `heartbeat` deploys. Applied
-   to the live project on 2026-12-12.
+   to the live project on 2026-12-12. `0008` marks players with no heartbeat for 90s as away and
+   leaves them out of the vote counts, ends the round if the spy leaves, rechecks the 3-player
+   minimum in `next_round`, and drops look-alike characters from room codes. Run it before the
+   matching client ships (the old client still works, but its vote counts can read one high).
 2. **Verify realtime column secrecy** — confirm a `players` subscription does not deliver
    `is_spy` (per `supabase/README.md`). This is the anti-cheat linchpin.
 3. **End-to-end playtest** — create → join → start → reveal → accuse → vote → results →
