@@ -53,6 +53,7 @@ export function PlayerList({
             <span className="flex items-center gap-2 shrink-0">
               {showReady && p.is_ready && <Badge tone="ready">Ready</Badge>}
               {showVoteCall && p.wants_vote && <Badge tone="vote">Wants vote</Badge>}
+              {p.is_away && <Badge>Away</Badge>}
               {p.is_host && <Badge tone="host">Host</Badge>}
               {showScore && (
                 <span className="tnum text-sm font-black text-[#0d253d] dark:text-[#eef1fb]">

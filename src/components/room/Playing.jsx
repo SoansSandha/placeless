@@ -10,11 +10,13 @@ export function Playing({ game }) {
   const { room, players, me, callVote, promoteToHost, spyGuess, expireTimer, clockOffset } = game;
   const [guessing, setGuessing] = useState(false);
 
-  // Anyone can call a vote; it triggers once at least half the room has called.
-  const total = players.length;
-  const calledCount = players.filter((p) => p.wants_vote).length;
+  // Anyone can call a vote; it triggers once at least half the players here have
+  // called. Players who are away don't count either way (same rule as the server).
+  const here = players.filter((p) => !p.is_away);
+  const total = here.length;
+  const calledCount = here.filter((p) => p.wants_vote).length;
   const myWantsVote = players.find((p) => p.id === me?.id)?.wants_vote ?? false;
-  const needed = Math.ceil(total / 2);
+  const needed = Math.max(1, Math.ceil(total / 2));
 
   return (
     <div className="w-full max-w-[640px] mx-auto">
@@ -50,7 +52,7 @@ export function Playing({ game }) {
               : `Call a Vote (${calledCount}/${total})`}
           </Button>
           <p className="text-center text-[#64748d] dark:text-[#8b95b8] text-xs font-medium">
-            A vote starts when at least half the room ({needed} of {total}) calls for one.
+            A vote starts when at least half the players here ({needed} of {total}) call for one.
           </p>
           {me?.is_spy && (
             <Button variant="secondary" className="w-full py-4" onClick={() => setGuessing(true)}>

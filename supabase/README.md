@@ -15,6 +15,7 @@ extend it. They are written to be **idempotent / safe to re-run**.
 | `migrations/0005_clear_votes_on_new_game.sql` | **Bugfix.** Clears a room's `votes` whenever a game resets to round 1 (`start_game` / `play_again`), plus a one-time cleanup of rows already on file. Without it the previous game's votes were read as the new game's — locking every player out of the vote. |
 | `migrations/0006_atomic_role_assignment.sql` | **Bugfix.** `start_game` / `next_round` now reset roles and assign the spy in a single `UPDATE`. Assigning the spy in a separate statement produced one extra realtime event, for the spy's row only. |
 | `migrations/0007_presence_host_failover.sql` | **Bugfix.** Private `player_presence` table (RLS on, no grants, not in the realtime publication) plus a `heartbeat` RPC that clients call every ~20s. When the host has been silent for more than 90s, the next heartbeat hands host to the earliest-joined player still present. Without it, a host who closed the tab without pressing Leave froze the room. |
+| `migrations/0008_away_players.sql` | **Bugfix.** A player with no heartbeat for more than 90s counts as away (`player_is_away`, and a new `is_away` column on `players_public`). Away players don't count toward calling a vote, aren't waited for once a vote has been open 30s, aren't dealt the spy, don't count toward the 3 players a round needs, and give up their name or seat in a lobby if someone needs it. `heartbeat` re-checks both vote rules. Also: the spy leaving mid-round ends it as a players' win with no points, `next_round` rechecks the 3-player minimum, and new room codes leave out O, 0, I and 1. |
 
 ## How to apply
 
@@ -25,7 +26,7 @@ will *replace* the read policies and re-grant column privileges to match this ca
 ```
 0001_schema.sql  →  0002_security.sql  →  0003_functions.sql  →  0004_realtime_cron.sql
   →  0005_clear_votes_on_new_game.sql  →  0006_atomic_role_assignment.sql
-  →  0007_presence_host_failover.sql
+  →  0007_presence_host_failover.sql  →  0008_away_players.sql
 ```
 
 `0004` requires the **pg_cron** extension (Database → Extensions). The realtime publication

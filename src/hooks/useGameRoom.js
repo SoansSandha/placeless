@@ -186,13 +186,19 @@ export function useGameRoom(code) {
   // --- heartbeat: tells the server this player is still here, so heartbeat() can
   // hand host to the next player if the host vanishes without pressing Leave (the
   // server waits 90s). Beating every 20s stays inside that even when a background
-  // tab's timers are throttled to about once a minute.
+  // tab's timers are throttled to about once a minute. The same 90s limit marks a
+  // player as away (0008): away players are left out of the vote counts.
   const meId = me?.id;
   useEffect(() => {
     if (!meId) return; // only seated players heartbeat
     const beat = () => {
       supabase.rpc('heartbeat', { p_player_uuid: playerUuid, p_room_code: roomCode })
-        .then(({ error }) => { if (error) console.error('heartbeat', error); });
+        .then(({ error }) => {
+          if (error) { console.error('heartbeat', error); return; }
+          // Going away fires no realtime event (presence is private and unpublished),
+          // so re-read the roster's is_away flags on every beat.
+          fetchPlayers();
+        });
     };
     beat();
     const interval = setInterval(beat, HEARTBEAT_INTERVAL_MS);
@@ -203,7 +209,7 @@ export function useGameRoom(code) {
       clearInterval(interval);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [meId, playerUuid, roomCode]);
+  }, [meId, playerUuid, roomCode, fetchPlayers]);
 
   // --- actions ----------------------------------------------------------------
   const call = useCallback(async (fn, extra = {}) => {

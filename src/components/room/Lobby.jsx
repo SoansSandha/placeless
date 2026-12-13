@@ -6,8 +6,10 @@ import { PlayerList } from './PlayerList';
 export function Lobby({ game }) {
   const { room, players, me, setTimer, setRounds, startGame, promoteToHost } = game;
   const isHost = me?.is_host;
-  const canStart = players.length >= 3;
-  const needed = 3 - players.length;
+  // the server needs 3 players who aren't away to start (0008)
+  const hereCount = players.filter((p) => !p.is_away).length;
+  const canStart = hereCount >= 3;
+  const needed = 3 - hereCount;
 
   // Local values track the slider drags smoothly; we only write to the server on
   // release / keyboard change so we don't spam the RPC on every pixel. Only the
