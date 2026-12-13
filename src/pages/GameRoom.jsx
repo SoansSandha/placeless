@@ -27,19 +27,19 @@ export default function GameRoom() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        className="fixed top-4 left-4 right-4 z-50 px-8 py-4 flex items-center justify-between max-w-[1200px] mx-auto w-full bg-white/80 dark:bg-[#14163a]/80 backdrop-blur-[16px] border border-white/40 dark:border-white/10 rounded-[28px] shadow-xl"
+        className="fixed top-4 left-4 right-4 z-50 px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 max-w-[1200px] mx-auto bg-white/80 dark:bg-[#14163a]/80 backdrop-blur-[16px] border border-white/40 dark:border-white/10 rounded-[28px] shadow-xl"
       >
-        <Link to="/" className="flex items-center gap-2 text-[24px] font-bold tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb]">
+        <Link to="/" className="flex items-center gap-2 shrink-0 text-[20px] sm:text-[24px] font-bold tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb]">
           <img src={logo} alt="" className="h-8 w-8 shrink-0" />
           <span>Placeless<span className="text-[#533afd]">.</span></span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           {room && me && (
             <>
               <span className="tnum text-sm font-bold tracking-[2px] text-[#64748d] dark:text-[#8b95b8] hidden sm:inline">
                 {room.room_code}
               </span>
-              <Button variant="ghost" className="px-5 py-2 text-sm" onClick={leaveRoom}>
+              <Button variant="ghost" className="px-5 py-2 text-sm max-sm:px-4!" onClick={leaveRoom}>
                 Leave
               </Button>
             </>
