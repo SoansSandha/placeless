@@ -217,7 +217,9 @@ versions and how to update them are in `.claude/skills/SOURCES.md`. Don't edit t
 Rules are updated for the redesign, treat palettes, fonts, radii or easings a skill
 proposes as proposals. Inter, pill buttons, the hero gradient mesh and the `motion.*`
 tokens stay. `/pick-ui-library` suggestions still need the user's OK (no new dependencies).
-`/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm before running them.
+`/fix-layout-shift` tells the agent to run `npm i -D playwright-core`; that adds a dependency,
+so ask first. `/learn-taste` and `/impeccable document` write to `DESIGN.md`, so confirm
+before running them.
 
 **Third-party assets keep their credits.** Photos, icons, logos and fonts a skill brings into
 the app (taste-skill's photo and icon libraries, for example) are licensed separately from
