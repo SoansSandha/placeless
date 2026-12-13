@@ -34,11 +34,19 @@ export default function GameRoom() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden bg-counter text-on-counter">
+    // overflow-x-clip, not -hidden: hidden makes this a scroll container, and the stub
+    // docked to the bottom of a phone screen would stick to it instead of the screen.
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-counter text-on-counter">
       <RoomBar game={game} onLeave={handleLeave} />
 
-      <main className="flex-grow px-6 pt-6 pb-20 min-[760px]:pt-10">
-        <div className="w-full">
+      {/* A column that fills the screen, so the round can push your stub to the bottom.
+          On a phone the stub is the last thing on the page, with no gap under it. */}
+      <main
+        className={`flex flex-grow flex-col px-6 pt-6 min-[760px]:pt-10 ${
+          phase === 'playing' ? 'min-[760px]:pb-20' : 'pb-20'
+        }`}
+      >
+        <div className="flex w-full flex-grow flex-col">
           {loading && (
             <p className="text-center font-archivo text-body text-quiet">Loading room…</p>
           )}
@@ -63,9 +71,21 @@ export default function GameRoom() {
 
           {!loading && !closed && (
             <>
+              {/* A notice, not coral: coral means you and your secret. It sits under the
+                  room bar, where it's seen without scrolling past your docked stub. */}
+              {actionError && (
+                <p
+                  role="alert"
+                  className="mx-auto mb-6 w-full max-w-[560px] rounded-control bg-row px-4 py-3 font-archivo text-body font-bold text-on-counter"
+                >
+                  {actionError}
+                </p>
+              )}
+
               <AnimatePresence mode="wait">
                 <motion.div
                   key={phase}
+                  className="flex flex-grow flex-col"
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -16 }}
@@ -77,16 +97,6 @@ export default function GameRoom() {
                   {phase === 'ended' && <Results game={game} />}
                 </motion.div>
               </AnimatePresence>
-
-              {/* A notice, not coral: coral means you and your secret. */}
-              {actionError && (
-                <p
-                  role="alert"
-                  className="mx-auto mt-6 max-w-[560px] rounded-control bg-row px-4 py-3 font-archivo text-body font-bold text-on-counter"
-                >
-                  {actionError}
-                </p>
-              )}
             </>
           )}
         </div>

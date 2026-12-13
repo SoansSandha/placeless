@@ -1,25 +1,195 @@
-// Compact role/location card shown for the whole round (above the player list).
-export function RoleCard({ isSpy, location }) {
-  if (isSpy) {
-    return (
-      <div className="rounded-3xl border-2 border-[#1c1e54] bg-[#1c1e54] px-6 py-5 text-center shadow-lg">
-        <p className="uppercase tracking-[3px] text-xs font-bold text-[#f96bee] mb-1">Your role</p>
-        <p className="text-[24px] font-black tracking-[-0.5px] text-white">You are the Spy</p>
-      </div>
-    );
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Stub } from './Stub';
+
+// A press shorter than this never opens, so a passing touch doesn't flash the secret.
+const HOLD_DELAY_MS = 90;
+// Screen readers activate with a click and can't hold, so a click shows it this long.
+const CLICK_SHOW_MS = 4000;
+// The click a browser fires at the end of a press (pointer, Enter or Space) belongs to
+// that press. Only a click with no press around it is a screen reader's.
+const PRESS_CLICK_WINDOW_MS = 700;
+
+// The ticket number printed on the stub. It comes from the player's public row id, so
+// it's the same all game and says nothing about the role.
+function serialFor(rowId) {
+  if (!rowId) return null;
+  const number = parseInt(rowId.replace(/-/g, '').slice(0, 8), 16) % 1_000_000;
+  return String(number).padStart(6, '0');
+}
+
+// What the field holds. The Spy's stub differs from everyone else's only in these
+// words (DESIGN.md, the No Tell Rule).
+function describeSecret(me) {
+  if (me?.is_spy) {
+    return {
+      headline: 'You’re the Spy',
+      hint: 'Listen for the location in their questions.',
+      announcement: 'You’re the Spy. Listen for the location in their questions.',
+    };
   }
-  if (!location) {
-    return (
-      <div className="rounded-3xl border-2 border-[#e3e8ee] dark:border-[#2a2d5c] bg-white dark:bg-[#14163a] px-6 py-5 text-center shadow-lg">
-        <p className="text-[#64748d] dark:text-[#8b95b8] font-bold">Revealing the location…</p>
-      </div>
-    );
+  if (me?.location) {
+    return {
+      headline: me.location,
+      hint: 'Everyone but the Spy has this location.',
+      announcement: `Your location: ${me.location}.`,
+    };
   }
+  // Only while the player's own row is still loading.
+  return { headline: 'Dealing…', hint: '', announcement: '' };
+}
+
+// Press and hold to read, let go to cover. Pointer and keyboard holds both work, and a
+// screen reader's click shows it for a few seconds. It covers again whenever the
+// player stops holding, leaves the cover, or puts the page away.
+function usePeek() {
+  const [open, setOpen] = useState(false);
+  // Nothing animates on a keyboard action, so a key opens and closes it at once.
+  const [instant, setInstant] = useState(false);
+  const holdTimer = useRef(null);
+  const clickTimer = useRef(null);
+  const lastPressAt = useRef(0);
+
+  const cancelTimers = useCallback(() => {
+    clearTimeout(holdTimer.current);
+    clearTimeout(clickTimer.current);
+  }, []);
+
+  const hide = useCallback(() => {
+    cancelTimers();
+    setOpen(false);
+  }, [cancelTimers]);
+
+  const show = useCallback((withoutMotion) => {
+    setInstant(withoutMotion);
+    setOpen(true);
+  }, []);
+
+  useEffect(() => {
+    const coverWhenHidden = () => {
+      if (document.hidden) hide();
+    };
+    document.addEventListener('visibilitychange', coverWhenHidden);
+    return () => {
+      document.removeEventListener('visibilitychange', coverWhenHidden);
+      cancelTimers();
+    };
+  }, [hide, cancelTimers]);
+
+  const endPress = () => {
+    lastPressAt.current = Date.now();
+    hide();
+  };
+
+  const handlers = {
+    onPointerDown(event) {
+      if (event.button !== 0) return;
+      lastPressAt.current = Date.now();
+      // Keep the hold while the finger drifts off the cover.
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // A synthetic pointer can't be captured; the hold still works without it.
+      }
+      clearTimeout(holdTimer.current);
+      holdTimer.current = setTimeout(() => show(false), HOLD_DELAY_MS);
+    },
+    onPointerUp: endPress,
+    onPointerCancel: endPress,
+    onLostPointerCapture: endPress,
+    // A long press would otherwise open the browser's menu over the cover.
+    onContextMenu(event) {
+      event.preventDefault();
+    },
+    onKeyDown(event) {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      if (event.repeat) return;
+      lastPressAt.current = Date.now();
+      show(true);
+    },
+    onKeyUp(event) {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      // Stops Space from clicking the cover as the key comes up.
+      event.preventDefault();
+      endPress();
+    },
+    onClick() {
+      if (Date.now() - lastPressAt.current < PRESS_CLICK_WINDOW_MS) return;
+      show(true);
+      clearTimeout(clickTimer.current);
+      clickTimer.current = setTimeout(hide, CLICK_SHOW_MS);
+    },
+    onBlur: hide,
+  };
+
+  return { open, instant, handlers };
+}
+
+// Your stub for the round: "YOUR LOCATION" over a navy field, hidden by a hatched cover
+// until you press and hold (DESIGN.md → "Signature: the stub and its cover").
+export function RoleCard({ me, className = '' }) {
+  const labelId = useId();
+  const hintId = useId();
+  const { open, instant, handlers } = usePeek();
+  const secret = describeSecret(me);
+  // Long names and "You're the Spy" set a size down so they fit the field in two lines.
+  const long = secret.headline.length > 12;
+
+  // The cover lifts in 220ms and drops in 160ms, reversing from wherever it is when
+  // the player lets go. Reduced motion fades it instead; a keyboard press doesn't move it.
+  const coverMotion = instant
+    ? ''
+    : `transition-transform ease-out ${open ? 'duration-220' : 'duration-160'} motion-reduce:transition-opacity motion-reduce:duration-120 motion-reduce:ease-[ease]`;
+  const coverPlace = open ? '-translate-y-[104%] motion-reduce:translate-y-0 motion-reduce:opacity-0' : '';
 
   return (
-    <div className="rounded-3xl border-2 border-[#e3e8ee] dark:border-[#2a2d5c] bg-white dark:bg-[#14163a] px-6 py-5 text-center shadow-lg">
-      <p className="uppercase tracking-[3px] text-xs font-bold text-[#533afd] mb-1">The location is</p>
-      <p className="text-[24px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb]">{location}</p>
-    </div>
+    <Stub labelledBy={labelId} name={me?.username} serial={serialFor(me?.id)} className={className}>
+      <p id={labelId} className="text-label uppercase text-ink-on-stock">
+        Your location
+      </p>
+      {/* The field clips the lifted cover, so the focus ring goes on the field. */}
+      <div className="relative mt-2 h-[124px] overflow-hidden rounded-control border-3 border-ink bg-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink min-[760px]:h-[156px]">
+        <div
+          aria-hidden={!open}
+          className="absolute inset-0 grid place-items-center px-3 text-center text-white"
+        >
+          <div>
+            <p
+              className={`text-balance font-stretch-[66%] ${
+                long
+                  ? 'text-[44px] leading-[0.92] font-[850] min-[760px]:text-[50px]'
+                  : 'text-headline min-[760px]:text-[66px]'
+              }`}
+            >
+              {secret.headline}
+            </p>
+            {secret.hint && <p className="mt-1.5 text-small text-quiet-on-ink">{secret.hint}</p>}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          aria-describedby={hintId}
+          {...handlers}
+          className={`hatch absolute inset-0 grid w-full cursor-pointer touch-none select-none place-items-center text-center text-ink outline-none [-webkit-touch-callout:none] ${coverMotion} ${coverPlace}`}
+        >
+          <span>
+            <span className="block text-value font-stretch-[75%]">Hold to read</span>
+            <span id={hintId} className="mt-1 block text-small text-ink-on-stock">
+              Let go and it covers again
+            </span>
+          </span>
+          {/* The cover's lower edge is torn along a perforation, like a strip you lift off. */}
+          <span
+            aria-hidden="true"
+            className="perforation-x holes-ink absolute inset-x-0 -bottom-1.5 h-3"
+          />
+        </button>
+      </div>
+      {/* Spoken only when the player opens it, never on its own. */}
+      <p className="sr-only" aria-live="assertive">
+        {open ? secret.announcement : ''}
+      </p>
+    </Stub>
   );
 }

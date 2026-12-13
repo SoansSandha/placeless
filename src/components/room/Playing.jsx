@@ -18,13 +18,9 @@ export function Playing({ game }) {
   const needed = Math.max(1, Math.ceil(total / 2));
 
   return (
-    <div className="w-full max-w-[640px] mx-auto">
+    <div className="mx-auto flex w-full max-w-[640px] flex-grow flex-col">
       {/* The round and its timer are in the room bar. */}
-      <div className="mb-6">
-        <RoleCard isSpy={me?.is_spy} location={me?.location} />
-      </div>
-
-      <div className="bg-[#f6f9fc] dark:bg-[#1c1e54] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-xl">
+      <div className="mb-8 bg-[#f6f9fc] dark:bg-[#1c1e54] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-xl">
         <h2 className="text-[24px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb] mb-4">Players</h2>
         {/* No host controls mid-round: handing over host is a lobby decision, and a
             stray tap here would move the host mid-game. */}
@@ -50,6 +46,11 @@ export function Playing({ game }) {
           )}
         </div>
       </div>
+
+      {/* Your stub, last on the page: docked to the bottom of a phone screen, edge to
+          edge. From 760px it sits under the players until the round's two-column frame
+          (Task 3.4) puts it beside them. */}
+      <RoleCard me={me} className="-mx-6 mt-auto min-[760px]:mx-auto min-[760px]:w-[340px]" />
 
       <AnimatePresence>
         {guessing && (
