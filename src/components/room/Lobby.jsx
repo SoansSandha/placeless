@@ -3,6 +3,22 @@ import { motion } from 'framer-motion';
 import { Button } from '../Button';
 import { PlayerList } from './PlayerList';
 
+// A slider shows the server's setting, except while the host drags it. A drag
+// keeps showing its own value until the server's setting moves off the value the
+// drag started from (the save landed), so the thumb never jumps back mid-save.
+// A player who becomes host later starts from the real setting, not the one
+// from when their page loaded.
+function useSliderDraft(serverValue, save, editable) {
+  const [draft, setDraft] = useState(null); // { from, value }
+  const shown = editable && draft && draft.from === serverValue ? draft.value : serverValue;
+  const drag = (value) => setDraft({ from: serverValue, value });
+  const commit = async (value) => {
+    if (value === serverValue) return;
+    if (!(await save(value))) setDraft(null); // save failed: show the real setting again
+  };
+  return [shown, drag, commit];
+}
+
 export function Lobby({ game }) {
   const { room, players, me, setTimer, setRounds, startGame, promoteToHost } = game;
   const isHost = me?.is_host;
@@ -11,16 +27,10 @@ export function Lobby({ game }) {
   const canStart = hereCount >= 3;
   const needed = 3 - hereCount;
 
-  // Local values track the slider drags smoothly; we only write to the server on
-  // release / keyboard change so we don't spam the RPC on every pixel. Only the
-  // host edits these, so they never need to chase the server value.
-  const [localTimer, setLocalTimer] = useState(room.timer_duration);
-  const shownTimer = isHost ? localTimer : room.timer_duration;
-  const commitTimer = (value) => { if (value !== room.timer_duration) setTimer(value); };
-
-  const [localRounds, setLocalRounds] = useState(room.round_count);
-  const shownRounds = isHost ? localRounds : room.round_count;
-  const commitRounds = (value) => { if (value !== room.round_count) setRounds(value); };
+  // Sliders follow the drag smoothly but only write to the server on release /
+  // keyboard change, so we don't spam the RPC on every pixel.
+  const [shownTimer, dragTimer, commitTimer] = useSliderDraft(room.timer_duration, setTimer, isHost);
+  const [shownRounds, dragRounds, commitRounds] = useSliderDraft(room.round_count, setRounds, isHost);
 
   // Copy a full invite link (e.g. http://localhost:5173/room/5JB1) so friends
   // land on Join with the code already filled in. Clipboard needs a secure
@@ -98,7 +108,7 @@ export function Lobby({ game }) {
             step="1"
             value={shownTimer}
             disabled={!isHost}
-            onChange={(e) => setLocalTimer(Number(e.target.value))}
+            onChange={(e) => dragTimer(Number(e.target.value))}
             onMouseUp={(e) => commitTimer(Number(e.target.value))}
             onTouchEnd={(e) => commitTimer(Number(e.target.value))}
             onKeyUp={(e) => commitTimer(Number(e.target.value))}
@@ -124,7 +134,7 @@ export function Lobby({ game }) {
             step="1"
             value={shownRounds}
             disabled={!isHost}
-            onChange={(e) => setLocalRounds(Number(e.target.value))}
+            onChange={(e) => dragRounds(Number(e.target.value))}
             onMouseUp={(e) => commitRounds(Number(e.target.value))}
             onTouchEnd={(e) => commitRounds(Number(e.target.value))}
             onKeyUp={(e) => commitRounds(Number(e.target.value))}

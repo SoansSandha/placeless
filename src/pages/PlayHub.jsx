@@ -9,7 +9,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export default function PlayHub() {
   useDocumentTitle('Play · Placeless');
-  const { createRoom, joinRoom, loading, error } = useRoom();
+  const { createRoom, joinRoom, loading, creating, joining, error } = useRoom();
   const [createName, setCreateName] = useState('');
   const [joinName, setJoinName] = useState('');
   const [roomCode, setRoomCode] = useState('');
@@ -102,7 +102,7 @@ export default function PlayHub() {
                   className="w-full py-5 text-xl"
                   disabled={loading || createName.length < 2}
                 >
-                  {loading ? 'Creating...' : 'Create Room'}
+                  {creating ? 'Creating...' : 'Create Room'}
                 </Button>
               </form>
             </motion.div>
@@ -143,7 +143,7 @@ export default function PlayHub() {
                   className="w-full py-5 text-xl"
                   disabled={loading || joinName.length < 2 || roomCode.length !== 4}
                 >
-                  {loading ? 'Joining...' : 'Join Room'}
+                  {joining ? 'Joining...' : 'Join Room'}
                 </Button>
               </form>
             </motion.div>
