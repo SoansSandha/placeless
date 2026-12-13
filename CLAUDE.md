@@ -244,6 +244,7 @@ the `useGameRoom` realtime hook, RPC-backed `useRoom`, and the `supabase/migrati
    leaves them out of the vote counts, ends the round if the spy leaves, rechecks the 3-player
    minimum in `next_round`, and drops look-alike characters from room codes. Run it before the
    matching client ships (the old client still works, but its vote counts can read one high).
+   Applied to the live project on 2026-12-13.
 2. **Verify realtime column secrecy** — confirm a `players` subscription does not deliver
    `is_spy` (per `supabase/README.md`). This is the anti-cheat linchpin.
 3. **End-to-end playtest** — create → join → start → reveal → accuse → vote → results →
