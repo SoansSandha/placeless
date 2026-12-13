@@ -7,6 +7,9 @@ import { getPlayerId } from '../lib/player';
 // player row and the room), so bursts this close together share one re-sync.
 const REFETCH_DEBOUNCE_MS = 150;
 
+// Must stay well under the 90 seconds heartbeat() waits before handing host over.
+const HEARTBEAT_INTERVAL_MS = 20000;
+
 /**
  * The live game-room data layer. Subscribes to Supabase Realtime as a *signal*
  * to refetch through the safe views/RPCs (it never trusts realtime payloads for
@@ -179,6 +182,28 @@ export function useGameRoom(code) {
       supabase.rpc('promote_host', { p_player_uuid: playerUuid, p_room_code: roomCode });
     }
   }, [players, me, playerUuid, roomCode]);
+
+  // --- heartbeat: tells the server this player is still here, so heartbeat() can
+  // hand host to the next player if the host vanishes without pressing Leave (the
+  // server waits 90s). Beating every 20s stays inside that even when a background
+  // tab's timers are throttled to about once a minute.
+  const meId = me?.id;
+  useEffect(() => {
+    if (!meId) return; // only seated players heartbeat
+    const beat = () => {
+      supabase.rpc('heartbeat', { p_player_uuid: playerUuid, p_room_code: roomCode })
+        .then(({ error }) => { if (error) console.error('heartbeat', error); });
+    };
+    beat();
+    const interval = setInterval(beat, HEARTBEAT_INTERVAL_MS);
+    // a tab coming back from the background reports in at once, not up to 20s later
+    const onVisible = () => { if (document.visibilityState === 'visible') beat(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [meId, playerUuid, roomCode]);
 
   // --- actions ----------------------------------------------------------------
   const call = useCallback(async (fn, extra = {}) => {
