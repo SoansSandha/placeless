@@ -26,8 +26,6 @@ alter table public.rooms add column if not exists current_round int not null def
 alter table public.rooms add column if not exists winner text;
 alter table public.rooms add column if not exists voting_started_at timestamptz;
 alter table public.rooms add column if not exists round_count int not null default 5;
-alter table public.players add column if not exists score int not null default 0;
-alter table public.players add column if not exists wants_vote boolean not null default false;
 
 -- players ---------------------------------------------------------------------
 create table if not exists public.players (
@@ -43,6 +41,12 @@ create table if not exists public.players (
   joined_at   timestamptz not null default now(),
   unique (player_uuid, room_code)              -- one row per human per room
 );
+
+-- columns added for game logic (no-ops if they already exist). They must come after
+-- the create table above: on a fresh database, altering players before it exists
+-- fails with "relation public.players does not exist".
+alter table public.players add column if not exists score int not null default 0;
+alter table public.players add column if not exists wants_vote boolean not null default false;
 
 -- no two players share a display name within the same room (case-insensitive)
 create unique index if not exists players_room_username_uidx
