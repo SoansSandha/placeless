@@ -7,7 +7,7 @@ import { Button } from '../components/Button';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Every rule on this page mirrors what the game enforces in the database
-// functions (supabase/migrations/0003_functions.sql). Change both together.
+// functions (supabase/migrations/, mainly 0003 and 0008). Change both together.
 const STEPS = [
   {
     step: '1',
@@ -32,12 +32,12 @@ const STEPS = [
   {
     step: '5',
     title: 'Call a vote',
-    body: 'Anyone can call for a vote, and take it back if they change their mind. The vote starts once at least half the room has called for one. If the clock runs out first, the vote starts anyway.',
+    body: 'Anyone can call for a vote, and take it back if they change their mind. The vote starts once at least half the players have called for one. If the clock runs out first, the vote starts anyway. Anyone who has been away from the game for over 90 seconds, for example because they closed the tab, isn’t counted.',
   },
   {
     step: '6',
     title: 'Vote for the Spy',
-    body: 'Everyone, the Spy included, votes for one other player. You can’t vote for yourself, and you can’t change your vote once it’s in. The vote closes when everyone has voted, after 5 minutes, or when the host chooses “Skip & reveal now”.',
+    body: 'Everyone, the Spy included, votes for one other player. You can’t vote for yourself, and you can’t change your vote once it’s in. The vote closes when everyone has voted, after 5 minutes, or when the host chooses “Skip & reveal now”. Once it has been open for 30 seconds, it stops waiting for anyone who’s away.',
   },
 ];
 
@@ -59,6 +59,11 @@ const WIN_CONDITIONS = [
   },
   {
     condition: 'The Spy guesses the location wrong',
+    points: 'Nobody scores',
+    winner: 'Players win',
+  },
+  {
+    condition: 'The Spy leaves the game mid-round',
     points: 'Nobody scores',
     winner: 'Players win',
   },

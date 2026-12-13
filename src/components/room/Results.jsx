@@ -11,6 +11,10 @@ export function Results({ game }) {
 
   const spyWon = results.winner === 'spy';
   const isGameOver = room.current_round >= room.round_count;
+  // Nobody can join mid-game, so with fewer than 3 players left the next round can
+  // never start (the server checks too). The only way on is a new game.
+  const tooFewToGoOn = !isGameOver && players.length < 3;
+  const showNewGame = isGameOver || tooFewToGoOn;
 
   const standings = [...players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const topScore = standings.length ? (standings[0].score ?? 0) : 0;
@@ -37,7 +41,8 @@ export function Results({ game }) {
         <h2
           className={`text-[26px] font-black tracking-[-0.5px] mb-4 ${spyWon ? 'text-white' : 'text-[#0d253d] dark:text-[#eef1fb]'}`}
         >
-          {results?.spy_username || 'The spy'} was the Spy
+          {/* no spy row means the spy has left the room */}
+          {results.spy_username ? `${results.spy_username} was the Spy` : 'The Spy left the game'}
         </h2>
         <div className={`rounded-2xl py-3 ${spyWon ? 'bg-white/10' : 'bg-[#f6f9fc] dark:bg-[#1c1e54]'}`}>
           <p
@@ -87,8 +92,13 @@ export function Results({ game }) {
       </div>
 
       <div className="space-y-3">
+        {tooFewToGoOn && (
+          <p className="text-center text-[#64748d] dark:text-[#8b95b8] text-sm font-medium">
+            Fewer than 3 players are left, so this game can&apos;t go on. A new game lets others join.
+          </p>
+        )}
         {me?.is_host ? (
-          isGameOver ? (
+          showNewGame ? (
             <Button variant="primary" className="w-full py-5 text-xl" onClick={playAgain}>
               New Game
             </Button>
@@ -99,7 +109,7 @@ export function Results({ game }) {
           )
         ) : (
           <p className="text-center text-[#64748d] dark:text-[#8b95b8] font-bold py-2">
-            {isGameOver
+            {showNewGame
               ? 'Waiting for the host to start a new game…'
               : 'Waiting for the host to start the next round…'}
           </p>
