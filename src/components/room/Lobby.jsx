@@ -26,6 +26,7 @@ export function Lobby({ game }) {
   const hereCount = players.filter((p) => !p.is_away).length;
   const canStart = hereCount >= 3;
   const needed = 3 - hereCount;
+  const awayCount = players.length - hereCount;
 
   // Sliders follow the drag smoothly but only write to the server on release /
   // keyboard change, so we don't spam the RPC on every pixel.
@@ -148,9 +149,24 @@ export function Lobby({ game }) {
 
         <div className="mt-8">
           {isHost ? (
-            <Button variant="primary" className="w-full py-5 text-xl" onClick={startGame} disabled={!canStart}>
-              {canStart ? 'Start Game' : `Need ${needed} more player${needed === 1 ? '' : 's'}`}
-            </Button>
+            <>
+              {/* A disabled button can't explain itself, so the reason sits above it as text. */}
+              {!canStart && (
+                <p id="start-blocked" className="text-center text-[#273951] dark:text-[#c3cbe2] font-bold text-sm mb-3">
+                  Need {needed} more player{needed === 1 ? '' : 's'} to start.
+                  {awayCount > 0 && ' Away players don’t count.'}
+                </p>
+              )}
+              <Button
+                variant="primary"
+                className="w-full py-5 text-xl"
+                onClick={startGame}
+                disabled={!canStart}
+                aria-describedby={canStart ? undefined : 'start-blocked'}
+              >
+                Start Game
+              </Button>
+            </>
           ) : (
             <p className="text-center text-[#64748d] dark:text-[#8b95b8] font-bold py-4">Waiting for the host to start…</p>
           )}

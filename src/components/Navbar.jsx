@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
-import { Button } from "./Button";
+import { ButtonLink } from "./Button";
 import logo from "../assets/logo.svg";
 
 // {motion.bounce} from DESIGN.md
@@ -24,10 +24,9 @@ export function Navbar() {
   }, [menuOpen]);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+    // No entrance animation: every page mounts its own navbar, so a slide-in would
+    // replay on each navigation.
+    <nav
       className="fixed top-4 left-4 right-4 z-50 px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 max-w-[1200px] mx-auto bg-white/80 dark:bg-[#14163a]/80 backdrop-blur-[16px] border border-white/40 dark:border-white/10 rounded-[28px] shadow-xl"
     >
       <Link
@@ -49,15 +48,9 @@ export function Navbar() {
           Rules
         </Link>
         <ThemeToggle />
-        <Link to="/play">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-[#533afd] text-white rounded-full px-6 py-2.5 text-sm font-bold cursor-pointer shadow-lg shadow-[#533afd]/20"
-          >
-            Play Now
-          </motion.button>
-        </Link>
+        <ButtonLink to="/play" variant="primary" className="px-6 py-2.5 text-sm font-bold shadow-lg shadow-[#533afd]/20">
+          Play Now
+        </ButtonLink>
       </div>
 
       {/* Phones (< 768px, per DESIGN.md): a hamburger, because Rules, the theme
@@ -104,14 +97,12 @@ export function Navbar() {
               <span className="text-base font-semibold text-[#273951] dark:text-[#c3cbe2]">Theme</span>
               <ThemeToggle />
             </div>
-            <Link to="/play" onClick={closeMenu} className="mt-1">
-              <Button variant="primary" className="w-full font-bold">
-                Play Now
-              </Button>
-            </Link>
+            <ButtonLink to="/play" onClick={closeMenu} variant="primary" className="mt-1 w-full font-bold">
+              Play Now
+            </ButtonLink>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 }

@@ -7,7 +7,7 @@ import { Timer } from './Timer';
 import { LOCATIONS } from '../../data/locations';
 
 export function Playing({ game }) {
-  const { room, players, me, callVote, promoteToHost, spyGuess, expireTimer, clockOffset } = game;
+  const { room, players, me, callVote, spyGuess, expireTimer, clockOffset } = game;
   const [guessing, setGuessing] = useState(false);
 
   // Anyone can call a vote; it triggers once at least half the players here have
@@ -33,13 +33,9 @@ export function Playing({ game }) {
 
       <div className="bg-[#f6f9fc] dark:bg-[#1c1e54] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-xl">
         <h2 className="text-[24px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb] mb-4">Players</h2>
-        <PlayerList
-          players={players}
-          meId={me?.id}
-          showScore
-          showVoteCall
-          onPromote={me?.is_host ? promoteToHost : undefined}
-        />
+        {/* No host controls mid-round: handing over host is a lobby decision, and a
+            stray tap here would move the host mid-game. */}
+        <PlayerList players={players} meId={me?.id} showScore showVoteCall />
 
         <div className="mt-8 space-y-3">
           <Button

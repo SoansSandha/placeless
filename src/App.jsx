@@ -5,6 +5,7 @@ import PlayHub from './pages/PlayHub';
 import JoinRoom from './pages/JoinRoom';
 import HowToPlay from './pages/HowToPlay';
 import GameRoom from './pages/GameRoom';
+import NotFound from './pages/NotFound';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/play/join" element={<JoinRoom />} />
         <Route path="/play/how-to-play" element={<HowToPlay />} />
         <Route path="/room/:code" element={<GameRoom />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       {/* Vercel Web Analytics + Speed Insights — invisible, only report on Vercel */}
       <Analytics />

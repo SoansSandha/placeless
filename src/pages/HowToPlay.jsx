@@ -1,9 +1,6 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { GradientMesh } from '../components/GradientMesh';
-import { Button } from '../components/Button';
+import { ButtonLink } from '../components/Button';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 // Every rule on this page mirrors what the game enforces in the database
@@ -76,16 +73,9 @@ export default function HowToPlay() {
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
       <Navbar />
 
-      <main className="flex-grow pt-[160px] pb-[100px] px-6 relative">
-        <GradientMesh />
-
-        <div className="max-w-[760px] mx-auto relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-            className="text-center mb-16"
-          >
+      <main className="flex-grow pt-[160px] pb-[100px] px-6">
+        <div className="max-w-[760px] mx-auto">
+          <div className="text-center mb-16">
             <h1 className="text-[48px] md:text-[56px] font-black tracking-[-2px] text-[#0d253d] dark:text-[#eef1fb] mb-4">
               How to Play
             </h1>
@@ -94,16 +84,12 @@ export default function HowToPlay() {
               location, and a lot of careful questions. You&apos;ll need a voice or video call
               going alongside the app.
             </p>
-          </motion.div>
+          </div>
 
           <div className="space-y-5 mb-16">
-            {STEPS.map((s, i) => (
-              <motion.div
+            {STEPS.map((s) => (
+              <div
                 key={s.step}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: i * 0.05 }}
                 className="flex gap-5 bg-[#f6f9fc] dark:bg-[#1c1e54] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c]"
               >
                 <div className="w-12 h-12 shrink-0 rounded-full bg-[#533afd] text-white flex items-center justify-center text-lg font-black">
@@ -113,15 +99,11 @@ export default function HowToPlay() {
                   <h2 className="text-[22px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb] mb-2">{s.title}</h2>
                   <p className="text-[#64748d] dark:text-[#8b95b8] font-medium leading-relaxed">{s.body}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+          <div
             className="bg-white dark:bg-[#14163a] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-lg mb-16"
           >
             <h2 className="text-[28px] font-black tracking-[-1px] text-[#0d253d] dark:text-[#eef1fb] mb-6">Who wins a round?</h2>
@@ -150,12 +132,10 @@ export default function HowToPlay() {
               After the last round, the player with the most points wins. Tied players share the win.
               The host can then start a new game, which puts everyone back to zero.
             </p>
-          </motion.div>
+          </div>
 
           <div className="text-center">
-            <Link to="/play">
-              <Button variant="primary" className="px-10 py-5 text-xl">Start a Game</Button>
-            </Link>
+            <ButtonLink to="/play" variant="primary" className="px-10 py-5 text-xl">Start a Game</ButtonLink>
           </div>
         </div>
       </main>
