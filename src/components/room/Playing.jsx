@@ -3,11 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../Button';
 import { PlayerList } from './PlayerList';
 import { RoleCard } from './RoleCard';
-import { Timer } from './Timer';
 import { LOCATIONS } from '../../data/locations';
 
 export function Playing({ game }) {
-  const { room, players, me, callVote, spyGuess, expireTimer, clockOffset } = game;
+  const { players, me, callVote, spyGuess } = game;
   const [guessing, setGuessing] = useState(false);
 
   // Anyone can call a vote; it triggers once at least half the players here have
@@ -20,13 +19,7 @@ export function Playing({ game }) {
 
   return (
     <div className="w-full max-w-[640px] mx-auto">
-      <div className="text-center mb-6">
-        <p className="text-[#64748d] dark:text-[#8b95b8] font-bold uppercase tracking-[2px] text-xs mb-2">
-          Round {room.current_round} of {room.round_count}
-        </p>
-        <Timer startedAt={room.started_at} durationMinutes={room.timer_duration} onExpire={expireTimer} offsetMs={clockOffset} />
-      </div>
-
+      {/* The round and its timer are in the room bar. */}
       <div className="mb-6">
         <RoleCard isSpy={me?.is_spy} location={me?.location} />
       </div>

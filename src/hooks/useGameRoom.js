@@ -10,6 +10,12 @@ const REFETCH_DEBOUNCE_MS = 150;
 // Must stay well under the 90 seconds heartbeat() waits before handing host over.
 const HEARTBEAT_INTERVAL_MS = 20000;
 
+// The realtime connection: 'connecting' until the first join, then 'live' or 'lost'.
+// `since` is when it last changed, so the room bar can tell a blip from an outage.
+function connectionState(status) {
+  return { status, since: Date.now() };
+}
+
 /**
  * The live game-room data layer. Subscribes to Supabase Realtime as a *signal*
  * to refetch through the safe views/RPCs (it never trusts realtime payloads for
@@ -36,6 +42,7 @@ export function useGameRoom(code) {
   // phase it happened in, so e.g. "Voting is not active" can't linger on results
   const [actionError, setActionError] = useState(null);
   const [clockOffset, setClockOffset] = useState(0); // serverNow - clientNow, ms
+  const [connection, setConnection] = useState(() => connectionState('connecting'));
 
   // --- fetchers (RLS + column grants keep secrets out of these results) ------
   const fetchRoom = useCallback(async () => {
@@ -132,6 +139,14 @@ export function useGameRoom(code) {
 
   // --- realtime: any change to this room is a signal to re-sync ---------------
   useEffect(() => {
+    // removeChannel reports CLOSED on the way out; that's us leaving, not a drop.
+    let active = true;
+    const setStatus = (status) => {
+      if (!active) return;
+      // A run of errors while the client retries is one outage: keep when it began.
+      setConnection((current) => (current.status === status ? current : connectionState(status)));
+    };
+
     const channel = supabase
       .channel(`room:${roomCode}`)
       .on('postgres_changes',
@@ -146,9 +161,32 @@ export function useGameRoom(code) {
       // SUBSCRIBED fires on the first join and again after every automatic rejoin,
       // so this catches up on whatever changed while the socket was down (and in
       // the gap between the initial load and the subscription going live).
-      .subscribe((status) => { if (status === 'SUBSCRIBED') scheduleRefetch(); });
+      // CHANNEL_ERROR, TIMED_OUT and CLOSED all mean no live updates; the client
+      // keeps retrying on its own and reports SUBSCRIBED when it's back.
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          setStatus('live');
+          scheduleRefetch();
+        } else {
+          setStatus('lost');
+        }
+      });
+
+    // The socket can take half a minute to notice the network is gone; the browser
+    // knows at once. A socket that survived a short drop never rejoins, so check it
+    // directly when the network comes back.
+    const onOffline = () => setStatus('lost');
+    const onOnline = () => { if (channel.state === 'joined') setStatus('live'); };
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+
     // Always clean up the subscription on unmount to avoid leaks / dupes.
-    return () => { supabase.removeChannel(channel); };
+    return () => {
+      active = false;
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+      supabase.removeChannel(channel);
+    };
   }, [roomCode, scheduleRefetch]);
 
   // A backgrounded tab (phones especially) can sit on a dead socket for minutes
@@ -283,7 +321,7 @@ export function useGameRoom(code) {
 
   return {
     roomCode, room, players, me, votes, results, phase,
-    loading, notFound, clockOffset,
+    loading, notFound, clockOffset, connection,
     actionError: actionError && actionError.phase === phaseKey ? actionError.message : null,
     setTimer, setRounds, startGame, nextRound, callVote, promoteToHost, castVote,
     spyGuess, expireTimer, expireVote, skipVote, playAgain, leaveRoom,

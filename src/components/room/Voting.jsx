@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '../Button';
 import { PlayerList } from './PlayerList';
-import { Timer } from './Timer';
 
 // Same rule as the server (0008): for the first 30 seconds of a vote, players who
 // are away are still waited for. After that, only players who are here count.
@@ -20,7 +19,7 @@ function useAwayGraceOver(votingStartedAt, offsetMs) {
 }
 
 export function Voting({ game }) {
-  const { players, me, votes, room, castVote, expireVote, skipVote, clockOffset } = game;
+  const { players, me, votes, room, castVote, skipVote, clockOffset } = game;
   // Optimistic pick: marks the row and locks the list while the vote round-trips,
   // so a fast double-tap can't look like a changed vote (the server only honours
   // the first anyway).
@@ -49,12 +48,8 @@ export function Voting({ game }) {
   return (
     <div className="w-full max-w-[560px] mx-auto">
       <div className="text-center mb-6">
+        {/* The vote's timer is in the room bar. */}
         <h2 className="text-[32px] font-black tracking-[-1px] text-[#0d253d] dark:text-[#eef1fb]">Who&apos;s the Spy?</h2>
-        {room.voting_started_at && (
-          <div className="mt-3">
-            <Timer startedAt={room.voting_started_at} durationMinutes={5} onExpire={expireVote} offsetMs={clockOffset} />
-          </div>
-        )}
         <p className="text-[#64748d] dark:text-[#8b95b8] font-medium mt-2">
           {locked ? 'Vote locked in. Waiting for everyone… ' : 'Tap the player you suspect. '}
           <span className="tnum font-bold text-[#533afd] dark:text-[#b9b9f9]">

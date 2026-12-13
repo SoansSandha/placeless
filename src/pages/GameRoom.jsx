@@ -1,11 +1,9 @@
 import { useCallback, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Button, ButtonLink } from '../components/Button';
-import { ThemeToggle } from '../components/ThemeToggle';
 import { useGameRoom } from '../hooks/useGameRoom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import logo from '../assets/logo.svg';
+import { RoomBar } from '../components/room/RoomBar';
 import { Lobby } from '../components/room/Lobby';
 import { Playing } from '../components/room/Playing';
 import { Voting } from '../components/room/Voting';
@@ -15,7 +13,7 @@ import { LeaveConfirm } from '../components/room/LeaveConfirm';
 export default function GameRoom() {
   const { code } = useParams();
   const game = useGameRoom(code);
-  const { room, me, phase, loading, actionError, leaveRoom } = game;
+  const { room, phase, loading, actionError, leaveRoom } = game;
   // The round (its started_at) the Leave dialog was opened in. Keyed to the round
   // so a dialog left open when that round ends doesn't come back in the next one.
   const [leaveAskedFor, setLeaveAskedFor] = useState(null);
@@ -36,45 +34,30 @@ export default function GameRoom() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      {/* Same floating-pill chrome as the marketing Navbar, but with room actions. */}
-      <nav className="fixed top-4 left-4 right-4 z-50 px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-3 max-w-[1200px] mx-auto bg-white/80 dark:bg-[#14163a]/80 backdrop-blur-[16px] border border-white/40 dark:border-white/10 rounded-[28px] shadow-xl">
-        <Link to="/" className="flex items-center gap-2 shrink-0 text-[20px] sm:text-[24px] font-bold tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb]">
-          <img src={logo} alt="" className="h-8 w-8 shrink-0" />
-          <span>Placeless<span className="text-[#533afd]">.</span></span>
-        </Link>
-        <div className="flex items-center gap-3 sm:gap-4">
-          {room && me && (
-            <>
-              <span className="tnum text-sm font-bold tracking-[2px] text-[#64748d] dark:text-[#8b95b8] hidden sm:inline">
-                {room.room_code}
-              </span>
-              <Button variant="ghost" className="px-5 py-2 text-sm max-sm:px-4!" onClick={handleLeave}>
-                Leave
-              </Button>
-            </>
-          )}
-          <ThemeToggle />
-        </div>
-      </nav>
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-counter text-on-counter">
+      <RoomBar game={game} onLeave={handleLeave} />
 
-      <main className="flex-grow flex items-center justify-center px-6 pt-[120px] pb-[80px]">
+      <main className="flex-grow px-6 pt-6 pb-20 min-[760px]:pt-10">
         <div className="w-full">
           {loading && (
-            <p className="text-center text-[#64748d] dark:text-[#8b95b8] font-bold">Loading room…</p>
+            <p className="text-center font-archivo text-body text-quiet">Loading room…</p>
           )}
 
           {closed && (
-            <div className="text-center max-w-[420px] mx-auto">
-              <h1 className="text-[32px] font-black tracking-[-1px] text-[#0d253d] dark:text-[#eef1fb] mb-3">
+            <div className="mx-auto max-w-[420px] text-center font-archivo">
+              <h2 className="text-title font-stretch-[66%] text-balance">
                 This room doesn't exist or has closed
-              </h1>
-              <p className="text-[#64748d] dark:text-[#8b95b8] font-medium mb-8">
+              </h2>
+              <p className="mt-3 text-body text-quiet">
                 Check the code with whoever invited you, or start a fresh room.
               </p>
-              <ButtonLink to="/play" variant="primary" className="px-8 py-4 text-lg">
+              {/* The counter carries outline buttons only; filled ones sit on paper. */}
+              <Link
+                to="/play"
+                className="press mt-8 inline-flex h-[54px] items-center justify-center rounded-control border-3 border-outline-quiet px-7 text-body-lg font-extrabold text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+              >
                 Back to Play
-              </ButtonLink>
+              </Link>
             </div>
           )}
 
@@ -95,8 +78,14 @@ export default function GameRoom() {
                 </motion.div>
               </AnimatePresence>
 
+              {/* A notice, not coral: coral means you and your secret. */}
               {actionError && (
-                <p role="alert" className="mt-6 text-center text-[#ea2261] font-bold">{actionError}</p>
+                <p
+                  role="alert"
+                  className="mx-auto mt-6 max-w-[560px] rounded-control bg-row px-4 py-3 font-archivo text-body font-bold text-on-counter"
+                >
+                  {actionError}
+                </p>
               )}
             </>
           )}
