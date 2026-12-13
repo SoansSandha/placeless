@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Button } from '../Button';
+import { Points } from './Points';
 
 export function Results({ game }) {
   const { results, players, me, room, nextRound, playAgain, leaveRoom } = game;
@@ -19,6 +20,8 @@ export function Results({ game }) {
   const standings = [...players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const topScore = standings.length ? (standings[0].score ?? 0) : 0;
   const winnerIds = new Set(standings.filter((p) => (p.score ?? 0) === topScore && topScore > 0).map((p) => p.id));
+  // Equal scores share a rank and the next rank skips ahead: 1, 1, 3.
+  const ranks = standings.map((p) => 1 + standings.filter((other) => (other.score ?? 0) > (p.score ?? 0)).length);
 
   return (
     <div className="w-full max-w-[520px] mx-auto text-center">
@@ -69,22 +72,19 @@ export function Results({ game }) {
             return (
               <li
                 key={p.id}
-                className={`flex items-center justify-between px-4 py-3 rounded-2xl border-2 bg-white dark:bg-[#14163a] ${
+                className={`flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border-2 bg-white dark:bg-[#14163a] ${
                   isWinner ? 'border-[#533afd]' : 'border-transparent'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
-                  <span className="tnum w-6 text-[#64748d] dark:text-[#8b95b8] font-bold">{i + 1}</span>
-                  <span className="font-bold text-[#0d253d] dark:text-[#eef1fb] truncate">
-                    {p.username}
-                    {p.id === me?.id && <span className="text-[#64748d] dark:text-[#8b95b8] font-medium"> (you)</span>}
-                    {isWinner && ' 🏆'}
+                  <span className="tnum w-6 shrink-0 text-[#64748d] dark:text-[#8b95b8] font-bold">{ranks[i]}</span>
+                  <span className="flex items-baseline gap-2 min-w-0">
+                    <span className="font-bold text-[#0d253d] dark:text-[#eef1fb] truncate">{p.username}</span>
+                    {p.id === me?.id && <span className="shrink-0 text-sm font-medium text-[#64748d] dark:text-[#8b95b8]">You</span>}
+                    {isWinner && <span className="shrink-0" role="img" aria-label="Winner">🏆</span>}
                   </span>
                 </span>
-                <span className="tnum font-black text-[#533afd]">
-                  {p.score ?? 0}
-                  <span className="text-[#64748d] dark:text-[#8b95b8] text-xs font-bold"> pts</span>
-                </span>
+                <Points value={p.score} className="shrink-0 text-[#533afd] dark:text-[#b9b9f9]" />
               </li>
             );
           })}

@@ -87,6 +87,11 @@ components:
     motion: "{motion.bounce}"
 ---
 
+> **Gradient mesh removed (2026-12-13).** The mesh described below never rendered: the
+> page background painted over it. It was deleted in Phase 1 of
+> `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`, and heroes no longer need
+> it. Phase 2 of that plan replaces this whole document.
+
 ## Overview
 
 Stripi's design language opens with the gradient mesh. A wide horizontal band of pastel cream, sherbet orange, lavender, electric indigo, and ruby pink occupies the upper third of nearly every marketing page — the brand's instantly-recognizable atmospheric backdrop. Type and product UI mockups float above it on `{colors.canvas}` (white), with the gradient acting as both decoration and visual anchor. The lower portion of the page returns to white, with feature explanations on `{colors.canvas-soft}` (a barely-tinted cool off-white) and dashboard product mockups composited as faux IDE/console panels in deep navy.
@@ -282,7 +287,6 @@ The brand uses **product UI mockups** more than photography. Dashboard composite
 
 ### Do
 - Reserve `{colors.primary}` for filled CTAs and inline link emphasis — it should appear sparingly, one filled button per band.
-- Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand.
 - Render display tiers at weight 300 with negative letter-spacing — the thin tracking is the typographic signature.
 - Use `font-feature-settings: "tnum"` on every money / numeric cell.
 - Apply `font-feature-settings: "ss01"` globally on the body element.
@@ -328,4 +332,3 @@ Product UI composites use `srcset` with art-direction crops at major breakpoints
 4. Add new variants as separate entries.
 5. Default body to `{typography.body-md}` (15px); use `{typography.body-tabular}` for any money / numeric cell.
 6. Apply `ss01` globally on the body; apply `tnum` per-element on numeric content.
-7. The gradient mesh is non-negotiable on marketing heroes — bare-canvas heroes break the brand.
