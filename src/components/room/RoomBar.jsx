@@ -16,15 +16,15 @@ function roundLine(room, phase) {
 }
 
 /**
- * The top of every game-room screen: the wordmark and Leave on the first line, then
- * the room, the round and the timer. The connection only shows when it fails.
+ * The first line of every game-room screen: the wordmark, and Leave on its own at the
+ * right so it isn't pressed by mistake. The room, round and timer are in RoomHead,
+ * which sits in the frame's main column.
  */
 export function RoomBar({ game, onLeave }) {
-  const { roomCode, room, me, phase, connection, expireTimer, expireVote, clockOffset } = game;
-  const reconnecting = connection.status === 'lost';
+  const { room, me } = game;
 
   return (
-    <header className="mx-auto w-full max-w-[480px] px-5 font-archivo min-[760px]:max-w-[1240px] min-[760px]:px-7">
+    <header className="mx-auto w-full max-w-[480px] px-5 font-archivo min-[760px]:max-w-[1240px] min-[760px]:px-7 min-[1100px]:px-10">
       <div className="flex min-h-12 items-center justify-between pt-1.5 min-[760px]:pt-2.5">
         {/* Not a link: a stray tap on it mid-round would drop you out of the game
             without the Leave confirm. */}
@@ -39,7 +39,20 @@ export function RoomBar({ game, onLeave }) {
           </button>
         )}
       </div>
+    </header>
+  );
+}
 
+/**
+ * The room, the round and the timer, at the top of the frame's main column. The
+ * connection only shows when it fails.
+ */
+export function RoomHead({ game, className = '' }) {
+  const { roomCode, room, phase, connection, expireTimer, expireVote, clockOffset } = game;
+  const reconnecting = connection.status === 'lost';
+
+  return (
+    <div className={className}>
       <div className="flex items-end justify-between gap-4 pt-2 pb-3 min-[760px]:pt-4 min-[760px]:pb-0">
         <div className="min-w-0">
           <h1 className="text-[15px] font-bold uppercase tracking-[0.04em] min-[760px]:text-[17px]">
@@ -74,7 +87,7 @@ export function RoomBar({ game, onLeave }) {
       </div>
 
       <ConnectionNotice connection={connection} />
-    </header>
+    </div>
   );
 }
 

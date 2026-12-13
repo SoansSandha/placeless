@@ -24,12 +24,12 @@ const STEPS = [
   {
     step: '4',
     title: 'The Spy can guess',
-    body: 'The Spy does not know the location and is trying to work it out from the conversation. Until a vote starts, the Spy can guess the location at any time. A guess ends the round, right or wrong.',
+    body: 'The Spy does not know the location and is trying to work it out from the conversation. Every player can open the list of all the locations with the Locations button, so opening it gives nothing away. Until a vote starts, the Spy can pick a place there and confirm it as a guess. A guess ends the round, right or wrong.',
   },
   {
     step: '5',
-    title: 'Call a vote',
-    body: 'Anyone can call for a vote, and take it back if they change their mind. The vote starts once at least half the players have called for one. If the clock runs out first, the vote starts anyway. Anyone who has been away from the game for over 90 seconds, for example because they closed the tab, isn’t counted.',
+    title: 'Ask for a vote',
+    body: 'Anyone can ask for a vote, and take it back if they change their mind. The vote starts once at least half the players have asked for one. If the clock runs out first, the vote starts anyway. Anyone who has been away from the game for over 90 seconds, for example because they closed the tab, isn’t counted.',
   },
   {
     step: '6',

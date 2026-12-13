@@ -1,118 +1,123 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '../Button';
-import { PlayerList } from './PlayerList';
+import { useEffect, useState } from 'react';
+import { RoomFrame } from './RoomFrame';
+import { PlayerBoard } from './PlayerBoard';
 import { RoleCard } from './RoleCard';
-import { LOCATIONS } from '../../data/locations';
+import { LocationsSheet } from './LocationsSheet';
 
-export function Playing({ game }) {
-  const { players, me, callVote, spyGuess } = game;
-  const [guessing, setGuessing] = useState(false);
+// Long enough to read, short enough not to linger over the next thing that happens.
+const NOTICE_MS = 8000;
 
-  // Anyone can call a vote; it triggers once at least half the players here have
-  // called. Players who are away don't count either way (same rule as the server).
-  const here = players.filter((p) => !p.is_away);
-  const total = here.length;
-  const calledCount = here.filter((p) => p.wants_vote).length;
-  const myWantsVote = players.find((p) => p.id === me?.id)?.wants_vote ?? false;
-  const needed = Math.max(1, Math.ceil(total / 2));
+// "Sam wants a vote", "You and Sam want a vote", "3 players want a vote".
+function askersPhrase(askers, meId) {
+  const names = askers
+    .slice()
+    .sort((a, b) => (b.id === meId) - (a.id === meId))
+    .map((player) => (player.id === meId ? 'You' : player.username));
+  if (names.length === 1) return names[0] === 'You' ? 'You want a vote' : `${names[0]} wants a vote`;
+  if (names.length === 2) return `${names[0]} and ${names[1]} want a vote`;
+  return `${names.length} players want a vote`;
+}
+
+function VoteStatus({ players, meId }) {
+  // A vote starts once at least half the players here ask. Players who are away don't
+  // count either way (the same rule as the server's _start_vote_if_called).
+  const here = players.filter((player) => !player.is_away);
+  const askers = here.filter((player) => player.wants_vote);
+  const needed = Math.max(1, Math.ceil(here.length / 2));
+  const anyoneAway = here.length < players.length;
+
+  let line = 'No one has asked for a vote yet';
+  if (askers.length >= needed) line = 'Vote starting';
+  else if (askers.length > 0) line = `${askersPhrase(askers, meId)} · ${askers.length} of ${needed} needed`;
+  const live = askers.length > 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-[640px] flex-grow flex-col">
-      {/* The round and its timer are in the room bar. */}
-      <div className="mb-8 bg-[#f6f9fc] dark:bg-[#1c1e54] p-8 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-xl">
-        <h2 className="text-[24px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb] mb-4">Players</h2>
-        {/* No host controls mid-round: handing over host is a lobby decision, and a
-            stray tap here would move the host mid-game. */}
-        <PlayerList players={players} meId={me?.id} showScore showVoteCall />
-
-        <div className="mt-8 space-y-3">
-          <Button
-            variant={myWantsVote ? 'secondary' : 'primary'}
-            className="w-full py-5 text-xl"
-            onClick={callVote}
-          >
-            {myWantsVote
-              ? `Cancel Vote Request (${calledCount}/${total})`
-              : `Call a Vote (${calledCount}/${total})`}
-          </Button>
-          <p className="text-center text-[#64748d] dark:text-[#8b95b8] text-xs font-medium">
-            A vote starts when at least half the players here ({needed} of {total}) call for one.
-          </p>
-          {me?.is_spy && (
-            <Button variant="secondary" className="w-full py-4" onClick={() => setGuessing(true)}>
-              Guess the Location
-            </Button>
-          )}
-        </div>
-      </div>
-
-      {/* Your stub, last on the page: docked to the bottom of a phone screen, edge to
-          edge. From 760px it sits under the players until the round's two-column frame
-          (Task 3.4) puts it beside them. */}
-      <RoleCard me={me} className="-mx-6 mt-auto min-[760px]:mx-auto min-[760px]:w-[340px]" />
-
-      <AnimatePresence>
-        {guessing && (
-          <GuessModal
-            onClose={() => setGuessing(false)}
-            onGuess={(location) => {
-              setGuessing(false);
-              spyGuess(location);
-            }}
-          />
-        )}
-      </AnimatePresence>
+    <div>
+      {/* By night the vote prints yellow on the counter; by day, ink on a yellow label. */}
+      <p
+        aria-live="polite"
+        className={`text-body font-semibold text-pretty min-[760px]:text-[18px] ${
+          live
+            ? '-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-vote-print dark:ml-0 dark:bg-transparent dark:p-0'
+            : 'text-quiet'
+        }`}
+      >
+        {line}
+      </p>
+      <p className="mt-1.5 max-w-[62ch] text-small text-quiet">
+        A vote starts when half the players here ask: {needed} of {here.length}.
+        {anyoneAway && ' Away players don’t count.'}
+      </p>
     </div>
   );
 }
 
-function GuessModal({ onClose, onGuess }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-[#1c1e54]/70 backdrop-blur-sm flex items-center justify-center p-6"
-      onClick={onClose}
-    >
-      <motion.div
-        initial={{ scale: 0.92, y: 16 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.92, y: 16 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-        className="bg-white dark:bg-[#14163a] rounded-[32px] p-8 w-full max-w-[640px] max-h-[80vh] overflow-y-auto shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
+export function Playing({ game }) {
+  const { players, me, callVote, spyGuess } = game;
+  const [sheet, setSheet] = useState({ open: false, instant: false });
+  const [notice, setNotice] = useState(null);
+  const myWantsVote = players.find((player) => player.id === me?.id)?.wants_vote ?? false;
+
+  useEffect(() => {
+    if (!notice) return undefined;
+    const id = setTimeout(() => setNotice(null), NOTICE_MS);
+    return () => clearTimeout(id);
+  }, [notice]);
+
+  // Everyone confirms the same way, so nobody's screen gives a role away. Only the Spy's
+  // confirm sends anything; the server would refuse anyone else's (spy_guess checks).
+  const handleGuess = (place) => {
+    setSheet({ open: false, instant: false });
+    if (me?.is_spy) spyGuess(place);
+    else setNotice({ text: 'Only the Spy can guess, so nothing was sent.', at: Date.now() });
+  };
+
+  const actions = (
+    // The two buttons share the column's width until 1100px, where the column has room
+    // for each at its own width.
+    <div className="grid grid-cols-[1.4fr_1fr] gap-2.5 min-[1100px]:flex min-[1100px]:gap-3">
+      <button
+        type="button"
+        aria-pressed={myWantsVote}
+        onClick={callVote}
+        className={`press min-h-[54px] cursor-pointer rounded-control border-3 border-vote-print px-4 py-1.5 text-body-lg leading-[1.1] font-extrabold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[1100px]:min-w-[240px] min-[1100px]:px-7 ${
+          myWantsVote ? 'bg-yellow text-ink' : 'bg-transparent text-vote-print'
+        }`}
       >
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-[24px] font-black tracking-[-0.5px] text-[#0d253d] dark:text-[#eef1fb]">Guess the location</h3>
-          <button
-            type="button"
-            onClick={onClose}
-            className="text-[#64748d] dark:text-[#8b95b8] font-bold hover:text-[#0d253d] cursor-pointer"
-          >
-            Cancel
-          </button>
-        </div>
-        <p className="text-[#64748d] dark:text-[#8b95b8] font-medium mb-6">
-          Pick the location you think the others share. Get it right and you win.
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          {LOCATIONS.map((location) => (
-            <motion.button
-              key={location}
-              type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-              onClick={() => onGuess(location)}
-              className="px-3 py-3 rounded-full border-2 border-[#e3e8ee] dark:border-[#2a2d5c] bg-white dark:bg-[#14163a] text-[#0d253d] dark:text-[#eef1fb] text-sm font-bold hover:border-[#533afd] dark:hover:border-[#665efd] hover:bg-[#f6f9fc] dark:hover:bg-[#1c1e54] transition-colors cursor-pointer"
-            >
-              {location}
-            </motion.button>
-          ))}
-        </div>
-      </motion.div>
-    </motion.div>
+        {myWantsVote ? 'Cancel your vote request' : 'Ask for a vote'}
+      </button>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        // A keyboard press opens the sheet without motion (detail is 0 for a key's click).
+        onClick={(event) => setSheet({ open: true, instant: event.detail === 0 })}
+        className="press min-h-[54px] cursor-pointer rounded-control border-3 border-outline-quiet bg-transparent px-4 text-body-lg font-extrabold text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[1100px]:min-w-[180px] min-[1100px]:px-7"
+      >
+        Locations
+      </button>
+    </div>
+  );
+
+  return (
+    <RoomFrame
+      game={game}
+      notice={notice?.text}
+      status={<VoteStatus players={players} meId={me?.id} />}
+      actions={actions}
+      stub={<RoleCard me={me} />}
+    >
+      {/* No host controls mid-round: handing over host is a lobby decision, and a stray
+          tap here would move the host mid-game. */}
+      <div className="px-4 min-[760px]:px-0">
+        <PlayerBoard players={players} meId={me?.id} showVoteRequests />
+      </div>
+
+      <LocationsSheet
+        open={sheet.open}
+        instant={sheet.instant}
+        onClose={() => setSheet({ open: false, instant: false })}
+        onGuess={handleGuess}
+      />
+    </RoomFrame>
   );
 }

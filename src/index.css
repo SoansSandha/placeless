@@ -264,6 +264,34 @@
     --counter-backdrop: rgba(6, 10, 30, 0.72);
   }
 
+  /* What makes a page feel like an app on a phone, not a website. No grey flash over
+     a tapped control, and no font inflation in landscape. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* viewport-fit=cover lets the page run under the notch in landscape; the side insets
+     keep content clear of it. They are 0 in portrait and on every other device. */
+  body {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+
+  /* Controls answer at once: no wait to rule out a double-tap zoom. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* A long press on a control doesn't select its label. Text you read stays selectable. */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
   /* Numeric/Timer content fallback */
   .tnum {
     font-feature-settings: "tnum";
