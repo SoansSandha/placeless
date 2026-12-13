@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { supabase, playerMessage } from '../lib/supabase';
 import { getPlayerId } from '../lib/player';
 
 // One action fans out into a burst of realtime events (start_game updates every
@@ -32,6 +32,8 @@ export function useGameRoom(code) {
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
+  // { message, phase }: the error is only shown while the game is still in the
+  // phase it happened in, so e.g. "Voting is not active" can't linger on results
   const [actionError, setActionError] = useState(null);
   const [clockOffset, setClockOffset] = useState(0); // serverNow - clientNow, ms
 
@@ -178,8 +180,11 @@ export function useGameRoom(code) {
     if (players.some((p) => p.is_host)) return;
     const eldest = players[0]; // already ordered by joined_at
     if (eldest && eldest.id === me.id) {
-      // single guarded RPC (WHERE no host exists) — race-safe across clients
-      supabase.rpc('promote_host', { p_player_uuid: playerUuid, p_room_code: roomCode });
+      // single guarded RPC (WHERE no host exists) — race-safe across clients. A
+      // failure is retried on the next roster change, and heartbeat() also fills
+      // an empty host seat, so it's logged rather than shown.
+      supabase.rpc('promote_host', { p_player_uuid: playerUuid, p_room_code: roomCode })
+        .then(({ error }) => { if (error) console.error('promote_host', error); });
     }
   }, [players, me, playerUuid, roomCode]);
 
@@ -212,16 +217,19 @@ export function useGameRoom(code) {
   }, [meId, playerUuid, roomCode, fetchPlayers]);
 
   // --- actions ----------------------------------------------------------------
+  // which phase (and round) the game is in; an action's error belongs to it
+  const phaseKey = room ? `${room.status}:${room.current_round}` : null;
+
   const call = useCallback(async (fn, extra = {}) => {
     setActionError(null);
     const { error } = await supabase.rpc(fn, { p_player_uuid: playerUuid, p_room_code: roomCode, ...extra });
     if (error) {
       console.error(`${fn} failed`, error);
-      setActionError(error.message || 'Something went wrong. Please try again.');
+      setActionError({ message: playerMessage(error), phase: phaseKey });
       return false;
     }
     return true;
-  }, [playerUuid, roomCode]);
+  }, [playerUuid, roomCode, phaseKey]);
 
   const setTimer   = useCallback((minutes) => call('set_timer', { p_minutes: minutes }), [call]);
   const setRounds  = useCallback((count) => call('set_rounds', { p_count: count }), [call]);
@@ -255,16 +263,28 @@ export function useGameRoom(code) {
   const skipVote = useCallback(() => call('skip_vote'), [call]);
 
   const leaveRoom = useCallback(async () => {
-    await supabase.rpc('leave_room', { p_player_uuid: playerUuid, p_room_code: roomCode });
+    setActionError(null);
+    const { error } = await supabase.rpc('leave_room', { p_player_uuid: playerUuid, p_room_code: roomCode });
+    // 23503 (foreign key): the room was already deleted, so there's nothing to leave
+    if (error && error.code !== '23503') {
+      // stay put: navigating away would leave the player seated with no way back
+      console.error('leave_room failed', error);
+      setActionError({
+        message: 'Couldn’t leave the room. Check your connection and try again.',
+        phase: phaseKey,
+      });
+      return;
+    }
     navigate('/play');
-  }, [playerUuid, roomCode, navigate]);
+  }, [playerUuid, roomCode, navigate, phaseKey]);
 
   // derived phase — the round starts immediately, so there's no separate reveal step
   const phase = room ? room.status : null; // lobby | playing | voting | ended
 
   return {
     roomCode, room, players, me, votes, results, phase,
-    loading, notFound, actionError, clockOffset,
+    loading, notFound, clockOffset,
+    actionError: actionError && actionError.phase === phaseKey ? actionError.message : null,
     setTimer, setRounds, startGame, nextRound, callVote, promoteToHost, castVote,
     spyGuess, expireTimer, expireVote, skipVote, playAgain, leaveRoom,
   };
