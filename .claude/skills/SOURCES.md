@@ -51,6 +51,10 @@ installs to `~/.claude/plugins/`, outside the repo. Call it as
   With nvm-windows, "Node.js v22.x.x is not installed" means run `nvm install 22`.
 - Emil's `/fix-layout-shift`: a browser, plus `playwright-core`, which it adds as a dev
   dependency (ask first, per the Hard Rules), and ffmpeg for its side-by-side videos.
+- ffmpeg is a system program, so install it once per machine, not in this project. The
+  skills need its `libx264` and `libwebp` encoders, which the common builds include.
+  Windows: `winget install Gyan.FFmpeg.Essentials`. macOS: `brew install ffmpeg`. Then
+  restart your editor so it sees the new PATH.
 - When committing on Windows, keep the launcher executable for macOS/Linux:
   `git add --chmod=+x .claude/skills/impeccable/scripts/impeccable`.
 

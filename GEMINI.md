@@ -197,6 +197,9 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] Adversarial review pass (SQL/RLS, hard rules, React/spec); real findings fixed
 - [x] Lint clean + production build green
 
+### 🎨 Redesign prep
+- [x] **Third-party design skills added** (PR #30, 2026-12-13): Impeccable and 20 of Emil Kowalski's skills are copied into `.claude/skills/` and `.claude/agents/`, and taste-skill is a Claude Code plugin declared in `.claude/settings.json`. They are Claude Code tools and advise only: `DESIGN.md` and the Hard Rules still decide. Sources, licenses and setup are in `.claude/skills/SOURCES.md`; which skill to use for what is in `CLAUDE.md` → Design Skills
+
 ### ⏳ To ship / verify (the remaining work)
 - [x] **Applied `0005_clear_votes_on_new_game.sql` to the live project** (2026-09-16) — fixes the vote-lock bug (a previous game's votes were read as the new game's, disabling every player's vote button so the host had to skip). Also cleans up rows already on file, which unblocks any room stuck on the voting screen
 - [x] **Applied `0006_atomic_role_assignment.sql` to the live project** (2026-12-12) — `start_game` / `next_round` assign the spy in the same `UPDATE` that resets every player, so no realtime event singles out the spy's row

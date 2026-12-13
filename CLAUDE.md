@@ -265,6 +265,9 @@ in sync. Snapshot as of 2026-06-13:
 the `useGameRoom` realtime hook, RPC-backed `useRoom`, and the `supabase/migrations/` SQL
 (schema, RLS + column-grant secrecy, `SECURITY DEFINER` RPCs, realtime + cleanup cron).
 
+**Redesign prep (2026-12-13):** third-party design skills were added in PR #30 (Impeccable
+and Emil Kowalski's skills in `.claude/`, taste-skill as a plugin). See **Design Skills** above.
+
 > ⚠️ **Built ≠ shipped.** The game does **not** run until the SQL migrations are applied to
 > Supabase. I can't apply them (no Supabase access; `service_role` is forbidden) — that's a
 > manual step for a maintainer.
