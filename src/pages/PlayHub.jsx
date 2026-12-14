@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navbar } from '../components/Navbar';
+import { SiteHeader } from '../components/SiteHeader';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/Button';
 import { TextField, FieldError } from '../components/TextField';
@@ -39,9 +39,9 @@ export default function PlayHub() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      <Navbar />
+      <SiteHeader />
 
-      <main className="flex-grow pt-[160px] pb-[100px] px-6 flex flex-col items-center justify-center">
+      <main className="flex-grow pt-16 pb-[100px] px-6 flex flex-col items-center justify-center">
         <div className="max-w-[1000px] w-full">
           <div className="text-center mb-16">
             <h1 className="text-[48px] md:text-[64px] font-black tracking-[-2px] text-[#0d253d] dark:text-[#eef1fb] mb-4">

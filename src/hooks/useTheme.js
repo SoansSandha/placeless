@@ -1,28 +1,45 @@
 import { useState, useEffect, useCallback } from 'react';
 
-// Theme preference, persisted to localStorage and mirrored onto <html> as a
-// `.dark` class (the same class the no-flash script in index.html sets before
-// paint). Defaults to the OS preference until the user picks explicitly.
+// The lights on the counter: 'dark' (night) or 'light' (day), mirrored onto <html> as
+// the `.dark` class (the same class the no-flash script in index.html sets before
+// paint). Until the player picks one, the device's setting decides, and the page
+// follows it if it changes. Only a pick is saved (D8).
 const STORAGE_KEY = 'placeless_theme';
+const DEVICE_DARK = '(prefers-color-scheme: dark)';
 
-function getInitialTheme() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+function readPick() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    return stored === 'light' || stored === 'dark' ? stored : null;
+  } catch {
+    return null; // storage blocked: follow the device
+  }
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [pick, setPick] = useState(readPick);
+  const [deviceDark, setDeviceDark] = useState(() => window.matchMedia(DEVICE_DARK).matches);
+  const theme = pick ?? (deviceDark ? 'dark' : 'light');
 
-  // Keep <html>.dark and the stored preference in sync with state.
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    localStorage.setItem(STORAGE_KEY, theme);
-  }, [theme]);
-
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+    const query = window.matchMedia(DEVICE_DARK);
+    const onChange = (event) => setDeviceDark(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
   }, []);
 
-  return { theme, toggleTheme };
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
+
+  const chooseTheme = useCallback((next) => {
+    setPick(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // storage blocked: the pick lasts until the page is closed
+    }
+  }, []);
+
+  return { theme, chooseTheme };
 }

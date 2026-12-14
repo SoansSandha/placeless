@@ -7,42 +7,44 @@ import { version } from '../../package.json';
 // even if the version wasn't bumped. Empty in local builds.
 const commitSha = import.meta.env.VITE_COMMIT_SHA;
 
+const REPO = 'https://github.com/SoansSandha/placeless';
+
+/**
+ * The foot of the marketing and reading pages: the Spyfall credit, the source, and the
+ * build stamp set small as a serial. Spacing divides it from the page, not a rule.
+ */
 export function Footer() {
   return (
-    <footer className="pt-16 pb-8 px-6 max-w-[1200px] mx-auto w-full border-t border-[#e3e8ee] dark:border-[#2a2d5c]">
-      <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
-        <div>
-          <h2 className="text-[22px] font-light tracking-[-0.22px] text-[#0d253d] dark:text-[#eef1fb] mb-1">Placeless</h2>
-          <p className="text-[13px] text-[#64748d] dark:text-[#8b95b8]">Social deduction for the modern web.</p>
-        </div>
-        <div className="flex gap-12">
-          <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-normal uppercase tracking-wider text-[#0d253d] dark:text-[#eef1fb]">Project</span>
-            <a href="https://github.com/SoansSandha/placeless" target="_blank" rel="noopener noreferrer" className="text-[13px] text-[#64748d] dark:text-[#8b95b8] hover:text-[#533afd] dark:hover:text-[#b9b9f9] transition-colors">
-              GitHub
-            </a>
-            <span className="text-[13px] text-[#64748d] dark:text-[#8b95b8]">
-              v{version}
-              {commitSha && (
-                <>
-                  {' · '}
-                  <a
-                    href={`https://github.com/SoansSandha/placeless/commit/${commitSha}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="The commit this build was deployed from"
-                    className="tnum hover:text-[#533afd] dark:hover:text-[#b9b9f9] transition-colors"
-                  >
-                    {commitSha.slice(0, 7)}
-                  </a>
-                </>
-              )}
-            </span>
-          </div>
-        </div>
-      </div>
-      <div className="text-[11px] text-[#64748d] dark:text-[#8b95b8]">
-        © {new Date().getFullYear()} Placeless. Inspired by Spyfall.
+    <footer className="mx-auto w-full max-w-[1440px] px-[clamp(20px,4.5vw,64px)] pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] font-archivo text-small text-quiet">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <p>© {new Date().getFullYear()} Placeless · Inspired by Spyfall</p>
+        <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          <a
+            href={REPO}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-control underline underline-offset-4 hover:text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+          >
+            Source on GitHub
+          </a>
+          <span className="text-serial font-stretch-[70%] tabular-nums">
+            v{version}
+            {commitSha && (
+              <>
+                {' · '}
+                <a
+                  href={`${REPO}/commit/${commitSha}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="The commit this build was deployed from"
+                  className="rounded-control underline-offset-4 hover:text-on-counter hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+                >
+                  {commitSha.slice(0, 7)}
+                </a>
+              </>
+            )}
+          </span>
+        </p>
       </div>
     </footer>
   );

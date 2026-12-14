@@ -518,14 +518,17 @@ settings sit in one row the host can open; other players see the values as plain
 ### Theme switch
 Two printed choices, Dark and Light, in a 3px outline-quiet frame (4px corners); the current
 one is filled in the counter's text colour with the counter colour as its label. 38px tall
-(34px on phones). Until the player picks, the device's setting decides. The choice is saved
-and applied before first paint.
+(34px on phones). Until the player picks, the device's setting decides, and the page follows it
+if it changes. The choice is saved and applied before first paint. Keyboard focus rings the
+whole frame and underlines the focused word, since a ring round one half would cut into the
+other.
 
 ### Site header
 On the marketing and reading pages: the wordmark left (condensed 75%, 800, 26px), then the
 links and the theme switch inline at every width (16px, 550; underlined on hover). No bar, no
-blur, no pill, no menu button. Under 600px the Join link goes, since the homepage stub is just
-below.
+blur, no pill, no menu button. The current page's link stays underlined. Under 600px the Join
+link goes, since the homepage stub is just below. Under 360px the page edges (16px), the
+wordmark (22px) and the gaps tighten so it all still fits on one line.
 
 ### Printed fields
 A fact on paper: a label (12px, 700, 0.14em, uppercase, ink on stock) over a value (value

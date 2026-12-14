@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Navbar } from '../components/Navbar';
+import { SiteHeader } from '../components/SiteHeader';
 import { Footer } from '../components/Footer';
 import { Button, ButtonLink } from '../components/Button';
 import { TextField } from '../components/TextField';
@@ -27,9 +27,9 @@ export default function NotFound() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      <Navbar />
+      <SiteHeader />
 
-      <main className="flex-grow pt-[160px] pb-[100px] px-6 flex flex-col items-center justify-center">
+      <main className="flex-grow pt-16 pb-[100px] px-6 flex flex-col items-center justify-center">
         <div className="max-w-[500px] w-full">
           <h1 className="text-[40px] md:text-[48px] font-black tracking-[-1.5px] text-[#0d253d] dark:text-[#eef1fb] mb-4 text-center">
             This page doesn't exist

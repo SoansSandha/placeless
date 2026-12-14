@@ -1,4 +1,4 @@
-import { Navbar } from '../components/Navbar';
+import { SiteHeader } from '../components/SiteHeader';
 import { Footer } from '../components/Footer';
 import { ButtonLink } from '../components/Button';
 import { FeatureCard } from '../components/FeatureCard';
@@ -16,11 +16,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] selection:bg-[#b9b9f9] selection:text-[#533afd] overflow-x-hidden">
-      <Navbar />
+      <SiteHeader />
 
       <main>
         {/* Hero Section: rendered on first paint, so the main actions are never held back */}
-        <section className="pt-[240px] pb-[180px] px-6 flex flex-col items-center text-center">
+        <section className="pt-[144px] pb-[180px] px-6 flex flex-col items-center text-center">
           <div className="max-w-[1000px]">
             <h1 className="text-[56px] md:text-[92px] font-black tracking-[-4px] text-[#0d253d] dark:text-[#eef1fb] leading-[0.95] mb-10">
               Play Placeless, <br />

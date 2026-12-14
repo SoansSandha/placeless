@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Navbar } from '../components/Navbar';
+import { SiteHeader } from '../components/SiteHeader';
 import { Footer } from '../components/Footer';
 import { Button } from '../components/Button';
 import { TextField, FieldError } from '../components/TextField';
@@ -32,9 +32,9 @@ export default function JoinRoom() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      <Navbar />
+      <SiteHeader />
 
-      <main className="flex-grow pt-[160px] pb-[100px] px-6 flex flex-col items-center justify-center">
+      <main className="flex-grow pt-16 pb-[100px] px-6 flex flex-col items-center justify-center">
         <div className="max-w-[500px] w-full">
           <div className="bg-[#f6f9fc] dark:bg-[#1c1e54] p-10 md:p-12 rounded-[32px] border-2 border-[#e3e8ee] dark:border-[#2a2d5c] shadow-xl">
             <div className="w-14 h-14 rounded-2xl bg-[#533afd] flex items-center justify-center text-white mb-8 shadow-lg shadow-[#533afd]/20">

@@ -1,4 +1,4 @@
-import { Navbar } from '../components/Navbar';
+import { SiteHeader } from '../components/SiteHeader';
 import { Footer } from '../components/Footer';
 import { ButtonLink } from '../components/Button';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -71,9 +71,9 @@ export default function HowToPlay() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      <Navbar />
+      <SiteHeader />
 
-      <main className="flex-grow pt-[160px] pb-[100px] px-6">
+      <main className="flex-grow pt-16 pb-[100px] px-6">
         <div className="max-w-[760px] mx-auto">
           <div className="text-center mb-16">
             <h1 className="text-[48px] md:text-[56px] font-black tracking-[-2px] text-[#0d253d] dark:text-[#eef1fb] mb-4">
