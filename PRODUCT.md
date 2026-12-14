@@ -109,6 +109,9 @@ Open:
 - **Voice:** the rules page's (`src/pages/HowToPlay.jsx`): plain, exact, a little dry. It
   states the edge cases ("a guess ends the round, right or wrong"; "tied players share the
   win") instead of selling. All other copy, marketing included, is written in this voice.
+  One word per thing: a **room** with a **code**, the **host**, **the Spy** (capital S), the
+  **location** (not "place"), **create** a room (not "start"), **join** one. A code is
+  **shared** by the host and **typed** by players. Errors say what happened, then what to do.
 - **Free for good:** never ads, never paid features.
 - The visual identity is the Ticket stubs look in DESIGN.md (chosen 2026-12-13). The logo is
   redrawn in Task 2.7 of the redesign plan.

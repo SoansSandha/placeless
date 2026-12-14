@@ -361,10 +361,11 @@ the room bar, lobby, stub reveal, round, vote and verdict ticket, and on laptops
 lays the Locations list open beside the players. Its own checks on real phones are still
 owed. Phase 4
 (the marketing site and entry flow) has the site header and footer (4.1, 4.6), the
-homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), and the rules page
-(4.4). Every screen is now in the ticket look: 4.4 also rebuilt the Leave dialog and removed
-Inter, the old purple tokens and framer-motion (since uninstalled). Next is the copy (4.5).
-2.7 (the wordmark) is still open. Plan:
+homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), the rules page (4.4),
+and a copy pass in the rules page's voice (4.5). Every screen is now in the ticket look: 4.4
+also rebuilt the Leave dialog and removed Inter, the old purple tokens and framer-motion
+(since uninstalled). Next is the font layout shift (4.7, which adds `playwright-core` per
+D6); 4.8 is optional. 2.7 (the wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**

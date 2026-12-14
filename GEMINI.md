@@ -286,7 +286,8 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **New look chosen and the design rules replaced** (2026-12-13, branch `redesign`): the Ticket stubs look (night-blue counter, coral and yellow ticket stock, Archivo, 4px corners, perforations, press-and-hold secrets) replaces the purple one. `DESIGN.md`, the design Hard Rules and the token table were rewritten for it, with a night and a day theme that follow the device setting until the player picks one (decisions D1, D2 and D8 in `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`)
 - [x] **Put the ticket tokens and Archivo into code** (Tasks 2.3–2.5, 2026-12-13): colours for night and day, the type scale, shapes, motion and the paper utilities are in `src/index.css`; the old screens look the same
 - [x] **Rebuild the screens** in the ticket look (Phases 3–4, through Task 4.4, 2026-12-13): the game room, the site header and footer, the homepage, Play, Join, the invite ticket, the 404, the rules page and the Leave dialog. Inter, the old purple tokens and framer-motion (uninstalled) are gone
-- [ ] **Finish Phase 4 and the wordmark:** the copy (4.5), the font layout shift (4.7), the wordmark (2.7), and the room's checks on real phones
+- [x] **Copy pass in the rules page's voice** (Task 4.5, 2026-12-13): the page title and a description for link previews, the server's errors on the entry tickets, the closed-room screen, and one word per thing (`PRODUCT.md` → Voice)
+- [ ] **Finish Phase 4 and the wordmark:** the font layout shift (4.7), the wordmark (2.7), and the room's checks on real phones
 
 ### ⏳ Still open
 - [ ] **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13: during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or `location`. Still to run: the `anon` `select` check in `supabase/README.md`

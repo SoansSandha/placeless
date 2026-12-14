@@ -73,17 +73,20 @@ export default function GameRoom() {
         {closed && (
           <div className="mx-auto max-w-[420px] px-6 pt-6 pb-20 text-center font-archivo min-[760px]:pt-10">
             <h2 className="text-title font-stretch-[66%] text-balance">
-              This room doesn't exist or has closed
+              This room doesn’t exist or has closed
             </h2>
+            {/* The closing rules: leave_room deletes a room when its last player leaves, and
+                the hourly cleanup (0004) one that has been idle for 1 to 4 hours. */}
             <p className="mt-3 text-body text-quiet">
-              Check the code with whoever invited you, or start a fresh room.
+              A room closes when its last player leaves, or after an hour or more with nothing happening. Check
+              the code with your host, or create a new room.
             </p>
             {/* The counter carries outline buttons only; filled ones sit on paper. */}
             <Link
               to="/play"
               className="press mt-8 inline-flex h-[54px] items-center justify-center rounded-control border-3 border-outline-quiet px-7 text-body-lg font-extrabold text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
             >
-              Back to Play
+              Create a new room
             </Link>
           </div>
         )}

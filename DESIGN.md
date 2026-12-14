@@ -410,7 +410,7 @@ happen (status, then the players, then what you can do, then your ticket).
   starts with the cursor in the first code box and the whole stub on screen. An invite link
   opens the invite ticket: the body reads "Join room K7RD" over the same printed fields, with
   only Your name and Join the room; the stub prints Room and the code in condensed 56–88px
-  capitals. "Start a new room instead" is a link under the ticket. Moving between tickets keeps
+  capitals. "Create a new room instead" is a link under the ticket. Moving between tickets keeps
   the name already typed.
 - **Not found:** the headline and a quiet line on the counter, then a lone yellow stub (10px
   corners, notches left and right) with the code boxes and Go to the room, which opens the

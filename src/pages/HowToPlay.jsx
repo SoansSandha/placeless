@@ -46,8 +46,8 @@ const STEPS = [
     title: 'Ask questions, give answers',
     body: (
       <>
-        Over voice or video, <Key>take turns asking each other questions about the location</Key>. Be specific
-        enough to prove you belong, but not so specific that you hand the Spy the answer.
+        <Key>Take turns asking each other questions about the location</Key>, out loud. Be specific enough to
+        prove you belong, but not so specific that you hand the Spy the answer.
       </>
     ),
   },
@@ -132,8 +132,9 @@ export default function HowToPlay() {
               How to play
             </h1>
             <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.5] text-quiet">
-              Placeless is a social bluffing game for 3–15 players. One spy, one location, and a lot of careful
-              questions. You&apos;ll need a voice or video call going alongside the app.
+              Placeless is a social bluffing game for 3–15 players. One Spy, one location, and a lot of careful
+              questions. Everyone needs their own phone or laptop. Play over a voice or video call, or around
+              one table.
             </p>
           </div>
 

@@ -45,7 +45,7 @@ export default function NotFound() {
           <div className="max-w-[440px]">
             <h1 className="text-headline font-stretch-[66%] text-balance">This page doesn’t exist</h1>
             <p className="mt-4 text-[17px] leading-[1.5] text-quiet">
-              Looking for a game? Enter the room code your friends shared.
+              Looking for a room? Type the code your host shared.
             </p>
 
             {/* A lone stub: the half of the entry ticket that joins. The notches clip

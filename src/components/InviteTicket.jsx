@@ -8,13 +8,10 @@ import { TICKET_BUTTON, TICKET_INPUT, TICKET_LABEL } from './ticketStyles';
 const LINK =
   'rounded-control underline underline-offset-[4px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3';
 
-// Database errors arrive without a full stop; the recovery that follows needs one.
-const asSentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`);
-
 /**
  * The ticket an invite link opens: the entry ticket with the room already chosen. The
  * coral body holds only "Your name" and "Join the room", so an invited player can't
- * create a room by mistake; the stub prints the room's code. Starting a new room is a
+ * create a room by mistake; the stub prints the room's code. Creating a new room is a
  * small link under the ticket.
  *
  * `code` is a valid room code. `initialName` fills the name when the player brings one
@@ -26,7 +23,7 @@ export function InviteTicket({ code, initialName }) {
   const nameRef = useRef(null);
 
   // A name the server turns down sends the player back to the field. A code it turns
-  // down can't be fixed here: the message says where to go instead.
+  // down can't be fixed here, so the message ends with a way to type another.
   useEffect(() => {
     if (failure?.field === 'name') nameRef.current?.focus();
   }, [failure]);
@@ -82,9 +79,9 @@ export function InviteTicket({ code, initialName }) {
         {nameError && <TicketError id="invite-name-error">{nameError}</TicketError>}
         {codeError && (
           <TicketError id="invite-code-error" alert>
-            {asSentence(codeError)} Check the code with your host, or{' '}
+            {codeError}{' '}
             <Link to="/play/join" state={carryName} className={`${LINK} focus-visible:outline-ink`}>
-              type a different one
+              Type a different code
             </Link>
             .
           </TicketError>
@@ -114,7 +111,7 @@ export function InviteTicket({ code, initialName }) {
       <Ticket labelledBy="invite-headline" body={body} stub={stub} />
       <p className="mx-auto mt-10 max-w-[1248px] text-[16px] leading-[1.5]">
         <Link to="/play" state={carryName} className={`${LINK} focus-visible:outline-focus`}>
-          Start a new room instead
+          Create a new room instead
         </Link>
       </p>
     </>

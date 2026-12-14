@@ -115,7 +115,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
         <span className="min-[980px]:block">Got a</span> code?
       </h2>
       <p id="join-hint" className="mt-3.5 max-w-[30ch] text-[16px] leading-[1.45] text-ink-on-stock">
-        Type the code your host read out: four letters or numbers.
+        Type the code your host shared: four letters or numbers.
       </p>
       <form onSubmit={handleJoin} noValidate className="mt-6">
         <CodeInput

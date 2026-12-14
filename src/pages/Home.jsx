@@ -25,7 +25,7 @@ export default function Home() {
 
         <p className="mx-auto mt-14 max-w-[1248px] text-[14px] leading-[1.6] text-quiet">
           <b className="font-[650] text-on-counter">Terms.</b> One Spy per round. Everyone else gets the
-          same place. Roles are dealt by the server, and each phone is sent only its own. Free for good, no
+          same location. Roles are dealt by the server, and each phone is sent only its own. Free for good, no
           accounts, no ads.
         </p>
 
@@ -52,7 +52,7 @@ export default function Home() {
 
         <section aria-labelledby="wins-heading" className={SECTION}>
           <h2 id="wins-heading" className={HEADING}>
-            Who wins a round
+            Who wins a round?
           </h2>
           <OutcomeBoard className="mt-9" />
           <p className={LEAD}>
