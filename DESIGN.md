@@ -406,6 +406,15 @@ happen (status, then the players, then what you can do, then your ticket).
   320px wide (only the first, the stub, can be used: hold it to read "Beach"); the 33
   locations in columns (two, then three from 600px, four from 980px, five from 1100px); who
   wins a round as rows, then a second Create a room and a link to the rules.
+- **Play and Join:** the same ticket on its own, in the homepage's place. Join without a code
+  starts with the cursor in the first code box and the whole stub on screen. An invite link
+  opens the invite ticket: the body reads "Join room K7RD" over the same printed fields, with
+  only Your name and Join the room; the stub prints Room and the code in condensed 56–88px
+  capitals. "Start a new room instead" is a link under the ticket. Moving between tickets keeps
+  the name already typed.
+- **Not found:** the headline and a quiet line on the counter, then a lone yellow stub (10px
+  corners, notches left and right) with the code boxes and Go to the room, which opens the
+  room's own address.
 - **Touch targets:** 48px minimum; primary buttons are 54–58px tall.
 - **Sheets:** on phones a sheet rises from the bottom to 92% of the screen height; from 760px
   it is a centred window (max 860 × 740px). Its height is fixed, so filtering never makes it
@@ -475,7 +484,7 @@ White fill, navy ink text, 4px corners, 48–58px tall, 17–19px text. On stock
 ink border; on the counter, none by night and a 3px ink border by day (white on the day
 counter is too close to tell apart). Placeholder in placeholder colour. The code entry is four
 56 × 66px boxes in condensed 30px capitals that advance on each character and accept a pasted
-code or invite link.
+code or invite link (`/room/K7RD` or `?code=K7RD`).
 - **Errors:** the message sits under the field in small text at 700, in the colour of the
   surface's text (ink on stock, the counter's text colour on the counter), and says what to do
   ("Names are 2 to 20 characters."). The field is linked to it and marked invalid. Errors are

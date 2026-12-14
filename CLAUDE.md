@@ -360,9 +360,10 @@ change to the old screens. Phase 3 rebuilt the whole game room (Tasks 3.1–3.8,
 the room bar, lobby, stub reveal, round, vote and verdict ticket, and on laptops the round
 lays the Locations list open beside the players. Its own checks on real phones are still
 owed. Phase 4
-(the marketing site and entry flow) has the site header and footer (4.1, 4.6) and the
-homepage (4.2); next is the entry form (4.3), which reuses the homepage ticket and its code
-boxes. 2.7 (the wordmark) is still open. Plan:
+(the marketing site and entry flow) has the site header and footer (4.1, 4.6), the
+homepage (4.2), and Play, Join, the invite ticket and the 404 page (4.3); next is the rules
+page (4.4), the last screen in the old look, after which Inter goes. 2.7 (the wordmark) is
+still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**

@@ -5,10 +5,10 @@ export const CODE_LENGTH = 4;
 // Room codes are capital letters and digits (create_room, migration 0003).
 const clean = (text) => text.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
-// A pasted invite link carries the code as ?code=XXXX; take that rather than the
-// letters of the whole address.
+// A pasted invite link carries the code (…/room/XXXX, or …/play/join?code=XXXX); take
+// that rather than the letters of the whole address.
 function codeFromPaste(text) {
-  const fromLink = text.match(/[?&]code=([A-Za-z0-9]{4})\b/);
+  const fromLink = text.match(/(?:\/room\/|[?&]code=)([A-Za-z0-9]{4})\b/);
   return fromLink ? fromLink[1].toUpperCase() : clean(text);
 }
 
