@@ -10,6 +10,436 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------------------------
+   Archivo's stand-ins while it loads, so nothing moves when it swaps in (Task 4.7). Each
+   face is a font already on the device (Arial on Windows, macOS and iOS; Roboto on
+   Android), scaled so the site's text is as wide as in Archivo at that width and weight,
+   letters and figures each, with Archivo's ascent and descent: lines break in the same
+   places before and after. Nothing is downloaded, so Archivo stays the only web font.
+   Measured in Chrome against the site's own copy. A new width or weight in use needs its
+   own measured face. Archivo: ascent 87.80%, descent 21.00%, line gap 0.00%.
+   ------------------------------------------------------------------------------------ */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  size-adjust: 73.43%; /* 850 at 66% */
+  ascent-override: 119.57%;
+  descent-override: 28.60%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 68% 72%;
+  font-weight: 1 1000;
+  size-adjust: 72.70%; /* 700 at 70% */
+  ascent-override: 120.77%;
+  descent-override: 28.89%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  size-adjust: 76.88%; /* 700 at 75% */
+  ascent-override: 114.20%;
+  descent-override: 27.31%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  size-adjust: 79.87%; /* 800 at 75% */
+  ascent-override: 109.93%;
+  descent-override: 26.29%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  size-adjust: 81.93%; /* 850 at 75% */
+  ascent-override: 107.16%;
+  descent-override: 25.63%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  size-adjust: 99.52%; /* 500 at 100% */
+  ascent-override: 88.23%;
+  descent-override: 21.10%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  size-adjust: 94.59%; /* 600 at 100% */
+  ascent-override: 92.82%;
+  descent-override: 22.20%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  size-adjust: 96.15%; /* 650 at 100% */
+  ascent-override: 91.32%;
+  descent-override: 21.84%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  size-adjust: 97.66%; /* 700 at 100% */
+  ascent-override: 89.90%;
+  descent-override: 21.50%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  size-adjust: 102.26%; /* 800 at 100% */
+  ascent-override: 85.86%;
+  descent-override: 20.54%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 82.17%; /* 850 at 66%, figures */
+  ascent-override: 106.85%;
+  descent-override: 25.56%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 68% 72%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 82.53%; /* 700 at 70%, figures */
+  ascent-override: 106.38%;
+  descent-override: 25.44%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 86.67%; /* 700 at 75%, figures */
+  ascent-override: 101.31%;
+  descent-override: 24.23%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  unicode-range: U+0030-0039;
+  size-adjust: 89.36%; /* 800 at 75%, figures */
+  ascent-override: 98.25%;
+  descent-override: 23.50%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 91.16%; /* 850 at 75%, figures */
+  ascent-override: 96.31%;
+  descent-override: 23.04%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  unicode-range: U+0030-0039;
+  size-adjust: 103.03%; /* 500 at 100%, figures */
+  ascent-override: 85.22%;
+  descent-override: 20.38%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  unicode-range: U+0030-0039;
+  size-adjust: 104.11%; /* 600 at 100%, figures */
+  ascent-override: 84.34%;
+  descent-override: 20.17%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  unicode-range: U+0030-0039;
+  size-adjust: 105.91%; /* 650 at 100%, figures */
+  ascent-override: 82.90%;
+  descent-override: 19.83%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 107.52%; /* 700 at 100%, figures */
+  ascent-override: 81.66%;
+  descent-override: 19.53%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 112.74%; /* 800 at 100%, figures */
+  ascent-override: 77.88%;
+  descent-override: 18.63%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  size-adjust: 78.36%; /* 850 at 66% */
+  ascent-override: 112.04%;
+  descent-override: 26.80%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 68% 72%;
+  font-weight: 1 1000;
+  size-adjust: 77.59%; /* 700 at 70% */
+  ascent-override: 113.16%;
+  descent-override: 27.07%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  size-adjust: 82.05%; /* 700 at 75% */
+  ascent-override: 107.01%;
+  descent-override: 25.59%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  size-adjust: 85.24%; /* 800 at 75% */
+  ascent-override: 103.00%;
+  descent-override: 24.64%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  size-adjust: 87.44%; /* 850 at 75% */
+  ascent-override: 100.41%;
+  descent-override: 24.02%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  size-adjust: 100.57%; /* 500 at 100% */
+  ascent-override: 87.30%;
+  descent-override: 20.88%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  size-adjust: 100.95%; /* 600 at 100% */
+  ascent-override: 86.98%;
+  descent-override: 20.80%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  size-adjust: 102.61%; /* 650 at 100% */
+  ascent-override: 85.57%;
+  descent-override: 20.47%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  size-adjust: 104.23%; /* 700 at 100% */
+  ascent-override: 84.24%;
+  descent-override: 20.15%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  size-adjust: 109.13%; /* 800 at 100% */
+  ascent-override: 80.45%;
+  descent-override: 19.24%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 79.65%; /* 850 at 66%, figures */
+  ascent-override: 110.23%;
+  descent-override: 26.36%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 68% 72%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 80.00%; /* 700 at 70%, figures */
+  ascent-override: 109.75%;
+  descent-override: 26.25%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 84.01%; /* 700 at 75%, figures */
+  ascent-override: 104.51%;
+  descent-override: 25.00%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  unicode-range: U+0030-0039;
+  size-adjust: 86.63%; /* 800 at 75%, figures */
+  ascent-override: 101.36%;
+  descent-override: 24.24%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 88.37%; /* 850 at 75%, figures */
+  ascent-override: 99.36%;
+  descent-override: 23.76%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  unicode-range: U+0030-0039;
+  size-adjust: 101.96%; /* 500 at 100%, figures */
+  ascent-override: 86.12%;
+  descent-override: 20.60%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  unicode-range: U+0030-0039;
+  size-adjust: 100.92%; /* 600 at 100%, figures */
+  ascent-override: 87.00%;
+  descent-override: 20.81%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  unicode-range: U+0030-0039;
+  size-adjust: 102.66%; /* 650 at 100%, figures */
+  ascent-override: 85.52%;
+  descent-override: 20.46%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 104.23%; /* 700 at 100%, figures */
+  ascent-override: 84.24%;
+  descent-override: 20.15%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 109.28%; /* 800 at 100%, figures */
+  ascent-override: 80.34%;
+  descent-override: 19.22%;
+  line-gap-override: 0.00%;
+}
+
+/* ------------------------------------------------------------------------------------
    Tokens. The Ticket stubs tokens follow DESIGN.md; CLAUDE.md lists their class names.
    ------------------------------------------------------------------------------------ */
 @theme {
@@ -73,7 +503,7 @@
 
   /* Type. Archivo is the only Ticket stubs face; its width axis does display and body.
      Width isn't part of a text token: condensed roles add font-stretch-[66%] (or 70/75%). */
-  --font-archivo: "Archivo", system-ui, sans-serif;
+  --font-archivo: "Archivo", "Archivo Fallback", "Archivo Fallback Roboto", system-ui, sans-serif;
 
   --text-display: clamp(2.875rem, 6.6vw, 6rem); /* 46–96px */
   --text-display--line-height: 0.92;

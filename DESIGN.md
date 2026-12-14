@@ -338,7 +338,9 @@ Quiet button borders clear 3:1 (4.0 by night, 3.5 by day).
 ## Typography
 
 **One family: Archivo** (Google Fonts, variable; loaded at width 62–100% and weight
-400–900), falling back to system-ui. Its width axis does the work of a second face:
+400–900). While it loads, stand-ins made from Arial or Roboto on the device, scaled to
+Archivo's widths, hold its place, so nothing moves when it arrives; system-ui is the last
+resort. Archivo's width axis does the work of a second face:
 condensed (66–75%) for display, numerals and printed values; normal width (100%) for
 everything people read in sentences. There is no monospace: codes, serials and standings
 use condensed tabular figures.

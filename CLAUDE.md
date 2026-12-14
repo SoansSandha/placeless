@@ -278,6 +278,12 @@ token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). It is the only
 face loaded: Inter went in Task 4.4, with the last old screen.
 
+While Archivo loads, `--font-archivo` uses stand-ins: the `@font-face` rules at the top of
+`src/index.css` turn Arial (or Roboto on Android), already on the device, into faces as wide as
+Archivo at each width and weight in use, so nothing moves when it arrives (Task 4.7). They
+download nothing, so they aren't a second typeface. A new width or weight takes the nearest
+rule's scale, which may not match: measure it and add a rule.
+
 ---
 
 ## Design Skills (`.claude/skills/`)
@@ -364,8 +370,9 @@ owed. Phase 4
 homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), the rules page (4.4),
 and a copy pass in the rules page's voice (4.5). Every screen is now in the ticket look: 4.4
 also rebuilt the Leave dialog and removed Inter, the old purple tokens and framer-motion
-(since uninstalled). Next is the font layout shift (4.7, which adds `playwright-core` per
-D6); 4.8 is optional. 2.7 (the wordmark) is still open. Plan:
+(since uninstalled). 4.7 stopped pages jumping when Archivo loads, with measured stand-in
+faces and no new dependency (`playwright-core`, allowed by D6, wasn't needed). 4.8 is
+optional. 2.7 (the wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**

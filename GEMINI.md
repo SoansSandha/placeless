@@ -162,6 +162,12 @@ token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). It is the only
 face loaded: Inter went in Task 4.4, with the last old screen.
 
+While Archivo loads, `--font-archivo` uses stand-ins: the `@font-face` rules at the top of
+`src/index.css` turn Arial (or Roboto on Android), already on the device, into faces as wide as
+Archivo at each width and weight in use, so nothing moves when it arrives (Task 4.7). They
+download nothing, so they aren't a second typeface. A new width or weight takes the nearest
+rule's scale, which may not match: measure it and add a rule.
+
 ---
 
 ## Hard Rules
@@ -287,7 +293,8 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Put the ticket tokens and Archivo into code** (Tasks 2.3–2.5, 2026-12-13): colours for night and day, the type scale, shapes, motion and the paper utilities are in `src/index.css`; the old screens look the same
 - [x] **Rebuild the screens** in the ticket look (Phases 3–4, through Task 4.4, 2026-12-13): the game room, the site header and footer, the homepage, Play, Join, the invite ticket, the 404, the rules page and the Leave dialog. Inter, the old purple tokens and framer-motion (uninstalled) are gone
 - [x] **Copy pass in the rules page's voice** (Task 4.5, 2026-12-13): the page title and a description for link previews, the server's errors on the entry tickets, the closed-room screen, and one word per thing (`PRODUCT.md` → Voice)
-- [ ] **Finish Phase 4 and the wordmark:** the font layout shift (4.7), the wordmark (2.7), and the room's checks on real phones
+- [x] **No jump when the font loads** (Task 4.7, 2026-12-13): stand-in faces made from Arial or Roboto on the device, scaled to Archivo's widths, hold its place while it loads. On Slow 4G the worst page's CLS went from 0.137 to 0; none is above 0.0003. No new dependency
+- [ ] **Finish Phase 4 and the wordmark:** the wordmark (2.7), and the checks on real phones (the room, and the font stand-ins on an iPhone and an Android phone)
 
 ### ⏳ Still open
 - [ ] **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13: during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or `location`. Still to run: the `anon` `select` check in `supabase/README.md`
