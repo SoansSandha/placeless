@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { useGameRoom } from '../hooks/useGameRoom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { RoomBar } from '../components/room/RoomBar';
@@ -23,6 +22,8 @@ export default function GameRoom() {
   // The round (its started_at) the Leave dialog was opened in. Keyed to the round
   // so a dialog left open when that round ends doesn't come back in the next one.
   const [leaveAskedFor, setLeaveAskedFor] = useState(null);
+  // Opened from the keyboard, the dialog appears without motion.
+  const [leaveByKeyboard, setLeaveByKeyboard] = useState(false);
   const stay = useCallback(() => setLeaveAskedFor(null), []);
 
   useDocumentTitle(code ? `Room ${code.toUpperCase()} · Placeless` : 'Room · Placeless');
@@ -44,9 +45,13 @@ export default function GameRoom() {
   const midRound = phase === 'playing' || phase === 'voting';
   const confirmingLeave = midRound && leaveAskedFor !== null && leaveAskedFor === room?.started_at;
 
-  const handleLeave = () => {
-    if (midRound) setLeaveAskedFor(room.started_at);
-    else leaveRoom();
+  const handleLeave = (event) => {
+    if (!midRound) {
+      leaveRoom();
+      return;
+    }
+    setLeaveByKeyboard(event.detail === 0);
+    setLeaveAskedFor(room.started_at);
   };
 
   return (
@@ -93,18 +98,17 @@ export default function GameRoom() {
         )}
       </main>
 
-      <AnimatePresence>
-        {/* A round that ends while the dialog is open closes it: there's nothing left to confirm. */}
-        {confirmingLeave && (
-          <LeaveConfirm
-            onStay={stay}
-            onLeave={() => {
-              stay();
-              leaveRoom();
-            }}
-          />
-        )}
-      </AnimatePresence>
+      {/* A round that ends while the dialog is open closes it: there's nothing left to confirm. */}
+      {confirmingLeave && (
+        <LeaveConfirm
+          instant={leaveByKeyboard}
+          onStay={stay}
+          onLeave={() => {
+            stay();
+            leaveRoom();
+          }}
+        />
+      )}
     </div>
   );
 }

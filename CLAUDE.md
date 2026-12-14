@@ -40,7 +40,7 @@ Mirrored from `GEMINI.md`, annotated with the versions actually installed (`pack
 | Framework | React 18 + Vite | **React 19.2.5**, Vite 8 | Repo is on React 19, not 18 — flagged, not yet reconciled in `GEMINI.md`. |
 | Routing | React Router v6 (`<Routes>`/`<Route>`, **no loaders/actions**) | **react-router-dom 7.15.0** | Keep the behavioral rule: declarative `<Routes>`/`<Route>` only, no data-router loaders/actions. |
 | Styling | Tailwind CSS (Vite plugin) | `@tailwindcss/vite` + `tailwindcss` 4.x | Tailwind **v4** — config lives in `vite.config.js` / `index.css`, no `tailwind.config.js`. |
-| Animation | (motion tokens in `DESIGN.md`) | **framer-motion 12.38.0** | CSS transitions with the motion tokens first. framer-motion only for exit animations (`AnimatePresence`) or gestures that track a finger, with the same curves. No springs on UI. |
+| Animation | (motion tokens in `DESIGN.md`) | CSS (framer-motion 12.38.0 still in `package.json`, imported nowhere since Task 4.4) | CSS transitions and keyframes with the motion tokens. Bring framer-motion back only for a gesture that tracks a finger, with the same curves. No springs on UI. |
 | Backend | Supabase (`@supabase/supabase-js` v2) | 2.105.4 | Database, Realtime, RLS. Anon/publishable key only. |
 | Hosting | Vercel (deploy from GitHub `main`) | — | Auto-deploys on push to `main`. |
 | Auth | None — anonymous UUID via `localStorage` (`placeless_player_id`) | — | UUID is internal, never shown to the user. |
@@ -175,8 +175,7 @@ Two kinds, both in `src/index.css`:
   picks one (D8).
 
 Tailwind's default palette is cleared (`--color-*: initial`), keeping only `white`, so
-`bg-yellow` can only mean the ticket yellow. The old look's ink is renamed `ink-legacy`, so
-`ink` is the ticket ink.
+`bg-yellow` can only mean the ticket yellow. The old purple tokens were removed in Task 4.4.
 
 **Paper (same in both themes)**
 
@@ -254,14 +253,15 @@ Every motion here comes with its reduced-motion version.
 | sheet rising | 320ms `ease-drawer`, from below the screen | `animate-sheet-in motion-reduce:animate-fade-in` | Sheets on phones |
 | colour change | `ease`, 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
 
-In framer-motion, the same curve is `{ type: "tween", duration: 0.14, ease: [0.23, 1, 0.32, 1] }`.
+All motion is CSS. Since Task 4.4 nothing imports framer-motion; if it comes back, the same curve
+there is `{ type: "tween", duration: 0.14, ease: [0.23, 1, 0.32, 1] }`.
 Under `prefers-reduced-motion`, movement becomes a short fade (`motion-reduce:`) or nothing.
 
 ### Typography (Archivo)
 Each is a `--text-<token>` in `@theme` with line height, tracking and weight built in. The
-family is `font-archivo`: the page body stays Inter until the last old screen is rebuilt, so a
-rebuilt screen sets `font-archivo` on its root. Width isn't part of a text token, so condensed
-roles add `font-stretch-[66%]` (or 70/75%).
+family is `font-archivo`, set on the body, so every page is in Archivo (the `font-archivo` some
+screens still set on their root is now redundant but harmless). Width isn't part of a text
+token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 
 | Token | Size | Weight | Width | Tailwind |
 |---|---|---|---|---|
@@ -275,8 +275,8 @@ roles add `font-stretch-[66%]` (or 70/75%).
 | `{typography.label}` | 12px, 0.14em, uppercase | 700 | 100% | `text-label uppercase` |
 | `{typography.serial}` | 13px, 0.08em | 700 | 70% | `text-serial font-stretch-[70%] tabular-nums` |
 
-Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). Inter stays
-loaded only until the last old screen is rebuilt, then it goes.
+Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). It is the only
+face loaded: Inter went in Task 4.4, with the last old screen.
 
 ---
 
@@ -361,9 +361,10 @@ the room bar, lobby, stub reveal, round, vote and verdict ticket, and on laptops
 lays the Locations list open beside the players. Its own checks on real phones are still
 owed. Phase 4
 (the marketing site and entry flow) has the site header and footer (4.1, 4.6), the
-homepage (4.2), and Play, Join, the invite ticket and the 404 page (4.3); next is the rules
-page (4.4), the last screen in the old look, after which Inter goes. 2.7 (the wordmark) is
-still open. Plan:
+homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), and the rules page
+(4.4). Every screen is now in the ticket look: 4.4 also rebuilt the Leave dialog and removed
+Inter, the old purple tokens and the last uses of framer-motion. Next is the copy (4.5).
+2.7 (the wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**
@@ -378,7 +379,8 @@ still open. Plan:
 
 **Backlog (optional):**
 
-- Code-split the ~620 kB bundle (framer-motion + supabase) toward the < 2s-to-interactive goal.
+- Code-split the ~524 kB bundle (mostly supabase-js; framer-motion is no longer imported) toward
+  the < 2s-to-interactive goal.
 - Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
 - Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
   enforces: away players, host handover, the Spy leaving and the next-round minimum.

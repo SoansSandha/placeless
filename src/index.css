@@ -11,7 +11,6 @@
 
 /* ------------------------------------------------------------------------------------
    Tokens. The Ticket stubs tokens follow DESIGN.md; CLAUDE.md lists their class names.
-   The old purple tokens stay until the last screen in the old look is rebuilt.
    ------------------------------------------------------------------------------------ */
 @theme {
   /* Clear Tailwind's palette so a colour class can only mean a Placeless colour:
@@ -29,48 +28,10 @@
   --color-quiet-on-ink: #a9b1e0;
   --color-placeholder: #5b6488;
 
-  /* Old look. Its ink is renamed so `ink` can mean the ticket ink. */
-  --color-primary: #533afd;
-  --color-primary-deep: #4434d4;
-  --color-primary-press: #2e2b8c;
-  --color-primary-soft: #665efd;
-  --color-primary-bg-subdued-hover: #b9b9f9;
-  --color-brand-dark-900: #1c1e54;
-  --color-ink-legacy: #0d253d;
-  --color-ink-secondary: #273951;
-  --color-ink-mute: #64748d;
-  --color-on-primary: #ffffff;
-  --color-canvas: #ffffff;
-  --color-canvas-soft: #f6f9fc;
-  --color-canvas-cream: #f5e9d4;
-  --color-hairline: #e3e8ee;
-  --color-hairline-input: #a8c3de;
-  --color-ruby: #ea2261;
-
   /* Shape. 4px on everything you press or read, 10px on the outside of a whole ticket,
      stub or sheet. rounded-full is for true circles only. */
   --radius-control: 4px;
   --radius-ticket: 10px;
-
-  /* Old look radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
-
-  /* Old look spacing (1 unit = 4px). The Ticket stubs spacing (4, 8, 16, 24, 32, 48px)
-     uses Tailwind's numeric scale (1, 2, 4, 6, 8, 12), because DESIGN.md's names would
-     clash with these. */
-  --spacing-xxs: 0.125rem; /* 2px */
-  --spacing-xs: 0.25rem;   /* 4px */
-  --spacing-sm: 0.5rem;    /* 8px */
-  --spacing-md: 0.75rem;   /* 12px */
-  --spacing-lg: 1rem;       /* 16px */
-  --spacing-xl: 1.5rem;    /* 24px */
-  --spacing-xxl: 2rem;     /* 32px */
-  --spacing-huge: 4rem;    /* 64px */
 
   /* Motion. `ease-out` replaces Tailwind's weak default with a strong curve, for presses,
      the peek and windows. `ease-drawer` is for a sheet rising on a phone. */
@@ -78,8 +39,8 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Windows and sheets opening. Pair each with its reduced-motion version:
-     `animate-window-in motion-reduce:animate-fade-in`. Exits use framer-motion's
-     AnimatePresence with the same curves. */
+     `animate-window-in motion-reduce:animate-fade-in`. Nothing animates out: a closed
+     dialog goes at once. */
   --animate-window-in: window-in 200ms var(--ease-out);
   --animate-sheet-in: sheet-in 320ms var(--ease-drawer);
   --animate-fade-in: fade-in 150ms ease;
@@ -113,7 +74,6 @@
   /* Type. Archivo is the only Ticket stubs face; its width axis does display and body.
      Width isn't part of a text token: condensed roles add font-stretch-[66%] (or 70/75%). */
   --font-archivo: "Archivo", system-ui, sans-serif;
-  --font-inter: "Inter", system-ui, sans-serif;
 
   --text-display: clamp(2.875rem, 6.6vw, 6rem); /* 46–96px */
   --text-display--line-height: 0.92;
@@ -153,32 +113,6 @@
   --text-serial--line-height: 1.2;
   --text-serial--letter-spacing: 0.08em;
   --text-serial--font-weight: 700;
-
-  /* Old look type scale */
-  --text-display-xxl: 3.5rem;   /* 56px */
-  --text-display-xxl--line-height: 1.05;
-  --text-display-xxl--letter-spacing: -0.0875rem; /* -1.4px */
-  --text-display-xxl--font-weight: 400;
-
-  --text-display-xl: 3rem;      /* 48px */
-  --text-display-xl--line-height: 1.1;
-  --text-display-xl--letter-spacing: -0.06rem;    /* -0.96px */
-  --text-display-xl--font-weight: 400;
-
-  --text-display-lg: 2rem;      /* 32px */
-  --text-display-lg--line-height: 1.15;
-  --text-display-lg--letter-spacing: -0.04rem;    /* -0.64px */
-  --text-display-lg--font-weight: 400;
-
-  --text-display-md: 1.625rem;  /* 26px */
-  --text-display-md--line-height: 1.2;
-  --text-display-md--letter-spacing: -0.02rem;
-  --text-display-md--font-weight: 400;
-
-  --text-heading-md: 1.25rem;   /* 20px */
-  --text-heading-md--line-height: 1.4;
-  --text-heading-md--letter-spacing: -0.0125rem;  /* -0.2px */
-  --text-heading-md--font-weight: 500;
 }
 
 /* Counter colours: the ground and everything printed straight on it. They switch between
@@ -211,22 +145,17 @@
 }
 
 @layer base {
+  /* Every page stands on the counter, in Archivo. */
   body {
-    @apply font-inter text-ink-legacy bg-canvas;
-    font-feature-settings: "ss01";
+    @apply bg-counter font-archivo text-on-counter;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Dark theme base. The `.dark` class is set on <html> (see index.html +
-     useTheme); `color-scheme` keeps native UI — scrollbars, form controls — in
-     sync. Page background mirrors the dark canvas so nothing flashes white. */
+  /* The night theme. The `.dark` class is set on <html> (see index.html and useTheme);
+     `color-scheme` keeps native UI (scrollbars, form controls) in step with it. */
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
-  .dark body {
-    background-color: #0b0d22;
-    color: #eef1fb;
-  }
 
   /* The counter by day: the same blue with the lights on. Until the player picks a
      theme, the device's setting decides which of these two applies. */

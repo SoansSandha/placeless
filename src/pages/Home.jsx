@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { SitePage } from '../components/SitePage';
 import { EntryTicket } from '../components/EntryTicket';
 import { SampleRound } from '../components/SampleRound';
+import { OutcomeBoard } from '../components/OutcomeBoard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { LOCATIONS } from '../data/locations';
 
@@ -10,15 +11,6 @@ const HEADING = 'text-[length:clamp(2.5rem,5vw,4rem)] leading-[0.95] font-[850] 
 const LEAD = 'mt-4 max-w-[60ch] text-[17px] leading-[1.5] text-quiet';
 const LINK =
   'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
-
-// The rules page's table, in the same words (HowToPlay.jsx).
-const OUTCOMES = [
-  { when: 'The Spy gets the most votes, with no tie', points: 'Everyone who voted for the Spy scores 1 point', winner: 'Players win' },
-  { when: 'Someone else gets the most votes, the top spot is tied, or nobody votes', points: 'The Spy scores 1 point', winner: 'Spy wins' },
-  { when: 'The Spy guesses the location correctly', points: 'The Spy scores 1 point', winner: 'Spy wins' },
-  { when: 'The Spy guesses the location wrong', points: 'Nobody scores', winner: 'Players win' },
-  { when: 'The Spy leaves the game mid-round', points: 'Nobody scores', winner: 'Players win' },
-];
 
 export default function Home() {
   useDocumentTitle('Placeless: a free spy game for friends');
@@ -62,18 +54,7 @@ export default function Home() {
           <h2 id="wins-heading" className={HEADING}>
             Who wins a round
           </h2>
-          <ul className="mt-9 grid gap-1.5">
-            {OUTCOMES.map((outcome) => (
-              <li
-                key={outcome.when}
-                className="grid gap-1 rounded-control bg-row px-4 py-3.5 min-[760px]:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_7.5rem] min-[760px]:items-baseline min-[760px]:gap-6 min-[760px]:px-5"
-              >
-                <span className="text-body-lg">{outcome.when}</span>
-                <span className="text-body text-quiet">{outcome.points}</span>
-                <span className="text-label uppercase min-[760px]:text-right">{outcome.winner}</span>
-              </li>
-            ))}
-          </ul>
+          <OutcomeBoard className="mt-9" />
           <p className={LEAD}>
             Points carry over from round to round. After the last round, the player with the most points wins, and
             tied players share the win.

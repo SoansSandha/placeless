@@ -3,8 +3,7 @@ import { Footer } from './Footer';
 
 /**
  * The frame of the marketing and reading pages: the counter as the ground, the site
- * header, the page, then the footer. Archivo is set here because the body is still
- * Inter until the last screen in the old look is rebuilt.
+ * header, the page, then the footer.
  */
 export function SitePage({ children }) {
   return (

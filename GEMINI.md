@@ -59,8 +59,7 @@ Two kinds, both in `src/index.css`:
   picks one (D8).
 
 Tailwind's default palette is cleared (`--color-*: initial`), keeping only `white`, so
-`bg-yellow` can only mean the ticket yellow. The old look's ink is renamed `ink-legacy`, so
-`ink` is the ticket ink.
+`bg-yellow` can only mean the ticket yellow. The old purple tokens were removed in Task 4.4.
 
 **Paper (same in both themes)**
 
@@ -138,14 +137,15 @@ Every motion here comes with its reduced-motion version.
 | sheet rising | 320ms `ease-drawer`, from below the screen | `animate-sheet-in motion-reduce:animate-fade-in` | Sheets on phones |
 | colour change | `ease`, 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
 
-In framer-motion, the same curve is `{ type: "tween", duration: 0.14, ease: [0.23, 1, 0.32, 1] }`.
+All motion is CSS. Since Task 4.4 nothing imports framer-motion; if it comes back, the same curve
+there is `{ type: "tween", duration: 0.14, ease: [0.23, 1, 0.32, 1] }`.
 Under `prefers-reduced-motion`, movement becomes a short fade (`motion-reduce:`) or nothing.
 
 ### Typography (Archivo)
 Each is a `--text-<token>` in `@theme` with line height, tracking and weight built in. The
-family is `font-archivo`: the page body stays Inter until the last old screen is rebuilt, so a
-rebuilt screen sets `font-archivo` on its root. Width isn't part of a text token, so condensed
-roles add `font-stretch-[66%]` (or 70/75%).
+family is `font-archivo`, set on the body, so every page is in Archivo (the `font-archivo` some
+screens still set on their root is now redundant but harmless). Width isn't part of a text
+token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 
 | Token | Size | Weight | Width | Tailwind |
 |---|---|---|---|---|
@@ -159,8 +159,8 @@ roles add `font-stretch-[66%]` (or 70/75%).
 | `{typography.label}` | 12px, 0.14em, uppercase | 700 | 100% | `text-label uppercase` |
 | `{typography.serial}` | 13px, 0.08em | 700 | 70% | `text-serial font-stretch-[70%] tabular-nums` |
 
-Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). Inter stays
-loaded only until the last old screen is rebuilt, then it goes.
+Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). It is the only
+face loaded: Inter went in Task 4.4, with the last old screen.
 
 ---
 
@@ -285,13 +285,14 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Third-party design skills added** (PR #30, 2026-12-13): Impeccable and 20 of Emil Kowalski's skills are copied into `.claude/skills/` and `.claude/agents/`, and taste-skill is a Claude Code plugin declared in `.claude/settings.json`. They are Claude Code tools and advise only: `DESIGN.md` and the Hard Rules still decide. Sources, licenses and setup are in `.claude/skills/SOURCES.md`; which skill to use for what is in `CLAUDE.md` → Design Skills
 - [x] **New look chosen and the design rules replaced** (2026-12-13, branch `redesign`): the Ticket stubs look (night-blue counter, coral and yellow ticket stock, Archivo, 4px corners, perforations, press-and-hold secrets) replaces the purple one. `DESIGN.md`, the design Hard Rules and the token table were rewritten for it, with a night and a day theme that follow the device setting until the player picks one (decisions D1, D2 and D8 in `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`)
 - [x] **Put the ticket tokens and Archivo into code** (Tasks 2.3–2.5, 2026-12-13): colours for night and day, the type scale, shapes, motion and the paper utilities are in `src/index.css`; the old screens look the same
-- [ ] **Rebuild the screens** in the ticket look (Phases 3–4), and design the wordmark (Task 2.7)
+- [x] **Rebuild the screens** in the ticket look (Phases 3–4, through Task 4.4, 2026-12-13): the game room, the site header and footer, the homepage, Play, Join, the invite ticket, the 404, the rules page and the Leave dialog. Inter, the old purple tokens and the last uses of framer-motion are gone
+- [ ] **Finish Phase 4 and the wordmark:** the copy (4.5), the font layout shift (4.7), the wordmark (2.7), and the room's checks on real phones
 
 ### ⏳ Still open
 - [ ] **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13: during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or `location`. Still to run: the `anon` `select` check in `supabase/README.md`
 - [ ] **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out), a player who backgrounds the app mid-round, and a refresh mid-game. Live games on 2026-12-13 already confirmed the round start and the host handover
 
 ### 🧊 Backlog / optional
-- [ ] Code-split the bundle (~620 kB; framer-motion + supabase) toward the < 2s-to-interactive goal
+- [ ] Code-split the bundle (~524 kB, mostly supabase-js; framer-motion is no longer imported) toward the < 2s-to-interactive goal
 - [ ] Reconcile this file's Tech Stack (React 18 / RR v6) with what's installed (React 19 / RR 7)
 - [ ] Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game enforces: away players, host handover, the Spy leaving and the next-round minimum

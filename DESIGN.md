@@ -415,10 +415,22 @@ happen (status, then the players, then what you can do, then your ticket).
 - **Not found:** the headline and a quiet line on the counter, then a lone yellow stub (10px
   corners, notches left and right) with the code boxes and Go to the room, which opens the
   room's own address.
+- **Rules page:** a reference document on the counter, max 1248px. The six steps share one
+  left edge; each step's number (condensed, quiet, 40–72px) hangs in its own column to the
+  left, and on phones sits beside its heading. The key rule in each step is bold in the
+  counter's full text colour, so the bold alone reads as the rules. Edge cases are margin
+  notes, a printed label then the case in quiet body text: from 1100px in a third column
+  beside the rule they qualify, below that under it. Lines stay within 45–75 characters.
+  "Who wins a round?" is the homepage's outcome board, then the scoring line and its notes,
+  then a quiet Start a game.
 - **Touch targets:** 48px minimum; primary buttons are 54–58px tall.
 - **Sheets:** on phones a sheet rises from the bottom to 92% of the screen height; from 760px
   it is a centred window (max 860 × 740px). Its height is fixed, so filtering never makes it
   jump.
+- **Confirms:** "Leave this round?" rises from the bottom like a sheet, but only as tall as
+  its words, full width up to 480px; from 760px it is a centred window, max 460px, with Leave
+  room and Stay side by side. Stay is the safe choice: it has the focus and comes last, and
+  Escape or a tap outside also stays. Opened from the keyboard, it appears without moving.
 
 ## Elevation & Depth
 
