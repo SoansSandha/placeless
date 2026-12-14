@@ -358,8 +358,9 @@ for it, with a night and a day theme that follow the device setting until the pl
 one (D8). Tasks 2.3–2.5 put its tokens, utilities and Archivo into code (2026-12-13), with no
 change to the old screens. Phase 3 rebuilt the whole game room (Tasks 3.1–3.7, 2026-12-13):
 the room bar, lobby, stub reveal, round, vote and verdict ticket; 3.8 is optional. Phase 4
-(the marketing site and entry flow) began with the site header and footer (4.1, 4.6); next
-is the homepage (4.2). 2.7 (the wordmark) is still open. Plan:
+(the marketing site and entry flow) has the site header and footer (4.1, 4.6) and the
+homepage (4.2); next is the entry form (4.3), which reuses the homepage ticket and its code
+boxes. 2.7 (the wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**

@@ -346,14 +346,17 @@ use condensed tabular figures.
 - **Display** (850, 46–96px fluid, line-height 0.92, -0.01em, 66% width): the homepage
   headline only.
 - **Headline** (850, 44–84px, line-height 0.88–0.95, 66% width): the timer, the secret
-  ("Beach", "You're the Spy"), the stub's heading, the room code, the verdict.
+  ("Beach", "You're the Spy"), the stub's heading, the room code, the verdict. The homepage's
+  section headings use it from 40px on phones to 64px.
 - **Title** (850, 30–36px, line-height 1, 66% width): sheet headings, the "Guess Beach?" and
   "Vote for Sam?" lines.
 - **Value** (800, 26px, line-height 1.05, 75% width): printed field values, the cover's "Hold
-  to read", a number setting's value.
+  to read", a number setting's value. The homepage's list of the 33 places is a smaller
+  value (700, 20px).
 - **Body large** (650, 18–19px): player names; button labels at 800.
 - **Body** (500–600, 15–16px, line-height 1.45, measure ≤ 62ch): status lines, notices,
-  paragraphs.
+  paragraphs. The lead under a homepage section heading is a step up: 17px, line-height 1.5,
+  in quiet text.
 - **Small** (600, 13–14px): the rule under a control, tags beside a name, hints, field errors.
 - **Label** (700, 12px, 0.14em, uppercase): the label of a printed field ("YOUR LOCATION").
 - **Serial** (700, 13–20px, 0.06–0.08em, 70% width, tabular): serial numbers, points, the
@@ -387,7 +390,14 @@ happen (status, then the players, then what you can do, then your ticket).
 - **The result:** the stub grows into the verdict ticket and moves to the top of the column,
   above the standings: full width on phones; from 760px, centred, max 900px wide, upright.
 - **Homepage:** one ticket, max 1248px, lying at -1.2° on the counter with its stub to the
-  right. At ≤ 980px it stands upright with the stub below a horizontal perforation.
+  right. At ≤ 980px it stands upright with the stub below a horizontal perforation. The body
+  creates a room and the stub joins one; each has its own Your name field, and the two stay in
+  step. Below the ticket, in the same 1248px column and 88–152px apart: the terms line in
+  quiet small text; "A round in thirty seconds", four steps (one column, two from 760px, four
+  from 1100px), each a heading, a line and a real game piece in made-up sample data, at most
+  320px wide (only the first, the stub, can be used: hold it to read "Beach"); the 33
+  locations in columns (two, then three from 600px, four from 980px, five from 1100px); who
+  wins a round as rows, then a second Create a room and a link to the rules.
 - **Touch targets:** 48px minimum; primary buttons are 54–58px tall.
 - **Sheets:** on phones a sheet rises from the bottom to 92% of the screen height; from 760px
   it is a centred window (max 860 × 740px). Its height is fixed, so filtering never makes it
@@ -457,7 +467,7 @@ White fill, navy ink text, 4px corners, 48–58px tall, 17–19px text. On stock
 ink border; on the counter, none by night and a 3px ink border by day (white on the day
 counter is too close to tell apart). Placeholder in placeholder colour. The code entry is four
 56 × 66px boxes in condensed 30px capitals that advance on each character and accept a pasted
-code.
+code or invite link.
 - **Errors:** the message sits under the field in small text at 700, in the colour of the
   surface's text (ink on stock, the counter's text colour on the counter), and says what to do
   ("Names are 2 to 20 characters."). The field is linked to it and marked invalid. Errors are

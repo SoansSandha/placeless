@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ThemeSwitch } from './ThemeSwitch';
 
 const LINK =
@@ -10,6 +10,17 @@ const LINK =
  * page: no bar, no blur, no menu button.
  */
 export function SiteHeader() {
+  const onHome = useLocation().pathname === '/';
+
+  // On the homepage the join form is on the ticket's stub, so the link goes to its
+  // first code box instead of leaving the page.
+  const goToJoin = (event) => {
+    const firstBox = document.getElementById('join-code-1');
+    if (!firstBox) return;
+    event.preventDefault();
+    firstBox.focus();
+  };
+
   return (
     // Under 360px (the smallest phones) everything tightens a little so it still fits on
     // one line.
@@ -28,9 +39,15 @@ export function SiteHeader() {
           How to play
         </NavLink>
         {/* On a phone, Join is a scroll away on the homepage, so the link makes room. */}
-        <NavLink to="/play/join" end className={`${LINK} max-[600px]:hidden`}>
-          Join a room
-        </NavLink>
+        {onHome ? (
+          <a href="#join" onClick={goToJoin} className={`${LINK} max-[600px]:hidden`}>
+            Join a room
+          </a>
+        ) : (
+          <NavLink to="/play/join" end className={`${LINK} max-[600px]:hidden`}>
+            Join a room
+          </NavLink>
+        )}
         <ThemeSwitch />
       </nav>
     </header>

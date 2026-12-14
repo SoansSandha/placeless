@@ -119,7 +119,8 @@ function usePeek() {
 
 // Your stub for the round: "YOUR LOCATION" over a navy field, hidden by a hatched cover
 // until you press and hold (DESIGN.md → "Signature: the stub and its cover").
-export function RoleCard({ me, className = '' }) {
+// `sample` shows a made-up player's stub outside the game (see Stub).
+export function RoleCard({ me, sample = false, className = '' }) {
   const labelId = useId();
   const hintId = useId();
   const { open, instant, handlers } = usePeek();
@@ -135,7 +136,7 @@ export function RoleCard({ me, className = '' }) {
   const coverPlace = open ? '-translate-y-[104%] motion-reduce:translate-y-0 motion-reduce:opacity-0' : '';
 
   return (
-    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id} className={className}>
+    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id} sample={sample} className={className}>
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Your location
       </p>
