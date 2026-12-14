@@ -40,7 +40,7 @@ Mirrored from `GEMINI.md`, annotated with the versions actually installed (`pack
 | Framework | React 18 + Vite | **React 19.2.5**, Vite 8 | Repo is on React 19, not 18 — flagged, not yet reconciled in `GEMINI.md`. |
 | Routing | React Router v6 (`<Routes>`/`<Route>`, **no loaders/actions**) | **react-router-dom 7.15.0** | Keep the behavioral rule: declarative `<Routes>`/`<Route>` only, no data-router loaders/actions. |
 | Styling | Tailwind CSS (Vite plugin) | `@tailwindcss/vite` + `tailwindcss` 4.x | Tailwind **v4** — config lives in `vite.config.js` / `index.css`, no `tailwind.config.js`. |
-| Animation | (motion tokens in `DESIGN.md`) | CSS (framer-motion 12.38.0 still in `package.json`, imported nowhere since Task 4.4) | CSS transitions and keyframes with the motion tokens. Bring framer-motion back only for a gesture that tracks a finger, with the same curves. No springs on UI. |
+| Animation | (motion tokens in `DESIGN.md`) | CSS only (framer-motion uninstalled after Task 4.4) | CSS transitions and keyframes with the motion tokens. A gesture that tracks a finger would need a motion library again: ask first, it's a new dependency. No springs on UI. |
 | Backend | Supabase (`@supabase/supabase-js` v2) | 2.105.4 | Database, Realtime, RLS. Anon/publishable key only. |
 | Hosting | Vercel (deploy from GitHub `main`) | — | Auto-deploys on push to `main`. |
 | Auth | None — anonymous UUID via `localStorage` (`placeless_player_id`) | — | UUID is internal, never shown to the user. |
@@ -253,8 +253,8 @@ Every motion here comes with its reduced-motion version.
 | sheet rising | 320ms `ease-drawer`, from below the screen | `animate-sheet-in motion-reduce:animate-fade-in` | Sheets on phones |
 | colour change | `ease`, 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
 
-All motion is CSS. Since Task 4.4 nothing imports framer-motion; if it comes back, the same curve
-there is `{ type: "tween", duration: 0.14, ease: [0.23, 1, 0.32, 1] }`.
+All motion is CSS: framer-motion was uninstalled after Task 4.4, and a motion library would be a
+new dependency.
 Under `prefers-reduced-motion`, movement becomes a short fade (`motion-reduce:`) or nothing.
 
 ### Typography (Archivo)
@@ -363,7 +363,7 @@ owed. Phase 4
 (the marketing site and entry flow) has the site header and footer (4.1, 4.6), the
 homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), and the rules page
 (4.4). Every screen is now in the ticket look: 4.4 also rebuilt the Leave dialog and removed
-Inter, the old purple tokens and the last uses of framer-motion. Next is the copy (4.5).
+Inter, the old purple tokens and framer-motion (since uninstalled). Next is the copy (4.5).
 2.7 (the wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
@@ -379,8 +379,7 @@ Inter, the old purple tokens and the last uses of framer-motion. Next is the cop
 
 **Backlog (optional):**
 
-- Code-split the ~524 kB bundle (mostly supabase-js; framer-motion is no longer imported) toward
-  the < 2s-to-interactive goal.
+- Code-split the ~524 kB bundle (mostly supabase-js) toward the < 2s-to-interactive goal.
 - Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
 - Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
   enforces: away players, host handover, the Spy leaving and the next-round minimum.
