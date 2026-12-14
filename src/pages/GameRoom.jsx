@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useGameRoom } from '../hooks/useGameRoom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { RoomBar } from '../components/room/RoomBar';
+import { RoomLoading } from '../components/room/RoomLoading';
 import { Lobby } from '../components/room/Lobby';
 import { Playing } from '../components/room/Playing';
 import { Voting } from '../components/room/Voting';
@@ -54,9 +55,14 @@ export default function GameRoom() {
     setLeaveAskedFor(room.started_at);
   };
 
+  // The same view the route shows while this page's file downloads, so nothing moves
+  // when the page takes over.
+  if (loading) return <RoomLoading />;
+
   return (
     // overflow-x-clip, not -hidden: hidden makes this a scroll container, and the stub
     // docked to the bottom of a phone screen would stick to it instead of the screen.
+    // RoomLoading draws this page and the bar too: keep the two in step.
     <div className="flex min-h-dvh flex-col overflow-x-clip bg-counter text-on-counter">
       <RoomBar game={game} onLeave={handleLeave} />
 
@@ -64,12 +70,6 @@ export default function GameRoom() {
           of a phone with no gap under it. Phases switch in place, with no slide: your
           stub stays put and only what it holds changes. */}
       <main className="flex flex-grow flex-col">
-        {loading && (
-          <p className="px-6 pt-6 text-center font-archivo text-body text-quiet min-[760px]:pt-10">
-            Loading room…
-          </p>
-        )}
-
         {closed && (
           <div className="mx-auto max-w-[420px] px-6 pt-6 pb-20 text-center font-archivo min-[760px]:pt-10">
             <h2 className="text-title font-stretch-[66%] text-balance">

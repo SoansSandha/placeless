@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase, playerMessage } from '../lib/supabase';
+import { loadClient, loadGameRoom } from '../lib/deferred';
+import { playerMessage } from '../lib/playerMessage';
 import { getPlayerId, saveName } from '../lib/player';
 
 // Client-side checks matching create_room / join_room, so a bad field is caught
@@ -56,6 +57,27 @@ export function useRoom() {
 
   const fail = (action, field, message) => setFailure({ action, field, message });
 
+  // The client comes from a file of its own (deferred.js), usually here long before
+  // anyone presses a button. If it can't be fetched, nothing was sent, and the browser
+  // won't fetch it again until the page reloads, so trying again wouldn't help.
+  const getClient = async (action) => {
+    try {
+      return (await loadClient()).supabase;
+    } catch (err) {
+      console.error('Error loading the Supabase client:', err);
+      fail(action, null, 'Couldn’t connect. Check your connection, then reload the page.');
+      return null;
+    }
+  };
+
+  // Waits for the room's file (usually here already) before opening the room. The
+  // router keeps this page up until the room can show, so without the wait the button
+  // would be ready to press again in between. If the file fails, the room says so.
+  const openRoom = async (code) => {
+    await loadGameRoom().catch(() => {});
+    navigate(`/room/${code}`);
+  };
+
   const createRoom = async (username) => {
     const name = username.trim();
     const badName = nameError(name);
@@ -66,13 +88,15 @@ export function useRoom() {
     setPending('create');
     setFailure(null);
     try {
+      const supabase = await getClient('create');
+      if (!supabase) return;
       const { data, error: rpcError } = await supabase.rpc('create_room', {
         p_player_uuid: getPlayerId(),
         p_username: name,
       });
       if (rpcError) throw rpcError;
       saveName(name);
-      navigate(`/room/${data}`);
+      await openRoom(data);
     } catch (err) {
       console.error('Error creating room:', err);
       const { field, message } = describeFailure(err, 'Couldn’t create the room. Try again.');
@@ -98,6 +122,8 @@ export function useRoom() {
     setPending('join');
     setFailure(null);
     try {
+      const supabase = await getClient('join');
+      if (!supabase) return;
       const { data, error: rpcError } = await supabase.rpc('join_room', {
         p_player_uuid: getPlayerId(),
         p_room_code: code,
@@ -105,7 +131,7 @@ export function useRoom() {
       });
       if (rpcError) throw rpcError;
       saveName(name);
-      navigate(`/room/${data}`);
+      await openRoom(data);
     } catch (err) {
       console.error('Error joining room:', err);
       const { field, message } = describeFailure(err, 'Couldn’t join the room. Try again.');

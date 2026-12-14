@@ -101,7 +101,7 @@ src/
   hooks/        All Supabase access + app hooks (useGameRoom, useRoom, useTheme, ...)
   pages/        One file per route
   data/         Static data (locations)
-  lib/          Supabase client init
+  lib/          Supabase client init, and small helpers
 supabase/
   migrations/   Schema, RLS + column grants, SECURITY DEFINER RPCs, realtime + cleanup cron
 ```

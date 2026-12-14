@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase, playerMessage } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
+import { playerMessage } from '../lib/playerMessage';
 import { getPlayerId } from '../lib/player';
 
 // One action fans out into a burst of realtime events (start_game updates every

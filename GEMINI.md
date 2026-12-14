@@ -36,8 +36,12 @@ src/
   hooks/          # All Supabase calls live here (camelCase, use- prefix)
   pages/          # One file per route (default exports, PascalCase)
   data/           # Static data only (e.g. locations.js)
-  lib/            # supabase.js client init only
+  lib/            # supabase.js (client init), and small helpers with no React in them
 ```
+
+The game room and the Supabase client load in files of their own (`src/lib/deferred.js`,
+Task 4.8), so the site pages show without them. Don't import `lib/supabase.js` or
+`pages/GameRoom.jsx` statically from anything a site page uses; go through `deferred.js`.
 
 ---
 
@@ -294,6 +298,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Rebuild the screens** in the ticket look (Phases 3–4, through Task 4.4, 2026-12-13): the game room, the site header and footer, the homepage, Play, Join, the invite ticket, the 404, the rules page and the Leave dialog. Inter, the old purple tokens and framer-motion (uninstalled) are gone
 - [x] **Copy pass in the rules page's voice** (Task 4.5, 2026-12-13): the page title and a description for link previews, the server's errors on the entry tickets, the closed-room screen, and one word per thing (`PRODUCT.md` → Voice)
 - [x] **No jump when the font loads** (Task 4.7, 2026-12-13): stand-in faces made from Arial or Roboto on the device, scaled to Archivo's widths, hold its place while it loads. On Slow 4G the worst page's CLS went from 0.137 to 0; none is above 0.0003. No new dependency
+- [x] **The room and the client load separately** (Task 4.8, 2026-12-13): the JavaScript a site page needs before it shows went from 145 to 87 kB gzipped. On Slow 4G the site pages show about 0.4 s sooner (2.2 s → 1.8 s), and a room link opens a little sooner (2.92 → 2.80 s). No new dependency
 - [ ] **Finish Phase 4 and the wordmark:** the wordmark (2.7), and the checks on real phones (the room, and the font stand-ins on an iPhone and an Android phone)
 
 ### ⏳ Still open
@@ -301,6 +306,5 @@ Update this section at the end of every session. Treat this as the source of tru
 - [ ] **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out), a player who backgrounds the app mid-round, and a refresh mid-game. Live games on 2026-12-13 already confirmed the round start and the host handover
 
 ### 🧊 Backlog / optional
-- [ ] Code-split the bundle (~524 kB, mostly supabase-js) toward the < 2s-to-interactive goal
 - [ ] Reconcile this file's Tech Stack (React 18 / RR v6) with what's installed (React 19 / RR 7)
 - [ ] Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game enforces: away players, host handover, the Spy leaving and the next-round minimum

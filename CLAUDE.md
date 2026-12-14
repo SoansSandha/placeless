@@ -59,7 +59,7 @@ src/
   hooks/          # All Supabase calls live here (camelCase, use- prefix)
   pages/          # One file per route (default exports, PascalCase)
   data/           # Static data only (e.g. locations.js)
-  lib/            # supabase.js client init only
+  lib/            # supabase.js (client init), and small helpers with no React in them
 ```
 
 Routes (per requirements §4): `/` (Home) · `/play` (Play Hub) · `/play/join` (Join) ·
@@ -85,6 +85,22 @@ test setup is wanted, ask before adding one (it would be a new dependency).
 
 Env vars (local `.env`, git-ignored; also set on Vercel): `VITE_SUPABASE_URL`,
 `VITE_SUPABASE_ANON_KEY`. Commit a `.env.example` with blank values only.
+
+### What loads when
+
+The game room and the Supabase client are built into files of their own (Task 4.8), so the
+site pages show without them:
+
+- `src/lib/deferred.js` loads them. `main.jsx` starts both downloads once a page has loaded.
+  `useRoom` awaits them on Create and Join.
+- On a room's own address, `vite.config.js` makes `index.html` request them alongside the
+  main file, and `main.jsx` renders once they've arrived.
+- Don't import `lib/supabase.js` or `pages/GameRoom.jsx` statically from anything a site
+  page uses: that puts the client back in the main file. Go through `deferred.js`.
+  `useGameRoom` imports the client directly, which is fine because only the room uses it.
+- `npm run build` lists the files. The main `index-*.js` is about 290 kB (90 kB gzipped),
+  with `GameRoom-*.js` and `supabase-*.js` beside it. If Supabase shows up in the main file,
+  a static import has crept in.
 
 ### Releases & version numbers
 
@@ -371,8 +387,10 @@ homepage (4.2), Play, Join, the invite ticket and the 404 page (4.3), the rules 
 and a copy pass in the rules page's voice (4.5). Every screen is now in the ticket look: 4.4
 also rebuilt the Leave dialog and removed Inter, the old purple tokens and framer-motion
 (since uninstalled). 4.7 stopped pages jumping when Archivo loads, with measured stand-in
-faces and no new dependency (`playwright-core`, allowed by D6, wasn't needed). 4.8 is
-optional. 2.7 (the wordmark) is still open. Plan:
+faces and no new dependency (`playwright-core`, allowed by D6, wasn't needed). 4.8 put the
+game room and the Supabase client in files of their own (see **What loads when**): on Slow 4G
+the site pages show about 0.4 s sooner, and a room link opens a little sooner too. 2.7 (the
+wordmark) is still open. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**
@@ -387,7 +405,6 @@ optional. 2.7 (the wordmark) is still open. Plan:
 
 **Backlog (optional):**
 
-- Code-split the ~524 kB bundle (mostly supabase-js) toward the < 2s-to-interactive goal.
 - Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
 - Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
   enforces: away players, host handover, the Spy leaving and the next-round minimum.
