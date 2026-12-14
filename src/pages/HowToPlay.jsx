@@ -24,7 +24,7 @@ const STEPS = [
   {
     step: '4',
     title: 'The Spy can guess',
-    body: 'The Spy does not know the location and is trying to work it out from the conversation. Every player can open the list of all the locations with the Locations button, so opening it gives nothing away. Until a vote starts, the Spy can pick a place there and confirm it as a guess. A guess ends the round, right or wrong.',
+    body: 'The Spy does not know the location and is trying to work it out from the conversation. Every player can see the list of all the locations: the Locations button opens it, and on a laptop it is already open beside the players. Looking at it gives nothing away. Until a vote starts, the Spy can pick a place there and confirm it as a guess. A guess ends the round, right or wrong.',
   },
   {
     step: '5',

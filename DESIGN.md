@@ -318,7 +318,8 @@ and only turns yellow once you've asked.
 **The No Tell Rule.** Outside the words inside the covered field, nothing on the Spy's screen
 differs from anyone else's: no colour, no extra button, no label, no layout. The Spy's secret
 is printed in the same white, at the same size range, as a location; the way to guess is the
-same Locations button everyone has. A glance at any phone, covered or open, gives no role away.
+same Locations list everyone has (behind the same button on a phone or tablet, open beside the
+players on a laptop). A glance at any screen, covered or open, gives no role away.
 
 **The Daylight Ink Rule.** Yellow and coral stock can't be read as text or as a border on the
 day counter (1.2:1 and 2.2:1). By day, yellow appears only as a fill, and coral printed on the
@@ -379,7 +380,8 @@ happen (status, then the players, then what you can do, then your ticket).
   32–48px apart. Page edges are 16–20px on phones and 28–40px on wide screens.
 - **Breakpoints:** 600px (the site header drops its Join link), 760px (the game room becomes
   a board beside a side column; sheets become windows), 980px (the homepage ticket lies down),
-  1100px (the side column widens).
+  1024px (the round opens the Locations list beside the players), 1100px (the side column
+  widens).
 - **Game room frame:** every phase (lobby, round, vote, result) keeps the same frame: the room
   bar at the top, the players in the middle, and your stub. Only what the stub holds changes.
 - **Game room, phone (< 760px):** one column, max 480px, the coral stub docked at the bottom
@@ -387,6 +389,12 @@ happen (status, then the players, then what you can do, then your ticket).
 - **Game room, wide (≥ 760px):** two columns, max 1240px. The players become a board of tiles
   (`repeat(auto-fill, minmax(176px, 1fr))`) beside a sticky side column holding your stub
   (290px; 340px from 1100px).
+- **The round on a laptop (≥ 1024px):** three columns under the room's head, still max 1240px.
+  Who on the left: the vote status, Ask for a vote (full width) and the players as a column of
+  52px rows. Where in the middle (1.6 times as wide): the Locations list, open, its heading
+  level with the vote status, then a line, the filter and the 33 places in three columns
+  running down in alphabetical order. You on the right: your stub. There is no Locations button
+  at this width. The other phases keep the two-column board.
 - **The result:** the stub grows into the verdict ticket and moves to the top of the column,
   above the standings: full width on phones; from 760px, centred, max 900px wide, upright.
 - **Homepage:** one ticket, max 1248px, lying at -1.2° on the counter with its stub to the
@@ -482,8 +490,8 @@ states ("Waiting for Priya to start the round") are polite status updates. No co
 icon: the words carry it.
 
 ### Player rows and tiles
-- **Row** (phone): 52px tall, row fill: name (body large), tags (small, quiet), points
-  (serial, right-aligned).
+- **Row** (phone, and the round on a laptop): 52px tall, row fill: name (body large), tags
+  (small, quiet), points (serial, right-aligned).
 - **Tile** (wide): 78px tall, name and points on top, tags below.
 - **Lit:** a player asking for a vote turns yellow with ink text. **Away:** row-away fill,
   quiet text. **You:** tagged "You" in text, never by colour. **Host:** tagged "Host".
@@ -565,7 +573,7 @@ from 760px) and only its contents change:
 | Phase | The stub holds | Its colour |
 |---|---|---|
 | Lobby | A printed field with the room code (headline numerals, 0.06em), Share invite, and for the host Start the round (disabled with its reason until 3 players are here); others read "Waiting for Priya to start" | Coral |
-| Round | Your covered secret | Coral |
+| Round | Your covered secret; on a laptop, your guess to confirm once you pick a place | Coral |
 | Vote | Your pick, then confirm ("Vote for Sam?"); after voting, "You voted for Sam" as a printed field | Yellow while you pick and confirm, coral once you've voted |
 | Result | Grows into the verdict ticket | Coral body, yellow stub |
 
@@ -574,10 +582,14 @@ A consequential choice (the Spy's guess, the vote) is two steps. Picking an opti
 the bottom bar then turns into a stub that names the choice with Not yet and the confirm
 button. Nothing is sent until the confirm.
 - **The guess:** everyone opens the same Locations sheet from the same quiet button, and at
-  rest it looks the same for everyone (the No Tell Rule). The Spy picks a place: it fills
-  coral, and the bar turns into a coral stub ("Guess Beach?", "This ends the round, right or
-  wrong."). A filter above the list narrows it; Enter picks the first match and moves focus to
-  the confirm. What tapping a place does for other players is open (Task 3.4).
+  rest it looks the same for everyone (the No Tell Rule). Picking a place does the same for
+  every player: it fills coral, and the bar turns into a coral stub ("Guess Beach?", "This ends
+  the round, right or wrong."). Only the Spy's confirm sends a guess; anyone else's closes the
+  sheet with "Only the Spy can guess, so nothing was sent." A filter above the list narrows
+  it; Enter picks the first match and moves focus to the confirm. On a laptop the list is open
+  beside the players, and the confirm is your own stub, as in the vote: it reads "YOUR GUESS"
+  with Not yet and Guess Beach, at the covered stub's height, and Not yet hands focus back to
+  the place.
 - **The vote:** the players' board is the list. Picking a player fills their row yellow, and
   the bar turns into a yellow stub ("Vote for Sam?", "You can't change it after.").
 

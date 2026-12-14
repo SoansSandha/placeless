@@ -1,8 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { useFocusAfterRender } from '../../hooks/useFocusAfterRender';
 import { RoomFrame } from './RoomFrame';
 import { PlayerBoard } from './PlayerBoard';
 import { RoleCard } from './RoleCard';
+import { Stub } from './Stub';
 import { LocationsSheet } from './LocationsSheet';
+import { LocationsPanel } from './LocationsPanel';
+import { INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
 // Long enough to read, short enough not to linger over the next thing that happens.
 const NOTICE_MS = 8000;
@@ -52,10 +56,50 @@ function VoteStatus({ players, meId }) {
   );
 }
 
+// On a laptop, a place picked in the list beside the players is confirmed on your stub,
+// the way a vote is. It says the same words to every player (the No Tell Rule), and it
+// keeps the height of the covered stub it stands in for, so nothing beside it moves.
+function GuessStub({ me, place, onCancel, onConfirm, confirmRef }) {
+  const labelId = useId();
+  const hintId = useId();
+  return (
+    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id}>
+      <div className="flex min-h-[179px] flex-col">
+        <p id={labelId} className="text-label uppercase text-ink-on-stock">
+          Your guess
+        </p>
+        <p className="mt-1 text-title text-balance font-stretch-[66%]">Guess {place}?</p>
+        <p id={hintId} className="mt-1 text-small font-bold text-ink-on-stock">
+          This ends the round, right or wrong.
+        </p>
+        <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-2 pt-4">
+          <button type="button" onClick={onCancel} className={`${STUB_BUTTON} ${INK_OUTLINE} whitespace-nowrap`}>
+            Not yet
+          </button>
+          <button
+            ref={confirmRef}
+            type="button"
+            aria-describedby={hintId}
+            onClick={onConfirm}
+            className={`${STUB_BUTTON} ${INK} text-balance`}
+          >
+            Guess {place}
+          </button>
+        </div>
+      </div>
+    </Stub>
+  );
+}
+
 export function Playing({ game }) {
   const { players, me, callVote, spyGuess } = game;
   const [sheet, setSheet] = useState({ open: false, instant: false });
   const [notice, setNotice] = useState(null);
+  // The place picked in the list beside the players (laptops only), waiting on your stub.
+  const [picked, setPicked] = useState(null);
+  const confirmRef = useRef(null);
+  const placeRef = useRef(null);
+  const focusAfterRender = useFocusAfterRender();
   const myWantsVote = players.find((player) => player.id === me?.id)?.wants_vote ?? false;
 
   useEffect(() => {
@@ -72,15 +116,33 @@ export function Playing({ game }) {
     else setNotice({ text: 'Only the Spy can guess, so nothing was sent.', at: Date.now() });
   };
 
+  // Picking only arms the stub; focus moves to its confirm, and Not yet brings it back.
+  const pickPlace = (place, element) => {
+    placeRef.current = element;
+    focusAfterRender(confirmRef);
+    setPicked(place);
+  };
+  const cancelGuess = () => {
+    focusAfterRender(placeRef);
+    setPicked(null);
+  };
+  const confirmGuess = () => {
+    const place = picked;
+    focusAfterRender(placeRef);
+    setPicked(null);
+    handleGuess(place);
+  };
+
   const actions = (
-    // The two buttons share the column's width until 1100px, where the column has room
-    // for each at its own width.
-    <div className="grid grid-cols-[1.4fr_1fr] gap-2.5 min-[1100px]:flex min-[1100px]:gap-3">
+    // The two buttons share the column's width until 1024px. From there the Locations
+    // list is open beside the players, so its button goes and Ask for a vote fills the
+    // players' column.
+    <div className="grid grid-cols-[1.4fr_1fr] gap-2.5 min-[1024px]:grid-cols-1">
       <button
         type="button"
         aria-pressed={myWantsVote}
         onClick={callVote}
-        className={`press min-h-[54px] cursor-pointer rounded-control border-3 border-vote-print px-4 py-1.5 text-body-lg leading-[1.1] font-extrabold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[1100px]:min-w-[240px] min-[1100px]:px-7 ${
+        className={`press min-h-[54px] cursor-pointer rounded-control border-3 border-vote-print px-4 py-1.5 text-body-lg leading-[1.1] font-extrabold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus ${
           myWantsVote ? 'bg-yellow text-ink' : 'bg-transparent text-vote-print'
         }`}
       >
@@ -91,7 +153,7 @@ export function Playing({ game }) {
         aria-haspopup="dialog"
         // A keyboard press opens the sheet without motion (detail is 0 for a key's click).
         onClick={(event) => setSheet({ open: true, instant: event.detail === 0 })}
-        className="press min-h-[54px] cursor-pointer rounded-control border-3 border-outline-quiet bg-transparent px-4 text-body-lg font-extrabold text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[1100px]:min-w-[180px] min-[1100px]:px-7"
+        className="press min-h-[54px] cursor-pointer rounded-control border-3 border-outline-quiet bg-transparent px-4 text-body-lg font-extrabold text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[1024px]:hidden"
       >
         Locations
       </button>
@@ -104,12 +166,25 @@ export function Playing({ game }) {
       notice={notice?.text}
       status={<VoteStatus players={players} meId={me?.id} />}
       actions={actions}
-      stub={<RoleCard me={me} />}
+      stub={
+        picked ? (
+          <GuessStub
+            me={me}
+            place={picked}
+            onCancel={cancelGuess}
+            onConfirm={confirmGuess}
+            confirmRef={confirmRef}
+          />
+        ) : (
+          <RoleCard me={me} />
+        )
+      }
+      beside={<LocationsPanel picked={picked} onPick={pickPlace} />}
     >
       {/* No host controls mid-round: handing over host is a lobby decision, and a stray
           tap here would move the host mid-game. */}
       <div className="px-4 min-[760px]:px-0">
-        <PlayerBoard players={players} meId={me?.id} showVoteRequests />
+        <PlayerBoard players={players} meId={me?.id} showVoteRequests roster />
       </div>
 
       <LocationsSheet

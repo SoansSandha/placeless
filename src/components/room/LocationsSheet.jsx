@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { LOCATIONS } from '../../data/locations';
+import { FILTER_INPUT, matchPlaces, placeButton } from './placeStyles';
 
 /**
  * Every place a round can be, open to every player from the same quiet button (D4).
@@ -60,8 +61,7 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
     }
   }, [picked]);
 
-  const needle = query.trim().toLowerCase();
-  const matches = needle ? LOCATIONS.filter((place) => place.toLowerCase().includes(needle)) : LOCATIONS;
+  const matches = matchPlaces(query);
   const armed = Boolean(picked);
 
   // Every way the dialog closes (Escape, the backdrop, Close, a guess) ends here, so the
@@ -133,7 +133,7 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleFilterKey}
             placeholder={`Type to filter ${LOCATIONS.length} places`}
-            className="h-12 w-full rounded-control border-3 border-input-edge bg-white px-3.5 text-[17px] font-[550] text-ink placeholder:text-placeholder focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className={FILTER_INPUT}
           />
         </label>
       </div>
@@ -151,9 +151,7 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
               type="button"
               aria-pressed={isPicked}
               onClick={() => setPicked(place)}
-              className={`press min-h-12 cursor-pointer rounded-control px-3 py-1.5 text-left text-[16px] leading-[1.15] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus ${
-                isPicked ? 'bg-coral font-extrabold text-ink' : 'bg-row font-[650] text-on-counter hover:bg-row-hover'
-              }`}
+              className={placeButton(isPicked)}
             >
               {place}
             </button>
