@@ -83,7 +83,16 @@
   --animate-window-in: window-in 200ms var(--ease-out);
   --animate-sheet-in: sheet-in 320ms var(--ease-drawer);
   --animate-fade-in: fade-in 150ms ease;
+  /* The result's reveal: each vote, then the verdict, prints in with a 4px rise. Under
+     reduced motion it all appears at once, with no animation (motion-reduce:animate-none). */
+  --animate-print-in: print-in 150ms var(--ease-out) both;
 
+  @keyframes print-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
   @keyframes window-in {
     from {
       opacity: 0;

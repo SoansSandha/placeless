@@ -1,3 +1,5 @@
+import { serialFor } from './serial';
+
 // Your ticket for the game: a coral stub that stays in one place while only what it
 // holds changes (DESIGN.md → "Signature: the stub through the game"). On a phone the
 // room frame docks it to the bottom of the screen, so it rounds only its top corners;
@@ -6,14 +8,6 @@
 //
 // `className` places it (margins, width); the stub itself decides how it looks.
 // `tone` is its paper: coral is yours, yellow is the vote while you pick and confirm.
-
-// The ticket number in the stub's foot: six digits from the player's public row id,
-// so it stays the same all game and reveals nothing.
-function serialFor(rowId) {
-  if (!rowId) return null;
-  const number = parseInt(rowId.replace(/-/g, '').slice(0, 8), 16) % 1_000_000;
-  return String(number).padStart(6, '0');
-}
 
 export function Stub({ labelledBy, name, playerId, tone = 'coral', className = '', children }) {
   const serial = serialFor(playerId);

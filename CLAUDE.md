@@ -356,8 +356,10 @@ and Emil Kowalski's skills in `.claude/`, taste-skill as a plugin). See **Design
 (decisions D1 and D2). `DESIGN.md`, the design Hard Rules and the token table were rewritten
 for it, with a night and a day theme that follow the device setting until the player picks
 one (D8). Tasks 2.3–2.5 put its tokens, utilities and Archivo into code (2026-12-13), with no
-change to the old screens. Next: Phases 3–4 rebuild the screens; 2.7 (the wordmark) is still
-open. Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
+change to the old screens. Phase 3 rebuilt the whole game room (Tasks 3.1–3.7, 2026-12-13):
+the room bar, lobby, stub reveal, round, vote and verdict ticket; 3.8 is optional. Next:
+Phase 4 (the marketing site and entry flow); 2.7 (the wordmark) is still open. Plan:
+`docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**
 

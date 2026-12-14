@@ -26,10 +26,12 @@
 -- get_results returns both. A guess was right exactly when the Spy won a round that
 -- ended on a guess.
 --
--- Deploy order: this and the v1.4.0 client go out together. The v1.2.x client reads
--- public.votes directly, so after this migration it shows no vote counts and doesn't
--- mark your vote (voting itself still works). Run it on placeless-dev first; on
--- production, run it when v1.4.0 deploys.
+-- Deploy order: this and the v1.4.0 client go out together. The v1.2.x client listens
+-- to public.votes on its realtime channel; once votes leaves the publication and can't
+-- be read, that channel still joins but delivers no events at all, so v1.2.x stops
+-- updating live (settings, the round starting, votes). Found on placeless-dev on
+-- 2026-12-13. The v1.4.0 client needs this migration in turn. Run it on placeless-dev
+-- first; on production, run it at the moment v1.4.0 deploys.
 --
 -- Copied from their latest versions and changed only where marked D3 or VERDICT:
 -- resolve_votes and spy_guess from 0003, leave_room from 0008.

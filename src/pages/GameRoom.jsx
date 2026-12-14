@@ -4,7 +4,6 @@ import { AnimatePresence } from 'framer-motion';
 import { useGameRoom } from '../hooks/useGameRoom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { RoomBar } from '../components/room/RoomBar';
-import { RoomFrame } from '../components/room/RoomFrame';
 import { Lobby } from '../components/room/Lobby';
 import { Playing } from '../components/room/Playing';
 import { Voting } from '../components/room/Voting';
@@ -89,15 +88,7 @@ export default function GameRoom() {
             {phase === 'lobby' && <Lobby game={game} />}
             {phase === 'playing' && <Playing game={game} />}
             {phase === 'voting' && <Voting game={game} />}
-            {/* The result keeps its current look inside the frame until Task 3.7
-                rebuilds it. */}
-            {phase === 'ended' && (
-              <RoomFrame game={game}>
-                <div className="px-6 pt-3 min-[760px]:px-0 min-[760px]:pt-10">
-                  <Results game={game} />
-                </div>
-              </RoomFrame>
-            )}
+            {phase === 'ended' && <Results game={game} />}
           </>
         )}
       </main>
