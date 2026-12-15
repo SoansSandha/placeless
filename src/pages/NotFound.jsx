@@ -7,8 +7,10 @@ import { TICKET_BUTTON, TICKET_LABEL, TICKET_PAGE } from '../components/ticketSt
 import { codeError } from '../hooks/useRoom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
+// A standalone link: its ::after reaches 8px above and below, so a thumb can hit it
+// without the text growing.
 const LINK =
-  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
+  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus relative after:absolute after:-inset-y-2 after:inset-x-0';
 
 // Most people who land on a wrong URL were trying to reach a room, so the page offers
 // the code boxes straight away instead of only a link home.
@@ -44,7 +46,7 @@ export default function NotFound() {
         <div className="mx-auto max-w-[1248px] pt-[clamp(24px,5vw,64px)]">
           <div className="max-w-[440px]">
             <h1 className="text-headline font-stretch-[66%] text-balance">This page doesn’t exist</h1>
-            <p className="mt-4 text-[17px] leading-[1.5] text-quiet">
+            <p className="mt-4 text-[17px] leading-[1.5] text-pretty text-quiet">
               Looking for a room? Type the code your host shared.
             </p>
 

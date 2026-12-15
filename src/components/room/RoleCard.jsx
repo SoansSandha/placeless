@@ -166,7 +166,9 @@ export function RoleCard({ me, sample = false, className = '' }) {
           {...handlers}
           className={`hatch absolute inset-0 grid w-full cursor-pointer touch-none select-none place-items-center text-center text-ink outline-none [-webkit-touch-callout:none] ${coverMotion} ${coverPlace}`}
         >
-          <span>
+          {/* The words sit on a patch of plain stock: over the hatching's darker lines the
+              hint fell to 4.0:1, under the 4.5:1 that small text needs. */}
+          <span className="rounded-control bg-coral px-3 py-2">
             <span className="block text-value font-stretch-[75%]">Hold to read</span>
             <span id={hintId} className="mt-1 block text-small text-ink-on-stock">
               Let go and it covers again

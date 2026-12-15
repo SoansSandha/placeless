@@ -391,7 +391,11 @@ faces and no new dependency (`playwright-core`, allowed by D6, wasn't needed). 4
 game room and the Supabase client in files of their own (see **What loads when**): on Slow 4G
 the site pages show about 0.4 s sooner, and a room link opens a little sooner too. 2.7
 (2026-12-14) replaced the purple favicon with the homepage ticket in small (`public/logo.svg`),
-with a 180px home-screen icon and a `favicon.ico`; the wordmark stays live text. Plan:
+with a 180px home-screen icon and a `favicon.ico`; the wordmark stays live text. Phase 5 has
+begun: 5.1 (2026-12-14) found one AA failure, the cover's small hint over the hatching, now
+on plain coral. It also put the homepage forms on one row from 600px, gave four small links
+taller tap areas, and set the phone's status-bar colour per theme. Every page and room state
+now passes in both themes, and a whole game can be played with the keyboard alone. Plan:
 `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**

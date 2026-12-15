@@ -8,6 +8,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- The phone's status bar takes the counter's colour: night #17204a, day #d7ddf3.
+         The script below and useTheme keep it in step with the theme. -->
+    <meta name="theme-color" content="#17204a" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Archivo is the only face (width 62–100%, weight 400–900). -->
@@ -21,6 +24,7 @@
           var saved = localStorage.getItem('placeless_theme');
           var dark = saved === 'dark' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#17204a' : '#d7ddf3';
         } catch (e) {}
       })();
     </script>

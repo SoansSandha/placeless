@@ -30,6 +30,10 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    // The phone's status bar matches the counter, read from the page so it can't drift
+    // from the colour tokens.
+    const statusBar = document.querySelector('meta[name="theme-color"]');
+    if (statusBar) statusBar.content = getComputedStyle(document.body).backgroundColor;
   }, [theme]);
 
   const chooseTheme = useCallback((next) => {

@@ -9,8 +9,10 @@ import { LOCATIONS } from '../data/locations';
 const SECTION = 'mx-auto max-w-[1248px] pt-[clamp(88px,11vw,152px)]';
 const HEADING = 'text-[length:clamp(2.5rem,5vw,4rem)] leading-[0.95] font-[850] font-stretch-[66%] text-balance';
 const LEAD = 'mt-4 max-w-[60ch] text-[17px] leading-[1.5] text-quiet';
+// A standalone link: its ::after reaches 8px above and below, so a thumb can hit it
+// without the text growing.
 const LINK =
-  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
+  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus relative after:absolute after:-inset-y-2 after:inset-x-0';
 
 export default function Home() {
   useDocumentTitle('Placeless: a free spy game for friends');

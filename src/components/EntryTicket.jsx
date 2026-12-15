@@ -80,7 +80,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
         <label htmlFor="create-name" className={TICKET_LABEL}>
           Your name
         </label>
-        <div className="flex flex-col gap-3 min-[980px]:flex-row">
+        <div className="flex flex-col gap-3 min-[600px]:max-w-[560px] min-[600px]:flex-row">
           <input
             ref={createNameRef}
             id="create-name"
@@ -93,9 +93,9 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
             maxLength={20}
             aria-invalid={Boolean(createNameError)}
             aria-describedby={createNameError ? 'create-name-error' : undefined}
-            className={`${TICKET_INPUT} min-[980px]:w-[340px]`}
+            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}
           />
-          <button id="create-room" type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[980px]:shrink-0`}>
+          <button id="create-room" type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[600px]:shrink-0`}>
             {creating ? 'Creating…' : 'Create a room'}
           </button>
         </div>
@@ -117,7 +117,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
       <p id="join-hint" className="mt-3.5 max-w-[30ch] text-[16px] leading-[1.45] text-ink-on-stock">
         Type the code your host shared: four letters or numbers.
       </p>
-      <form onSubmit={handleJoin} noValidate className="mt-6">
+      <form onSubmit={handleJoin} noValidate className="mt-6 min-[600px]:max-w-[560px]">
         <CodeInput
           ref={codeRef}
           idPrefix="join-code"

@@ -19,11 +19,12 @@ export function Footer() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <p>© {new Date().getFullYear()} Placeless · Inspired by Spyfall</p>
         <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+          {/* The ::after reaches 8px above and below, so a thumb can hit the link. */}
           <a
             href={REPO}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-control underline underline-offset-4 hover:text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+            className="relative rounded-control underline underline-offset-4 after:absolute after:-inset-y-2 after:inset-x-0 hover:text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
           >
             Source on GitHub
           </a>

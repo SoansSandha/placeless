@@ -49,7 +49,7 @@ function SampleVerdict() {
     <div className="text-ink drop-shadow-stub">
       <div className="rounded-t-ticket bg-coral px-5 pt-6 pb-6 notch-x [--notch-at:100%] [--notch-radius:16px]">
         <p className="text-[36px] leading-[0.92] font-[850] font-stretch-[66%]">You caught the Spy.</p>
-        <p className="mt-2 text-body">Sam was the Spy. You voted for them.</p>
+        <p className="mt-2 text-body text-pretty">Sam was the Spy. You voted for them.</p>
         <dl className="mt-4 grid grid-cols-2 gap-x-5">
           <div className="border-t-3 border-dotted border-ink pt-2">
             <dt className="text-label uppercase text-ink-on-stock">The Spy</dt>
@@ -126,7 +126,7 @@ export function SampleRound({ headingClass, leadClass }) {
                 <span className="mr-2 text-quiet tabular-nums">{index + 1}</span>
                 {step.title}
               </h3>
-              <p className="mt-2 max-w-[42ch] text-[16px] leading-[1.45] text-quiet">{step.text}</p>
+              <p className="mt-2 max-w-[42ch] text-[16px] leading-[1.45] text-pretty text-quiet">{step.text}</p>
             </div>
             {step.live ? (
               <div className="max-w-[320px]">{step.piece}</div>

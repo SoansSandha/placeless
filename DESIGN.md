@@ -236,7 +236,8 @@ code in the lobby, your secret in the round, your vote, and finally the verdict.
 There are two lightings. By night the counter is navy; by day it is the same blue with the
 lights on, for bright rooms and classroom projectors. The game follows the device's light or
 dark setting until the player picks one, and then keeps that pick. The tickets never change
-between them: only the counter, the rows on it, and what is printed straight onto it.
+between them: only the counter, the rows on it, and what is printed straight onto it. A
+phone's status bar takes the counter's colour in either lighting (`theme-color`).
 
 The look is themed; the words are not. Copy speaks the rules page's plain voice and never
 leans on ticket puns.
@@ -402,7 +403,8 @@ happen (status, then the players, then what you can do, then your ticket).
 - **Homepage:** one ticket, max 1248px, lying at -1.2° on the counter with its stub to the
   right. At ≤ 980px it stands upright with the stub below a horizontal perforation. The body
   creates a room and the stub joins one; each has its own Your name field, and the two stay in
-  step. Below the ticket, in the same 1248px column and 88–152px apart: the terms line in
+  step. From 600px each form is at most 560px wide, and Create a room sits beside its name
+  field in one row, as on the ticket lying down. Below the ticket, in the same 1248px column and 88–152px apart: the terms line in
   quiet small text; "A round in thirty seconds", four steps (one column, two from 760px, four
   from 1100px), each a heading, a line and a real game piece in made-up sample data, at most
   320px wide (only the first, the stub, can be used: hold it to read "Beach"); the 33
@@ -579,7 +581,8 @@ three or four on a ticket ("PLAYERS 3–15", "PRICE Free") and one per line on a
 ### Signature: the stub and its cover
 A coral stub with a perforated top edge holds the one secret on the screen: a printed field
 ("YOUR LOCATION") over a navy field, hidden by a hatched coral cover with a perforated lower
-edge. Press and hold lifts the cover (`translateY(-104%)`, 220ms ease-out after a 90ms hold
+edge. The cover's words, "Hold to read" and the hint "Let go and it covers again", sit on a
+patch of plain coral: over the hatching's darker lines the small hint would fall below 4.5:1. Press and hold lifts the cover (`translateY(-104%)`, 220ms ease-out after a 90ms hold
 delay); letting go drops it (160ms). Letting go mid-lift reverses from where it is. Keyboard:
 Space or Enter held. Screen readers: a click shows it for four seconds and announces it. It
 closes when the page is hidden. Reduced motion swaps the lift for a 120ms fade. The foot

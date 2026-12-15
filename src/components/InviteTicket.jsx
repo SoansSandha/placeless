@@ -5,8 +5,10 @@ import { getSavedName } from '../lib/player';
 import { Ticket, TicketError, TicketFacts } from './Ticket';
 import { TICKET_BUTTON, TICKET_INPUT, TICKET_LABEL } from './ticketStyles';
 
+// A standalone link: its ::after reaches 8px above and below, so a thumb can hit it
+// without the text growing.
 const LINK =
-  'rounded-control underline underline-offset-[4px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3';
+  'rounded-control underline underline-offset-[4px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 relative after:absolute after:-inset-y-2 after:inset-x-0';
 
 /**
  * The ticket an invite link opens: the entry ticket with the room already chosen. The
@@ -57,7 +59,7 @@ export function InviteTicket({ code, initialName }) {
         <label htmlFor="invite-name" className={TICKET_LABEL}>
           Your name
         </label>
-        <div className="flex flex-col gap-3 min-[980px]:flex-row">
+        <div className="flex flex-col gap-3 min-[600px]:max-w-[560px] min-[600px]:flex-row">
           <input
             ref={nameRef}
             id="invite-name"
@@ -70,9 +72,9 @@ export function InviteTicket({ code, initialName }) {
             maxLength={20}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? 'invite-name-error' : undefined}
-            className={`${TICKET_INPUT} min-[980px]:w-[340px]`}
+            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}
           />
-          <button type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[980px]:shrink-0`}>
+          <button type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[600px]:shrink-0`}>
             {joining ? 'Joining…' : 'Join the room'}
           </button>
         </div>
