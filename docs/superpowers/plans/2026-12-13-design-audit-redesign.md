@@ -194,7 +194,7 @@ Deleted: `components/GradientMesh.jsx`, `App.css`.
 | 2.4 | [Design system] Add the ticket colour tokens | `/impeccable colorize` | **Done 2026-12-13.** The colour tokens in the CLAUDE.md table exist in `@theme`, and Tailwind's default palette is cleared except `white`. Paper and counter tokens for both night and day, as in the CLAUDE.md table; the theme switch keeps working. The pairs listed in DESIGN.md stay ≥ 4.5:1. The default theme (D8) is decided. |
 | 2.5 | [Design system] Define the shape, motion and paper utilities | `/animate` | **Done 2026-12-13.** `rounded-control`, `rounded-ticket`, `ease-out` (strong curve) and `ease-drawer` exist. `@utility` classes draw perforations, notches and the cover hatch. Each motion has a reduced-motion fallback. |
 | 2.6 | [Docs] Rewrite DESIGN.md, the CLAUDE.md Hard Rules and token table, and GEMINI.md | Impeccable new-work | **Done 2026-12-13.** DESIGN.md is a seed from the approved prototypes; nothing still mentions Stripe or Sohne as current. |
-| 2.7 | [Design] Design the ticket wordmark and favicon | `/impeccable shape` | New `src/assets/logo.svg` and `public/logo.svg` in the ticket look that read at 16px |
+| 2.7 | [Design] Design the ticket wordmark and favicon | `/impeccable shape` | **Done 2026-12-14.** `public/logo.svg` is the homepage ticket in small, drawn on a 16px grid: a coral body, a yellow stub, notches and three holes at the tear. It reads at 16px on light and dark tabs. `public/apple-touch-icon.png` (180px, the ticket on the night counter, opaque) and `public/favicon.ico` (16 and 32px) are new and linked in `index.html`. The wordmark stays live text in Archivo, so there is no `src/assets/logo.svg`: the unused Vite leftovers (`src/assets/logo.svg`, `public/favicon.svg`, `public/icons.svg`) were deleted. |
 
 **Progress (2026-12-13, `redesign` branch):** 2.1 done. `PRODUCT.md` is written. The
 interview confirmed: players use both video calls and shared rooms, so secret screens must
@@ -237,6 +237,22 @@ top band, and every pair was contrast-checked. Recorded in DESIGN.md and the tok
 
 D8 answered (2026-12-13): the theme follows the device setting until the player picks one.
 `useTheme` and the no-flash script already did this, so only the docs changed.
+
+2.7 done (2026-12-14). The wordmark stays live text, so the task came down to the favicon.
+The user compared six sketches at 16–48px on light and dark tabs, beside other sites' real
+tabs:
+- Three in the ticket look: the homepage ticket, the wordmark's P on a notched stub, and a
+  stub on a night-blue tile.
+- Three without it: a side-eye, the P as a speech bubble, and four players with one hollow.
+
+A look at other sites' favicons shaped the second set. Games that read at 16px show their
+core object (GeoGuessr's pin, chess.com's pawn). Brands that are only a wordmark use one
+letter or one plain shape. A pin (GeoGuessr), a spy in a hat (Codenames) and a P in a red
+circle (Pinterest) were already taken.
+
+The user chose the homepage ticket. The two-tone block and notches give it its outline at
+16px. Of three perforation choices, three bigger holes still read as a tear line at that
+size, where four small ones blurred.
 
 2.3–2.5 done (2026-12-13), in `index.html` and `src/index.css`. The class names are listed in
 the CLAUDE.md token section.
