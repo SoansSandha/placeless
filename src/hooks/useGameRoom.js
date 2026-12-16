@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase, playerMessage } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
+import { playerMessage } from '../lib/playerMessage';
 import { getPlayerId } from '../lib/player';
 
 // One action fans out into a burst of realtime events (start_game updates every
@@ -9,6 +10,12 @@ const REFETCH_DEBOUNCE_MS = 150;
 
 // Must stay well under the 90 seconds heartbeat() waits before handing host over.
 const HEARTBEAT_INTERVAL_MS = 20000;
+
+// The realtime connection: 'connecting' until the first join, then 'live' or 'lost'.
+// `since` is when it last changed, so the room bar can tell a blip from an outage.
+function connectionState(status) {
+  return { status, since: Date.now() };
+}
 
 /**
  * The live game-room data layer. Subscribes to Supabase Realtime as a *signal*
@@ -28,7 +35,9 @@ export function useGameRoom(code) {
   const [room, setRoom] = useState(null);
   const [players, setPlayers] = useState([]);
   const [me, setMe] = useState(null); // { id, username, is_host, is_ready, is_spy, location }
-  const [votes, setVotes] = useState([]);
+  // Who you voted for this round, or null. Nobody else's vote is readable while a
+  // vote is open (0009); the room carries only the count, as rooms_public.votes_cast.
+  const [myVote, setMyVote] = useState(null);
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
@@ -36,6 +45,7 @@ export function useGameRoom(code) {
   // phase it happened in, so e.g. "Voting is not active" can't linger on results
   const [actionError, setActionError] = useState(null);
   const [clockOffset, setClockOffset] = useState(0); // serverNow - clientNow, ms
+  const [connection, setConnection] = useState(() => connectionState('connecting'));
 
   // --- fetchers (RLS + column grants keep secrets out of these results) ------
   const fetchRoom = useCallback(async () => {
@@ -63,11 +73,13 @@ export function useGameRoom(code) {
     return mine;
   }, [playerUuid, roomCode]);
 
-  const fetchVotes = useCallback(async () => {
-    const { data, error } = await supabase.from('votes').select('*').eq('room_code', roomCode);
-    if (error) { console.error('fetchVotes', error); return; }
-    setVotes(data || []);
-  }, [roomCode]);
+  const fetchMyVote = useCallback(async () => {
+    const { data, error } = await supabase.rpc('get_my_vote', {
+      p_player_uuid: playerUuid, p_room_code: roomCode,
+    });
+    if (error) { console.error('fetchMyVote', error); return; }
+    setMyVote(data ?? null);
+  }, [playerUuid, roomCode]);
 
   const fetchResults = useCallback(async () => {
     const { data, error } = await supabase.rpc('get_results', { p_room_code: roomCode });
@@ -94,12 +106,12 @@ export function useGameRoom(code) {
       }
       await fetchPlayers();
       // if we reconnected mid-vote / after the round, load that phase's data too
-      if (r.status === 'voting') await fetchVotes();
+      if (r.status === 'voting') await fetchMyVote();
       if (r.status === 'ended') await fetchResults();
       if (active) setLoading(false);
     })();
     return () => { active = false; };
-  }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults, navigate]);
+  }, [roomCode, fetchRoom, fetchMe, fetchPlayers, fetchMyVote, fetchResults, navigate]);
 
   // --- full re-sync ------------------------------------------------------------
   // Realtime events can be missed: a backgrounded tab or a dropped socket misses
@@ -111,11 +123,13 @@ export function useGameRoom(code) {
     if (!r) return; // fetch failed, or the room is gone (the page shows it closed)
     // drop a finished round's results so they can't flash up when the next round ends
     if (r.status !== 'ended') setResults(null);
+    // a vote from an earlier round is not this round's pick
+    if (r.status !== 'voting') setMyVote(null);
     const reads = [fetchMe(), fetchPlayers()];
-    if (r.status === 'voting') reads.push(fetchVotes());
+    if (r.status === 'voting') reads.push(fetchMyVote());
     if (r.status === 'ended') reads.push(fetchResults());
     await Promise.all(reads);
-  }, [fetchRoom, fetchMe, fetchPlayers, fetchVotes, fetchResults]);
+  }, [fetchRoom, fetchMe, fetchPlayers, fetchMyVote, fetchResults]);
 
   const refetchTimer = useRef(null);
   const scheduleRefetch = useCallback(() => {
@@ -131,7 +145,18 @@ export function useGameRoom(code) {
   }, []);
 
   // --- realtime: any change to this room is a signal to re-sync ---------------
+  // Not the votes table: players can't read it (0009), and a binding to a table
+  // you can't read leaves the whole channel joined but silent. A vote still
+  // arrives: cast_vote touches the room row, and rooms_public carries the count.
   useEffect(() => {
+    // removeChannel reports CLOSED on the way out; that's us leaving, not a drop.
+    let active = true;
+    const setStatus = (status) => {
+      if (!active) return;
+      // A run of errors while the client retries is one outage: keep when it began.
+      setConnection((current) => (current.status === status ? current : connectionState(status)));
+    };
+
     const channel = supabase
       .channel(`room:${roomCode}`)
       .on('postgres_changes',
@@ -140,15 +165,35 @@ export function useGameRoom(code) {
       .on('postgres_changes',
         { event: '*', schema: 'public', table: 'players', filter: `room_code=eq.${roomCode}` },
         scheduleRefetch)
-      .on('postgres_changes',
-        { event: '*', schema: 'public', table: 'votes', filter: `room_code=eq.${roomCode}` },
-        scheduleRefetch)
       // SUBSCRIBED fires on the first join and again after every automatic rejoin,
       // so this catches up on whatever changed while the socket was down (and in
       // the gap between the initial load and the subscription going live).
-      .subscribe((status) => { if (status === 'SUBSCRIBED') scheduleRefetch(); });
+      // CHANNEL_ERROR, TIMED_OUT and CLOSED all mean no live updates; the client
+      // keeps retrying on its own and reports SUBSCRIBED when it's back.
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          setStatus('live');
+          scheduleRefetch();
+        } else {
+          setStatus('lost');
+        }
+      });
+
+    // The socket can take half a minute to notice the network is gone; the browser
+    // knows at once. A socket that survived a short drop never rejoins, so check it
+    // directly when the network comes back.
+    const onOffline = () => setStatus('lost');
+    const onOnline = () => { if (channel.state === 'joined') setStatus('live'); };
+    window.addEventListener('offline', onOffline);
+    window.addEventListener('online', onOnline);
+
     // Always clean up the subscription on unmount to avoid leaks / dupes.
-    return () => { supabase.removeChannel(channel); };
+    return () => {
+      active = false;
+      window.removeEventListener('offline', onOffline);
+      window.removeEventListener('online', onOnline);
+      supabase.removeChannel(channel);
+    };
   }, [roomCode, scheduleRefetch]);
 
   // A backgrounded tab (phones especially) can sit on a dead socket for minutes
@@ -282,8 +327,8 @@ export function useGameRoom(code) {
   const phase = room ? room.status : null; // lobby | playing | voting | ended
 
   return {
-    roomCode, room, players, me, votes, results, phase,
-    loading, notFound, clockOffset,
+    roomCode, room, players, me, myVote, results, phase,
+    loading, notFound, clockOffset, connection,
     actionError: actionError && actionError.phase === phaseKey ? actionError.message : null,
     setTimer, setRounds, startGame, nextRound, callVote, promoteToHost, castVote,
     spyGuess, expireTimer, expireVote, skipVote, playAgain, leaveRoom,

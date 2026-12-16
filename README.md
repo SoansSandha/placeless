@@ -79,8 +79,8 @@ cp .env.example .env
 #   VITE_SUPABASE_ANON_KEY=...     the anon / publishable key (never the service_role key)
 
 # 3. Apply the database migrations
-#    In the Supabase SQL Editor, run in order:
-#    supabase/migrations/0001 → 0002 → 0003 → 0004
+#    First enable pg_cron (Database → Extensions). Then, in the Supabase SQL Editor,
+#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0008
 
 # 4. Run it
 npm run dev
@@ -101,7 +101,7 @@ src/
   hooks/        All Supabase access + app hooks (useGameRoom, useRoom, useTheme, ...)
   pages/        One file per route
   data/         Static data (locations)
-  lib/          Supabase client init
+  lib/          Supabase client init, and small helpers
 supabase/
   migrations/   Schema, RLS + column grants, SECURITY DEFINER RPCs, realtime + cleanup cron
 ```

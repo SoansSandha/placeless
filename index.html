@@ -2,13 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- The ticket favicon. sizes="32x32" on the ICO keeps browsers that read SVG on logo.svg. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <!-- The phone's status bar takes the counter's colour: night #17204a, day #d7ddf3.
+         The script below and useTheme keep it in step with the theme. -->
+    <meta name="theme-color" content="#17204a" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
-    <title>Placeless — Social Deduction Game</title>
+    <!-- Archivo sets the words (width 62–100%, weight 400–900); IBM Plex Mono sets data
+         only: codes, the timer, totals, points and the build stamp. -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <title>Placeless: a free spy game for friends</title>
+    <meta name="description" content="A free spy game for 3–15 players, on a call or at one table. One of you is the Spy; everyone else gets the same location. No account, nothing to install." />
+    <!-- What a shared link shows in a chat. The card is the homepage ticket, drawn at
+         1200×630 in public/og.png. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Placeless" />
+    <meta property="og:title" content="Placeless: a free spy game for friends" />
+    <meta property="og:description" content="One of you is the Spy. Everyone else knows where you are. Free, for 3–15 players, on a call or at one table." />
+    <meta property="og:url" content="https://placeless.vercel.app" />
+    <meta property="og:image" content="https://placeless.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A coral ticket reading Placeless, with a yellow stub." />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Apply the saved/system theme before first paint so dark mode never flashes light. -->
     <script>
       (function () {
@@ -16,6 +37,7 @@
           var saved = localStorage.getItem('placeless_theme');
           var dark = saved === 'dark' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
           if (dark) document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#17204a' : '#d7ddf3';
         } catch (e) {}
       })();
     </script>

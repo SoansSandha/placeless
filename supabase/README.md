@@ -16,6 +16,7 @@ extend it. They are written to be **idempotent / safe to re-run**.
 | `migrations/0006_atomic_role_assignment.sql` | **Bugfix.** `start_game` / `next_round` now reset roles and assign the spy in a single `UPDATE`. Assigning the spy in a separate statement produced one extra realtime event, for the spy's row only. |
 | `migrations/0007_presence_host_failover.sql` | **Bugfix.** Private `player_presence` table (RLS on, no grants, not in the realtime publication) plus a `heartbeat` RPC that clients call every ~20s. When the host has been silent for more than 90s, the next heartbeat hands host to the earliest-joined player still present. Without it, a host who closed the tab without pressing Leave froze the room. |
 | `migrations/0008_away_players.sql` | **Bugfix.** A player with no heartbeat for more than 90s counts as away (`player_is_away`, and a new `is_away` column on `players_public`). Away players don't count toward calling a vote, aren't waited for once a vote has been open 30s, aren't dealt the spy, don't count toward the 3 players a round needs, and give up their name or seat in a lobby if someone needs it. `heartbeat` re-checks both vote rules. Also: the spy leaving mid-round ends it as a players' win with no points, `next_round` rechecks the 3-player minimum, and new room codes leave out O, 0, I and 1. |
+| `migrations/0009_secret_votes.sql` | **Secret votes (D3).** The browser can no longer read `votes`, and the table leaves the realtime feed; `rooms_public` gains `votes_cast` (a count, never who) and `get_my_vote` returns your own vote this round. Once a round ends, `get_results` also returns every vote in the order cast, how the round ended (`rooms.ended_by`: vote, guess or spy_left) and the place the Spy guessed (`rooms.spy_guess`). **Ship with the v1.4.0 client:** the v1.2.x client reads `votes` directly and listens to it on its realtime channel. Once this runs, that channel delivers no events at all, so a v1.2.x room stops updating live (settings, the round starting, votes) until it reloads onto the new client. There's no down migration. |
 
 ## How to apply
 
@@ -26,7 +27,7 @@ will *replace* the read policies and re-grant column privileges to match this ca
 ```
 0001_schema.sql  →  0002_security.sql  →  0003_functions.sql  →  0004_realtime_cron.sql
   →  0005_clear_votes_on_new_game.sql  →  0006_atomic_role_assignment.sql
-  →  0007_presence_host_failover.sql  →  0008_away_players.sql
+  →  0007_presence_host_failover.sql  →  0008_away_players.sql  →  0009_secret_votes.sql
 ```
 
 `0004` requires the **pg_cron** extension (Database → Extensions). The realtime publication
@@ -44,6 +45,8 @@ browser (`localStorage` key `placeless_player_id`) — treat it as a **bearer se
 - Every write is a `SECURITY DEFINER` RPC that re-checks authorization (host-only actions,
   "you're in this room", "not yourself", capacity, etc.). Anon has **no** direct
   insert/update/delete.
+- Who voted for whom is never readable while a vote is open: `votes` has no grants, and
+  the votes reach the client only through `get_results`, once the round has ended.
 - Realtime is used purely as a *"something changed, refetch"* signal — the client never
   trusts realtime payloads for secret data.
 
