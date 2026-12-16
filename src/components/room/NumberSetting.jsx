@@ -10,7 +10,7 @@ function StepButton({ label, disabled, onClick, children }) {
       aria-label={label}
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className={`grid h-12 w-12 place-items-center rounded-control border-3 text-[26px] leading-none font-extrabold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus ${
+      className={`grid h-12 w-12 place-items-center rounded-control border-3 text-value leading-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus ${
         disabled
           ? 'cursor-not-allowed border-transparent bg-disabled text-disabled'
           : 'press cursor-pointer border-outline-quiet text-on-counter'

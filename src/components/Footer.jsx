@@ -1,6 +1,7 @@
 // App version shown in the footer. package.json is the single source of truth —
 // bump its "version" on a release and the footer reflects it after deploy.
 import { version } from '../../package.json';
+import { ThemeSwitch } from './ThemeSwitch';
 
 // The commit this build was deployed from (set by Vercel at build time; see
 // vite.config.js). It changes on every deploy, so it confirms an update went live
@@ -11,7 +12,8 @@ const REPO = 'https://github.com/SoansSandha/placeless';
 
 /**
  * The foot of the marketing and reading pages: the Spyfall credit, the source, and the
- * build stamp set small as a serial. Spacing divides it from the page, not a rule.
+ * build stamp in the data face. On a phone it also holds the theme switch, which the
+ * header shows from 600px. Spacing divides it from the page, not a rule.
  */
 export function Footer() {
   return (
@@ -28,7 +30,7 @@ export function Footer() {
           >
             Source on GitHub
           </a>
-          <span className="text-serial font-stretch-[70%] tabular-nums">
+          <span className="font-mono text-data">
             v{version}
             {commitSha && (
               <>
@@ -47,6 +49,7 @@ export function Footer() {
           </span>
         </p>
       </div>
+      <ThemeSwitch className="mt-5 w-fit min-[600px]:hidden" />
     </footer>
   );
 }

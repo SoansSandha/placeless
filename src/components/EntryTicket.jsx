@@ -6,22 +6,26 @@ import { Ticket, TicketError, TicketFacts } from './Ticket';
 import { TICKET_BUTTON, TICKET_INPUT, TICKET_LABEL } from './ticketStyles';
 
 /**
- * The entry ticket, on the homepage and the Play page. The coral body creates a room;
- * the perforated yellow stub joins one with a code. Each half has its own name field,
- * kept in step, so each works on its own: Enter does what's beside it, and nobody
- * joining presses Create by mistake.
+ * The entry ticket, on the homepage and the Play page. One "Your name" field on the coral
+ * body serves both halves: Create a room sits beside it, and the perforated yellow stub
+ * joins a room with a code. The name field is in neither form, so Enter in it never
+ * creates a room by mistake; it joins only once a whole code is typed. Enter in the code
+ * boxes joins.
  *
  * `initialName` fills the name when the player brings one from another ticket (else the
  * remembered one). `initialCode` fills the code boxes from the start, and `focusCode`
  * puts the cursor in the first empty one, for the Join page.
+ *
+ * `compact` is the short ticket that closes the homepage: a smaller heading and no
+ * facts. `idPrefix` keeps its ids apart from the ticket at the top of the same page.
  */
-export function EntryTicket({ initialName, initialCode = '', focusCode = false }) {
+export function EntryTicket({ initialName, initialCode = '', focusCode = false, compact = false, idPrefix = '' }) {
   const { createRoom, joinRoom, loading, creating, joining, failure, clearFailure } = useRoom();
   const [name, setName] = useState(() => initialName ?? getSavedName());
   const [code, setCode] = useState(() => Array.from({ length: CODE_LENGTH }, (_, index) => initialCode[index] ?? ''));
-  const createNameRef = useRef(null);
-  const joinNameRef = useRef(null);
+  const nameRef = useRef(null);
   const codeRef = useRef(null);
+  const id = (base) => `${idPrefix}${base}`;
 
   // The Join page is for typing a code, so the cursor starts there, with the whole stub on
   // screen: on a phone it sits under the body. Focus alone doesn't scroll a box that
@@ -30,19 +34,19 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
   useEffect(() => {
     if (!focusCode) return;
     codeRef.current?.focusFirstEmpty();
-    document.getElementById('join')?.scrollIntoView({ block: 'nearest' });
-  }, [focusCode]);
+    document.getElementById(`${idPrefix}join`)?.scrollIntoView({ block: 'nearest' });
+  }, [focusCode, idPrefix]);
+
+  // A failed submit sends the player to the field it's about, whichever half they pressed.
+  // Each failure is a new object, so the same mistake twice still moves focus.
+  useEffect(() => {
+    if (!failure) return;
+    if (failure.field === 'name') nameRef.current?.focus();
+    if (failure.field === 'code') codeRef.current?.focusFirstEmpty();
+  }, [failure]);
 
   const errorFor = (action, field) =>
     failure?.action === action && failure.field === field ? failure.message : null;
-
-  // A failed submit sends the player to the field it's about. Each failure is a new
-  // object, so the same mistake twice still moves focus.
-  useEffect(() => {
-    if (!failure) return;
-    if (failure.field === 'name') (failure.action === 'create' ? createNameRef : joinNameRef).current?.focus();
-    if (failure.field === 'code') codeRef.current?.focusFirstEmpty();
-  }, [failure]);
 
   const editName = (event) => {
     setName(event.target.value);
@@ -53,103 +57,110 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
     if (failure) clearFailure();
   };
 
-  const handleCreate = (event) => {
-    event.preventDefault();
+  const create = () => {
     if (!loading) createRoom(name);
+  };
+  const join = () => {
+    if (!loading) joinRoom(name, code.join(''));
   };
   const handleJoin = (event) => {
     event.preventDefault();
-    if (!loading) joinRoom(name, code.join(''));
+    join();
+  };
+  const nameKeyDown = (event) => {
+    if (event.key === 'Enter' && code.join('').length === CODE_LENGTH) join();
   };
 
-  const createNameError = errorFor('create', 'name');
+  const nameError = failure?.field === 'name' ? failure.message : null;
   const createError = errorFor('create', null);
-  const joinNameError = errorFor('join', 'name');
   const codeError = errorFor('join', 'code');
   const joinError = errorFor('join', null);
+  const typedName = name.trim();
+
+  const heading = compact ? (
+    <h2 id={id('home-headline')} className="text-headline font-stretch-[66%] text-balance min-[980px]:text-display">
+      One code gets everyone in.
+    </h2>
+  ) : (
+    <h1 id={id('home-headline')} className="text-display font-stretch-[66%] text-balance min-[980px]:text-wrap">
+      <span className="min-[980px]:block">Everyone knows</span>{' '}
+      <span className="min-[980px]:block">where you are.</span>{' '}
+      <span className="min-[980px]:block">Except one of you.</span>
+    </h1>
+  );
 
   const body = (
     <>
-      <h1 id="home-headline" className="text-display font-stretch-[66%] text-balance min-[980px]:text-wrap">
-        <span className="min-[980px]:block">Everyone knows</span>{' '}
-        <span className="min-[980px]:block">where you are.</span>{' '}
-        <span className="min-[980px]:block">Except one of you.</span>
-      </h1>
-      <TicketFacts />
-      <form onSubmit={handleCreate} noValidate className="mt-9">
-        <label htmlFor="create-name" className={TICKET_LABEL}>
+      {heading}
+      {!compact && <TicketFacts />}
+      <div className={compact ? 'mt-7' : 'mt-9'}>
+        <label htmlFor={id('your-name')} className={TICKET_LABEL}>
           Your name
         </label>
         <div className="flex flex-col gap-3 min-[600px]:max-w-[560px] min-[600px]:flex-row">
           <input
-            ref={createNameRef}
-            id="create-name"
+            ref={nameRef}
+            id={id('your-name')}
             type="text"
             value={name}
             onChange={editName}
+            onKeyDown={nameKeyDown}
             autoComplete="nickname"
             autoCapitalize="words"
-            enterKeyHint="go"
+            enterKeyHint="done"
             maxLength={20}
-            aria-invalid={Boolean(createNameError)}
-            aria-describedby={createNameError ? 'create-name-error' : undefined}
+            aria-invalid={Boolean(nameError)}
+            aria-describedby={nameError ? id('name-error') : undefined}
             className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}
           />
-          <button id="create-room" type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[600px]:shrink-0`}>
+          <button
+            id={id('create-room')}
+            type="button"
+            aria-disabled={loading}
+            onClick={create}
+            className={`${TICKET_BUTTON} min-[600px]:shrink-0`}
+          >
             {creating ? 'Creating…' : 'Create a room'}
           </button>
         </div>
-        {createNameError && <TicketError id="create-name-error">{createNameError}</TicketError>}
+        {nameError && <TicketError id={id('name-error')}>{nameError}</TicketError>}
         {createError && (
-          <TicketError id="create-error" alert>
+          <TicketError id={id('create-error')} alert>
             {createError}
           </TicketError>
         )}
-      </form>
+      </div>
     </>
   );
 
   const stub = (
     <>
-      <h2 id="join-heading" className="text-[length:clamp(2.75rem,4vw,3.5rem)] leading-[0.95] font-[850] font-stretch-[66%]">
-        <span className="min-[980px]:block">Got a</span> code?
+      {/* The compact stub sets its heading on one line, so it stands no taller than the body. */}
+      <h2 id={id('join-heading')} className={`${compact ? 'text-title' : 'text-headline'} font-stretch-[66%]`}>
+        <span className={compact ? '' : 'min-[980px]:block'}>Got a</span> code?
       </h2>
-      <p id="join-hint" className="mt-3.5 max-w-[30ch] text-[16px] leading-[1.45] text-ink-on-stock">
+      <p id={id('join-hint')} className={`${compact ? 'mt-2' : 'mt-3.5'} max-w-[30ch] text-body text-ink-on-stock`}>
         Type the code your host shared: four letters or numbers.
       </p>
-      <form onSubmit={handleJoin} noValidate className="mt-6 min-[600px]:max-w-[560px]">
+      <form onSubmit={handleJoin} noValidate className={`${compact ? 'mt-4' : 'mt-6'} min-[600px]:max-w-[560px]`}>
         <CodeInput
           ref={codeRef}
-          idPrefix="join-code"
+          idPrefix={id('join-code')}
           value={code}
           onChange={editCode}
           invalid={Boolean(codeError)}
-          describedBy={codeError ? 'join-hint join-code-error' : 'join-hint'}
+          describedBy={codeError ? `${id('join-hint')} ${id('join-code-error')}` : id('join-hint')}
         />
-        {codeError && <TicketError id="join-code-error">{codeError}</TicketError>}
-        <label htmlFor="join-name" className={`${TICKET_LABEL} mt-5`}>
-          Your name
-        </label>
-        <input
-          ref={joinNameRef}
-          id="join-name"
-          type="text"
-          value={name}
-          onChange={editName}
-          autoComplete="nickname"
-          autoCapitalize="words"
-          enterKeyHint="go"
-          maxLength={20}
-          aria-invalid={Boolean(joinNameError)}
-          aria-describedby={joinNameError ? 'join-name-error' : undefined}
-          className={TICKET_INPUT}
-        />
-        {joinNameError && <TicketError id="join-name-error">{joinNameError}</TicketError>}
-        <button type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} mt-3.5 w-full`}>
+        {codeError && <TicketError id={id('join-code-error')}>{codeError}</TicketError>}
+        {/* The name is on the body; this says which one the room will see. */}
+        <p className="mt-4 text-small font-bold text-ink-on-stock">
+          {typedName ? `You’ll join as ${typedName}.` : 'Fill in “Your name” first.'}
+        </p>
+        <button type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} mt-3 w-full`}>
           {joining ? 'Joining…' : 'Join the room'}
         </button>
         {joinError && (
-          <TicketError id="join-error" alert>
+          <TicketError id={id('join-error')} alert>
             {joinError}
           </TicketError>
         )}
@@ -157,5 +168,13 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false }
     </>
   );
 
-  return <Ticket labelledBy="home-headline" body={body} stub={stub} stubId="join" stubLabelledBy="join-heading" />;
+  return (
+    <Ticket
+      labelledBy={id('home-headline')}
+      body={body}
+      stub={stub}
+      stubId={id('join')}
+      stubLabelledBy={id('join-heading')}
+    />
+  );
 }

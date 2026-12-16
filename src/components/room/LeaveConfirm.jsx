@@ -1,7 +1,11 @@
 import { useEffect, useId, useRef } from 'react';
 
-const QUIET_BUTTON =
-  'press min-h-[54px] w-full cursor-pointer rounded-control border-3 border-outline-quiet px-5 text-body-lg font-extrabold text-on-counter hover:bg-row-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
+// Staying is the default: the one strong outline, where focus starts. Leaving, which
+// can't be undone, is a quiet underlined word beside it, so a hurried tap lands on Stay.
+const STAY_BUTTON =
+  'press min-h-[54px] w-full cursor-pointer rounded-control border-3 border-on-counter px-7 text-body-lg font-extrabold text-on-counter hover:bg-row-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[760px]:w-auto min-[760px]:min-w-[160px]';
+const LEAVE_BUTTON =
+  'press min-h-12 cursor-pointer self-center rounded-control px-3 text-body font-bold text-quiet underline underline-offset-4 hover:text-on-counter focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
 
 /**
  * Asks before a player leaves mid-round. Leaving can't be undone, and a Spy who
@@ -63,12 +67,13 @@ export function LeaveConfirm({ instant = false, onStay, onLeave }) {
           You’ll leave the room and can’t rejoin this round. If you’re the Spy, the round ends and the other
           players win.
         </p>
-        {/* Stacked on a phone with Stay nearest the thumb; side by side from 760px. */}
-        <div className="mt-7 grid gap-3 min-[760px]:grid-cols-2">
-          <button type="button" onClick={onLeave} className={QUIET_BUTTON}>
+        {/* Stacked on a phone with Stay nearest the thumb; on one line from 760px, Stay at
+            the end. */}
+        <div className="mt-6 flex flex-col gap-2 min-[760px]:mt-7 min-[760px]:flex-row min-[760px]:items-center min-[760px]:justify-end min-[760px]:gap-5">
+          <button type="button" onClick={onLeave} className={LEAVE_BUTTON}>
             Leave room
           </button>
-          <button ref={stayRef} type="button" onClick={() => dialogRef.current?.close()} className={QUIET_BUTTON}>
+          <button ref={stayRef} type="button" onClick={() => dialogRef.current?.close()} className={STAY_BUTTON}>
             Stay
           </button>
         </div>

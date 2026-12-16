@@ -117,8 +117,9 @@ function usePeek() {
   return { open, instant, handlers };
 }
 
-// Your stub for the round: "YOUR LOCATION" over a navy field, hidden by a hatched cover
-// until you press and hold (DESIGN.md → "Signature: the stub and its cover").
+// Your stub for the round: "YOUR SECRET" over a navy field, hidden by a hatched cover
+// until you press and hold (DESIGN.md → "Signature: the stub and its cover"). The label
+// is the same for every player and true for each: a location, or being the Spy.
 // `sample` shows a made-up player's stub outside the game (see Stub).
 export function RoleCard({ me, sample = false, className = '' }) {
   const labelId = useId();
@@ -136,15 +137,20 @@ export function RoleCard({ me, sample = false, className = '' }) {
   const coverPlace = open ? '-translate-y-[104%] motion-reduce:translate-y-0 motion-reduce:opacity-0' : '';
 
   return (
-    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id} sample={sample} className={className}>
+    <Stub labelledBy={labelId} name={me?.username} sample={sample} className={className}>
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
-        Your location
+        Your secret
       </p>
       {/* The field clips the lifted cover, so the focus ring goes on the field. */}
       <div className="relative mt-2 h-[124px] overflow-hidden rounded-control border-3 border-ink bg-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink min-[760px]:h-[156px]">
+        {/* The words are in the page all round, under the cover. While covered they're
+            inert, so find-in-page, text selection and screen readers can't reach them;
+            and never translated, so a translation pop-up can't print them either. */}
         <div
           aria-hidden={!open}
-          className="absolute inset-0 grid place-items-center px-3 text-center text-white"
+          inert={!open}
+          translate="no"
+          className="absolute inset-0 grid select-none place-items-center px-3 text-center text-white"
         >
           <div>
             <p

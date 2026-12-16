@@ -127,11 +127,11 @@ function LobbyStub({ room, players, me, isHost, here, away, startGame }) {
   const ready = isHost && canStart;
 
   return (
-    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id}>
+    <Stub labelledBy={labelId} name={me?.username}>
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Room code
       </p>
-      <p className="mt-1 text-headline font-stretch-[66%] tracking-[0.06em] tabular-nums min-[760px]:text-[66px]">
+      <p className="mt-1 font-mono text-headline font-bold tracking-[0.04em] min-[760px]:text-[66px]">
         {room.room_code}
       </p>
 
@@ -188,7 +188,7 @@ export function Lobby({ game }) {
   const status = (
     <div>
       {/* Counts players in as they join, for a screen reader too. */}
-      <p aria-live="polite" className="text-body font-semibold min-[760px]:text-[18px]">
+      <p aria-live="polite" className="text-body font-semibold min-[760px]:text-body-lg">
         {here} here{away > 0 && ` · ${away} away`} · up to {MAX_PLAYERS}
       </p>
       {isHost ? (
@@ -216,7 +216,7 @@ export function Lobby({ game }) {
       }
     >
       <div className="px-4 min-[760px]:px-0">
-        <PlayerBoard players={players} meId={me?.id} showPoints={false} onMakeHost={isHost ? promoteToHost : null} />
+        <PlayerBoard players={players} meId={me?.id} roomy onMakeHost={isHost ? promoteToHost : null} />
       </div>
     </RoomFrame>
   );

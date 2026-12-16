@@ -3,10 +3,9 @@ import { SitePage } from '../components/SitePage';
 import { OutcomeBoard } from '../components/OutcomeBoard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-// A key rule inside a paragraph: bold, in the counter's full text colour, so skimming the
-// bold alone gives the rules.
+// A key rule inside a paragraph: bold, so skimming the bold alone gives the rules.
 function Key({ children }) {
-  return <b className="font-bold text-on-counter">{children}</b>;
+  return <b className="font-extrabold">{children}</b>;
 }
 
 // An edge case, set in the margin beside the rule it qualifies (under it on narrower
@@ -101,7 +100,9 @@ const STEPS = [
   },
 ];
 
-const BODY = 'max-w-[62ch] text-[17px] leading-[1.55] text-quiet text-pretty';
+// The rules are read, not skimmed past, so they print in the counter's full text colour;
+// only the margin notes step back to quiet.
+const BODY = 'max-w-[62ch] text-body-lg font-medium text-on-counter text-pretty';
 
 // One grid for the page, so every line of text shares one left edge and the step numbers
 // hang in the gutter to its left. From 1100px a third column holds the margin notes; below
@@ -131,7 +132,7 @@ export default function HowToPlay() {
             >
               How to play
             </h1>
-            <p className="mt-5 max-w-[56ch] text-[17px] leading-[1.5] text-quiet">
+            <p className="mt-5 max-w-[56ch] text-body-lg font-medium text-on-counter">
               Placeless is a social bluffing game for 3–15 players. One Spy, one location, and a lot of careful
               questions. Everyone needs their own phone or laptop. Play over a voice or video call, or around
               one table.
@@ -144,7 +145,7 @@ export default function HowToPlay() {
                 {/* The list already numbers the steps for screen readers. */}
                 <span
                   aria-hidden="true"
-                  className="col-start-1 row-start-1 text-[length:clamp(2.5rem,5vw,4.5rem)] leading-[0.8] font-[850] font-stretch-[66%] text-quiet tabular-nums min-[760px]:row-span-3 min-[760px]:justify-self-end"
+                  className="col-start-1 row-start-1 text-[length:clamp(2.5rem,5vw,4.5rem)] leading-[0.8] font-[850] font-stretch-[66%] text-coral-print tabular-nums min-[760px]:row-span-3 min-[760px]:justify-self-end"
                 >
                   {index + 1}
                 </span>
@@ -165,7 +166,12 @@ export default function HowToPlay() {
             ))}
           </ol>
 
-          <section aria-labelledby="wins-heading" className="col-[1/-1] mt-[clamp(88px,11vw,152px)] grid grid-cols-subgrid">
+          {/* A tear line, as on the tickets, between how a round goes and how it's won. */}
+          <span
+            aria-hidden="true"
+            className={`${TEXT_COLUMN} mt-[clamp(72px,9vw,120px)] h-3 perforation-x [--hole-pitch:18px]`}
+          />
+          <section aria-labelledby="wins-heading" className="col-[1/-1] mt-[clamp(48px,6vw,72px)] grid grid-cols-subgrid">
             <h2
               id="wins-heading"
               className={`${TEXT_COLUMN} text-[length:clamp(2.5rem,5vw,4rem)] leading-[0.95] font-[850] font-stretch-[66%] text-balance`}

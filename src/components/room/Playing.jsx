@@ -7,9 +7,11 @@ import { Stub } from './Stub';
 import { LocationsSheet } from './LocationsSheet';
 import { LocationsPanel } from './LocationsPanel';
 import { INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
+import { GUESS_CONFIRM, GUESS_HINT, guessQuestion } from './placeStyles';
 
-// Long enough to read, short enough not to linger over the next thing that happens.
-const NOTICE_MS = 8000;
+// How long a locked-in place stays printed on the stub before it covers again. The
+// Spy's guess ends the round well before this; anyone else's stub goes back to normal.
+const LOCKED_MS = 4000;
 
 // "Sam wants a vote", "You and Sam want a vote", "3 players want a vote".
 function askersPhrase(askers, meId) {
@@ -40,7 +42,7 @@ function VoteStatus({ players, meId }) {
       {/* By night the vote prints yellow on the counter; by day, ink on a yellow label. */}
       <p
         aria-live="polite"
-        className={`text-body font-semibold text-pretty min-[760px]:text-[18px] ${
+        className={`text-body font-semibold text-pretty min-[760px]:text-body-lg ${
           live
             ? '-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-vote-print dark:ml-0 dark:bg-transparent dark:p-0'
             : 'text-quiet'
@@ -63,14 +65,14 @@ function GuessStub({ me, place, onCancel, onConfirm, confirmRef }) {
   const labelId = useId();
   const hintId = useId();
   return (
-    <Stub labelledBy={labelId} name={me?.username} playerId={me?.id}>
+    <Stub labelledBy={labelId} name={me?.username}>
       <div className="flex min-h-[179px] flex-col">
         <p id={labelId} className="text-label uppercase text-ink-on-stock">
           Your guess
         </p>
-        <p className="mt-1 text-title text-balance font-stretch-[66%]">Guess {place}?</p>
+        <p className="mt-1 text-title text-balance font-stretch-[66%]">{guessQuestion(place)}</p>
         <p id={hintId} className="mt-1 text-small font-bold text-ink-on-stock">
-          This ends the round, right or wrong.
+          {GUESS_HINT}
         </p>
         <div className="mt-auto grid grid-cols-[auto_minmax(0,1fr)] gap-2 pt-4">
           <button type="button" onClick={onCancel} className={`${STUB_BUTTON} ${INK_OUTLINE} whitespace-nowrap`}>
@@ -81,11 +83,34 @@ function GuessStub({ me, place, onCancel, onConfirm, confirmRef }) {
             type="button"
             aria-describedby={hintId}
             onClick={onConfirm}
-            className={`${STUB_BUTTON} ${INK} text-balance`}
+            className={`${STUB_BUTTON} ${INK} whitespace-nowrap`}
           >
-            Guess {place}
+            {GUESS_CONFIRM}
           </button>
         </div>
+      </div>
+    </Stub>
+  );
+}
+
+// After a confirm, your stub prints the place as locked in, for every player alike (the
+// No Tell Rule): nothing says whether it was sent. The Spy's guess ends the round a beat
+// later; anyone else's stub covers again after a few seconds. The printed field is the
+// height of the covered one it stands in for, so nothing around it moves, and it's
+// dotted, not navy, so it can't be mistaken for an uncovered secret.
+function LockedStub({ me, place }) {
+  const labelId = useId();
+  return (
+    <Stub labelledBy={labelId} name={me?.username}>
+      <p id={labelId} className="text-label uppercase text-ink-on-stock">
+        Your guess
+      </p>
+      <div
+        role="status"
+        className="mt-2 flex h-[124px] flex-col justify-center rounded-control border-3 border-dotted border-ink px-4 min-[760px]:h-[156px]"
+      >
+        <p className="text-title text-balance font-stretch-[66%]">{place}</p>
+        <p className="mt-1.5 text-small font-bold text-ink-on-stock">Locked in.</p>
       </div>
     </Stub>
   );
@@ -94,32 +119,37 @@ function GuessStub({ me, place, onCancel, onConfirm, confirmRef }) {
 export function Playing({ game }) {
   const { players, me, callVote, spyGuess } = game;
   const [sheet, setSheet] = useState({ open: false, instant: false });
-  const [notice, setNotice] = useState(null);
   // The place picked in the list beside the players (laptops only), waiting on your stub.
   const [picked, setPicked] = useState(null);
+  // The place just confirmed, printed on your stub for a few seconds. An object, so
+  // locking in the same place twice starts the few seconds again.
+  const [locked, setLocked] = useState(null);
   const confirmRef = useRef(null);
   const placeRef = useRef(null);
   const focusAfterRender = useFocusAfterRender();
   const myWantsVote = players.find((player) => player.id === me?.id)?.wants_vote ?? false;
 
   useEffect(() => {
-    if (!notice) return undefined;
-    const id = setTimeout(() => setNotice(null), NOTICE_MS);
+    if (!locked) return undefined;
+    const id = setTimeout(() => setLocked(null), LOCKED_MS);
     return () => clearTimeout(id);
-  }, [notice]);
+  }, [locked]);
 
-  // Everyone confirms the same way, so nobody's screen gives a role away. Only the Spy's
-  // confirm sends anything; the server would refuse anyone else's (spy_guess checks).
-  const handleGuess = (place) => {
+  // Everyone confirms the same way and sees the same "Locked in", so nobody's screen
+  // gives a role away. Only the Spy's confirm sends anything; the server would refuse
+  // anyone else's (spy_guess checks).
+  const handleGuess = async (place) => {
     setSheet({ open: false, instant: false });
-    if (me?.is_spy) spyGuess(place);
-    else setNotice({ text: 'Only the Spy can guess, so nothing was sent.', at: Date.now() });
+    setLocked({ place });
+    // A guess that didn't go through isn't locked in: the room's error says why.
+    if (me?.is_spy && !(await spyGuess(place))) setLocked(null);
   };
 
   // Picking only arms the stub; focus moves to its confirm, and Not yet brings it back.
   const pickPlace = (place, element) => {
     placeRef.current = element;
     focusAfterRender(confirmRef);
+    setLocked(null);
     setPicked(place);
   };
   const cancelGuess = () => {
@@ -163,7 +193,6 @@ export function Playing({ game }) {
   return (
     <RoomFrame
       game={game}
-      notice={notice?.text}
       status={<VoteStatus players={players} meId={me?.id} />}
       actions={actions}
       stub={
@@ -175,6 +204,8 @@ export function Playing({ game }) {
             onConfirm={confirmGuess}
             confirmRef={confirmRef}
           />
+        ) : locked ? (
+          <LockedStub me={me} place={locked.place} />
         ) : (
           <RoleCard me={me} />
         )
@@ -182,7 +213,8 @@ export function Playing({ game }) {
       beside={<LocationsPanel picked={picked} onPick={pickPlace} />}
     >
       {/* No host controls mid-round: handing over host is a lobby decision, and a stray
-          tap here would move the host mid-game. */}
+          tap here would move the host mid-game. No points either: they only matter once
+          the round is over, on the result. */}
       <div className="px-4 min-[760px]:px-0">
         <PlayerBoard players={players} meId={me?.id} showVoteRequests roster />
       </div>

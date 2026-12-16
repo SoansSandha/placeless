@@ -3,9 +3,8 @@ import { PlayerBoard } from './room/PlayerBoard';
 import { Stub } from './room/Stub';
 import { STUB_BUTTON, INK, INK_OUTLINE } from './room/stubButtons';
 
-// A made-up group, seen from Priya's phone. Her id gives her stub the homepage
-// ticket's serial (serialFor reads its first eight hex digits: 0x1079 = 4217).
-const PRIYA = { id: '00001079-0000-4000-8000-000000000001', username: 'Priya', location: 'Beach', is_spy: false };
+// A made-up group, seen from Priya's phone.
+const PRIYA = { id: 'sample-priya', username: 'Priya', location: 'Beach', is_spy: false };
 const PLAYERS = [
   { id: PRIYA.id, username: 'Priya', is_host: true },
   { id: 'sample-sam', username: 'Sam' },
@@ -19,11 +18,11 @@ function SampleBoard() {
   return (
     <div>
       {/* By night the vote prints yellow on the counter; by day, ink on a yellow label. */}
-      <p className="-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-body font-semibold text-vote-print dark:ml-0 dark:bg-transparent dark:p-0 min-[760px]:text-[18px]">
+      <p className="-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-body font-semibold text-vote-print dark:ml-0 dark:bg-transparent dark:p-0">
         Ana wants a vote · 1 of 2 needed
       </p>
       <p className="mt-1.5 mb-3 text-small text-quiet">A vote starts when half the players here ask: 2 of 4.</p>
-      <PlayerBoard players={PLAYERS} meId={PRIYA.id} showVoteRequests showPoints={false} />
+      <PlayerBoard players={PLAYERS} meId={PRIYA.id} showVoteRequests />
     </div>
   );
 }
@@ -31,13 +30,13 @@ function SampleBoard() {
 /** Step 3: Priya has picked Sam, and her stub asks her to confirm. */
 function SampleVoteStub() {
   return (
-    <Stub tone="yellow" sample name={PRIYA.username} playerId={PRIYA.id}>
+    <Stub tone="yellow" sample name={PRIYA.username}>
       <p className="text-label uppercase text-ink-on-stock">Your vote</p>
       <p className="mt-1 text-title font-stretch-[66%]">Vote for Sam?</p>
       <p className="mt-1 text-small font-bold text-ink-on-stock">You can’t change it after.</p>
       <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-2.5">
         <span className={`${STUB_BUTTON} ${INK_OUTLINE} flex items-center whitespace-nowrap`}>Not yet</span>
-        <span className={`${STUB_BUTTON} ${INK} flex items-center justify-center`}>Vote for Sam</span>
+        <span className={`${STUB_BUTTON} ${INK} flex items-center justify-center`}>Vote</span>
       </div>
     </Stub>
   );
@@ -48,34 +47,34 @@ function SampleVerdict() {
   return (
     <div className="text-ink drop-shadow-stub">
       <div className="rounded-t-ticket bg-coral px-5 pt-6 pb-6 notch-x [--notch-at:100%] [--notch-radius:16px]">
-        <p className="text-[36px] leading-[0.92] font-[850] font-stretch-[66%]">You caught the Spy.</p>
+        <p className="text-label uppercase">
+          <span className="inline-block rounded-control border-3 border-ink px-2 py-0.5">Players win</span>
+        </p>
+        <p className="mt-2 text-title font-stretch-[66%]">You caught the Spy.</p>
         <p className="mt-2 text-body text-pretty">Sam was the Spy. You voted for them.</p>
         <dl className="mt-4 grid grid-cols-2 gap-x-5">
           <div className="border-t-3 border-dotted border-ink pt-2">
             <dt className="text-label uppercase text-ink-on-stock">The Spy</dt>
-            <dd className="mt-0.5 text-[22px] leading-[1.05] font-extrabold font-stretch-[75%]">Sam</dd>
+            <dd className="mt-0.5 text-value font-stretch-[75%]">Sam</dd>
           </div>
           <div className="border-t-3 border-dotted border-ink pt-2">
             <dt className="text-label uppercase text-ink-on-stock">The location</dt>
-            <dd className="mt-0.5 text-[22px] leading-[1.05] font-extrabold font-stretch-[75%]">Beach</dd>
+            <dd className="mt-0.5 text-value font-stretch-[75%]">Beach</dd>
           </div>
         </dl>
       </div>
-      <div className="relative rounded-b-ticket bg-yellow px-5 pt-7 pb-4 notch-x [--notch-at:0%] [--notch-radius:16px]">
-        <span
-          aria-hidden="true"
-          className="perforation-x holes-counter absolute inset-x-5 top-1 h-3 [--hole-pitch:18px]"
-        />
+      {/* The tear line runs along the seam, between the notches, outside both masks. */}
+      <div className="relative z-10 h-0">
+        <span className="perforation-x holes-counter absolute inset-x-5 top-0 h-3 -translate-y-1/2 [--hole-pitch:18px]" />
+      </div>
+      <div className="rounded-b-ticket bg-yellow px-5 pt-6 pb-4 notch-x [--notch-at:0%] [--notch-radius:16px]">
         <p className="text-label uppercase text-ink-on-stock">The vote</p>
         <ol className="mt-2 grid gap-1 text-body">
           {VOTES.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ol>
-        <div className="mt-4 flex items-baseline justify-between gap-4 text-ink-on-stock">
-          <span className="text-small font-bold">Priya</span>
-          <span className="text-serial font-stretch-[70%] tabular-nums">No 004217</span>
-        </div>
+        <p className="mt-4 text-small font-bold text-ink-on-stock">Priya</p>
       </div>
     </div>
   );
@@ -110,6 +109,9 @@ const STEPS = [
  * in sample data. Only the first piece works, the hold-to-read stub; the others are
  * pictures of the game, so they're hidden from screen readers and can't be focused,
  * and the step's words carry what they show.
+ *
+ * On a wide screen the steps read as one strip of paper: a tear line runs through their
+ * numbers, and the first and last steps (your secret, the verdict) get the wider columns.
  */
 export function SampleRound({ headingClass, leadClass }) {
   return (
@@ -118,15 +120,20 @@ export function SampleRound({ headingClass, leadClass }) {
         A round in thirty seconds
       </h2>
       <p className={leadClass}>A made-up group of four: Priya, Sam, Ana and Jo. This is what Priya sees.</p>
-      <ol className="mt-10 grid gap-x-8 gap-y-14 min-[760px]:grid-cols-2 min-[1100px]:grid-cols-4">
+      <ol className="relative mt-10 grid gap-x-8 gap-y-14 min-[760px]:grid-cols-2 min-[1100px]:grid-cols-4 min-[1280px]:grid-cols-[1.25fr_0.9fr_0.9fr_1.25fr]">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-[3px] hidden h-2 perforation-x [--hole-pitch:14px] [--hole-radius:3px] min-[1100px]:block"
+        />
         {STEPS.map((step, index) => (
           <li key={step.title} className="row-span-2 grid grid-rows-subgrid gap-y-6">
             <div>
-              <h3 className="text-value font-stretch-[75%]">
-                <span className="mr-2 text-quiet tabular-nums">{index + 1}</span>
-                {step.title}
-              </h3>
-              <p className="mt-2 max-w-[42ch] text-[16px] leading-[1.45] text-pretty text-quiet">{step.text}</p>
+              {/* The counter behind the number cuts the tear line, so it reads as printed on it. */}
+              <p className="relative w-fit bg-counter pr-3 font-mono text-data font-bold text-coral-print">
+                Step {index + 1}
+              </p>
+              <h3 className="mt-3 text-value font-stretch-[75%]">{step.title}</h3>
+              <p className="mt-2 max-w-[42ch] text-body text-pretty text-quiet">{step.text}</p>
             </div>
             {step.live ? (
               <div className="max-w-[320px]">{step.piece}</div>

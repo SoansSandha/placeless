@@ -9,8 +9,7 @@ const VOTE_MINUTES = 5;
 const NOTICE_AFTER_MS = 10000;
 
 function roundLine(room, phase) {
-  if (!room) return '';
-  if (phase === 'lobby') return 'In the lobby';
+  if (!room || phase === 'lobby') return '';
   const round = `Round ${room.current_round} of ${room.round_count}`;
   return phase === 'voting' ? `${round} · Voting` : round;
 }
@@ -33,7 +32,7 @@ export function RoomBar({ game, onLeave }) {
           <button
             type="button"
             onClick={onLeave}
-            className="press -mr-3 min-h-12 cursor-pointer rounded-control px-3 text-[14px] font-semibold text-quiet underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[760px]:text-[15px]"
+            className="press -mr-3 min-h-12 cursor-pointer rounded-control px-3 text-body font-semibold text-quiet underline-offset-4 hover:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
           >
             Leave
           </button>
@@ -50,19 +49,24 @@ export function RoomBar({ game, onLeave }) {
 export function RoomHead({ game, className = '' }) {
   const { roomCode, room, phase, connection, expireTimer, expireVote, clockOffset } = game;
   const reconnecting = connection.status === 'lost';
+  const line = roundLine(room, phase);
 
   return (
     <div className={className}>
       <div className="flex items-end justify-between gap-4 pt-2 pb-3 min-[760px]:pt-4 min-[760px]:pb-0">
         <div className="min-w-0">
-          <h1 className="text-[15px] font-bold uppercase tracking-[0.04em] min-[760px]:text-[17px]">
-            Room {roomCode}
+          {/* In the lobby the code is printed once, big, on your stub. */}
+          <h1 className="text-body font-bold uppercase tracking-[0.04em] min-[760px]:text-body-lg">
+            {phase === 'lobby' ? 'In the lobby' : `Room ${roomCode}`}
           </h1>
-          {/* min-h keeps the head from jumping when the room loads */}
-          <p className="mt-1 min-h-[1lh] text-small text-quiet min-[760px]:text-[14px]">
-            {roundLine(room, phase)}
-            {reconnecting && (room ? ' · Reconnecting…' : 'Reconnecting…')}
-          </p>
+          {/* min-h keeps the head from jumping when the room loads. The lobby has no round,
+              so its head skips the line unless the connection drops. */}
+          {(phase !== 'lobby' || reconnecting) && (
+            <p className="mt-1 min-h-[1lh] text-small text-quiet">
+              {line}
+              {reconnecting && (line ? ' · Reconnecting…' : 'Reconnecting…')}
+            </p>
+          )}
         </div>
 
         {/* Keyed to the start time so a new round or vote starts a fresh countdown. */}

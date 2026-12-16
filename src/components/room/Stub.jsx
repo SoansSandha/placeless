@@ -1,5 +1,3 @@
-import { serialFor } from './serial';
-
 // Your ticket for the game: a coral stub that stays in one place while only what it
 // holds changes (DESIGN.md → "Signature: the stub through the game"). On a phone the
 // room frame docks it to the bottom of the screen, so it rounds only its top corners;
@@ -7,7 +5,8 @@ import { serialFor } from './serial';
 // the edges.
 //
 // `className` places it (margins, width); the stub itself decides how it looks.
-// `tone` is its paper: coral is yours, yellow is the vote while you pick and confirm.
+// `tone` is its paper: coral is yours, yellow is the vote, from your pick to the vote you
+// sent.
 // `sample` shows it outside the game (the homepage's sample round): it stands on its
 // own at every width, never docked, and isn't a landmark.
 
@@ -15,8 +14,7 @@ const DOCKED =
   'rounded-t-ticket pt-[30px] pb-[calc(16px+env(safe-area-inset-bottom,0px))] shadow-docked min-[760px]:notch-x min-[760px]:rounded-ticket min-[760px]:pt-8 min-[760px]:pb-4 min-[760px]:shadow-none';
 const STANDING = 'notch-x rounded-ticket pt-8 pb-4';
 
-export function Stub({ labelledBy, name, playerId, tone = 'coral', sample = false, className = '', children }) {
-  const serial = serialFor(playerId);
+export function Stub({ labelledBy, name, tone = 'coral', sample = false, className = '', children }) {
   const paper = tone === 'yellow' ? 'bg-yellow' : 'bg-coral';
   const Frame = sample ? 'div' : 'section';
   return (
@@ -34,12 +32,8 @@ export function Stub({ labelledBy, name, playerId, tone = 'coral', sample = fals
           }`}
         />
         {children}
-        <div className="mt-3 flex items-baseline justify-between gap-4 text-ink-on-stock">
-          <span className="min-w-0 truncate text-small font-bold">{name}</span>
-          {serial && (
-            <span className="shrink-0 text-serial font-stretch-[70%] tabular-nums">No {serial}</span>
-          )}
-        </div>
+        {/* Whose ticket it is: the name is the only thing printed at its foot. */}
+        <p className="mt-3 truncate text-small font-bold text-ink-on-stock">{name}</p>
       </div>
     </Frame>
   );

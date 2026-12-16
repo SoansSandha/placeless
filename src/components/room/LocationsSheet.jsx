@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { LOCATIONS } from '../../data/locations';
-import { FILTER_INPUT, matchPlaces, placeButton } from './placeStyles';
+import { FILTER_INPUT, GUESS_CONFIRM, GUESS_HINT, guessQuestion, matchPlaces, placeButton } from './placeStyles';
 
 /**
  * Every place a round can be, open to every player from the same quiet button (D4).
@@ -113,7 +113,7 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
           >
             Locations
           </h2>
-          <p id={descriptionId} className="mt-2 max-w-[46ch] text-[14px] leading-[1.45] text-pretty text-quiet min-[760px]:max-w-none">
+          <p id={descriptionId} className="mt-2 max-w-[46ch] text-small text-pretty text-quiet min-[760px]:max-w-none">
             Every place a round can be. Only the Spy’s guess counts, and it ends the round,
             right or wrong.
           </p>
@@ -181,8 +181,8 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
         <div aria-live="polite" className="col-span-2 flex min-h-[52px] flex-col justify-center min-[760px]:col-span-1">
           {armed ? (
             <>
-              <p className="text-title text-balance font-stretch-[66%]">Guess {picked}?</p>
-              <p className="mt-1 text-[14px] text-ink-on-stock">This ends the round, right or wrong.</p>
+              <p className="text-title text-balance font-stretch-[66%]">{guessQuestion(picked)}</p>
+              <p className="mt-1 text-small font-bold text-ink-on-stock">{GUESS_HINT}</p>
             </>
           ) : (
             <p className="text-body text-quiet">If you’re the Spy, pick the place you think it is.</p>
@@ -210,7 +210,7 @@ export function LocationsSheet({ open, instant = false, onClose, onGuess }) {
               : 'cursor-not-allowed disabled:bg-disabled disabled:text-disabled'
           }`}
         >
-          {armed ? `Guess ${picked}` : 'Guess'}
+          {GUESS_CONFIRM}
         </button>
       </div>
     </dialog>

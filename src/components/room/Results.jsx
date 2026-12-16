@@ -1,6 +1,5 @@
 import { useEffect, useId, useState } from 'react';
 import { RoomFrame } from './RoomFrame';
-import { serialFor } from './serial';
 import { INK, STUB_BUTTON } from './stubButtons';
 
 // The server needs 3 players to start a round; nobody can join mid-game.
@@ -31,7 +30,10 @@ function useReveal(count) {
   // Not yet printed: invisible but still taking its space, so nothing else moves.
   const printClass = (isPrinted) =>
     isPrinted ? (reduceMotion ? '' : 'animate-print-in motion-reduce:animate-none') : 'invisible';
-  return { printed, verdictPrinted: printed > count, printClass };
+  const verdictPrinted = printed > count;
+  // The stamp lands once, when the verdict prints; it's the game's only stamp motion.
+  const stampClass = verdictPrinted && !reduceMotion ? 'animate-stamp-in motion-reduce:animate-none' : '';
+  return { printed, verdictPrinted, printClass, stampClass };
 }
 
 // Votes per player, most first. `tied` is true when the top count is shared.
@@ -90,6 +92,48 @@ function describeVerdict({ results, meId, myVote, tally, nameOf }) {
   return { headline: 'The Spy got away.', line: `${spyName} was the Spy. ${why}` };
 }
 
+// Which side took the round, printed above the verdict, in the rules' words (OutcomeBoard).
+// The Spy leaving counts as the players' round, though nobody scores.
+function sideOf(results) {
+  return results.winner === 'spy' ? 'Spy wins' : 'Players win';
+}
+
+const capitalised = (name) => name.charAt(0).toUpperCase() + name.slice(1);
+
+// Who leads while the votes print: "Sam leads with 2 votes", "Sam and you have 1 vote
+// each". Only the votes printed so far count, so the line moves with the count.
+function leaderLine(votes, nameOf) {
+  const { totals } = tallyVotes(votes);
+  if (totals.length === 0) return '';
+  const top = totals[0].count;
+  const unit = top === 1 ? 'vote' : 'votes';
+  const leaders = totals.filter((total) => total.count === top).map((total) => nameOf(total.id));
+  if (leaders.length === 1) {
+    return leaders[0] === 'you' ? `You lead with ${top} ${unit}` : `${capitalised(leaders[0])} leads with ${top} ${unit}`;
+  }
+  if (leaders.length === 2) return `${capitalised(leaders[0])} and ${leaders[1]} have ${top} ${unit} each`;
+  return `${leaders.length} players have ${top} ${unit} each`;
+}
+
+// The game's winner, for the last round's headline. Everyone on the top score shares it.
+function describeGameResult(players, meId) {
+  const topScore = Math.max(0, ...players.map((player) => player.score ?? 0));
+  if (topScore === 0) return 'Nobody scored this game.';
+  const winners = players.filter((player) => (player.score ?? 0) === topScore);
+  const meWon = winners.some((player) => player.id === meId);
+  const others = winners.filter((player) => player.id !== meId);
+
+  if (winners.length === 1) return meWon ? 'You win the game.' : `${winners[0].username} wins the game.`;
+  if (meWon) {
+    return others.length === 1
+      ? `You share the win with ${others[0].username}.`
+      : `You share the win with ${others.length} others.`;
+  }
+  return winners.length === 2
+    ? `${winners[0].username} and ${winners[1].username} share the win.`
+    : `${winners.length} players share the win.`;
+}
+
 // A fact printed on the ticket: a label over a value, under a dotted ink rule.
 function Field({ label, children }) {
   return (
@@ -100,7 +144,18 @@ function Field({ label, children }) {
   );
 }
 
-// What comes next, on the ticket body: the host's ink button, or who everyone waits for.
+// One line of the totals: a name and its votes.
+function TotalRow({ name, count, className = '' }) {
+  return (
+    <li className={`flex items-baseline justify-between gap-4 border-t-3 border-dotted border-ink py-1.5 text-body-lg ${className}`}>
+      <span className="min-w-0 truncate">{name}</span>
+      <span className="font-mono text-value font-bold">{count}</span>
+    </li>
+  );
+}
+
+// What comes next, on the stub under the vote: the host's ink button, or who everyone
+// waits for. It sits after the votes so nobody moves on before reading them.
 function NextStep({ game, host, gameOver, tooFew }) {
   const { me, nextRound, playAgain } = game;
   const [starting, setStarting] = useState(false);
@@ -112,7 +167,7 @@ function NextStep({ game, host, gameOver, tooFew }) {
   };
 
   return (
-    <div className="mt-8 min-[760px]:mt-10">
+    <div className="mt-8 border-t-3 border-dotted border-ink pt-5 min-[760px]:mt-9">
       {tooFew && (
         <p className="mb-3 max-w-[52ch] text-body font-bold">
           Fewer than {MIN_PLAYERS} players are left, so this game can’t go on. A new game lets others join.
@@ -136,20 +191,23 @@ function NextStep({ game, host, gameOver, tooFew }) {
   );
 }
 
-// The result, printed on the biggest paper in the game: a coral body with the verdict
-// and the facts, and a perforated yellow stub holding the vote.
+// The result, printed on the biggest paper in the game: a body with the verdict and the
+// facts, and a perforated yellow stub holding the vote and what comes next. The body is
+// coral while the votes are counted, and turns magenta, the Spy's stock, if the Spy took
+// the round: the colour waits for the verdict, so it can't give the result away early.
 function VerdictTicket({ game, results }) {
   const { players, me, room, myVote } = game;
   const headId = useId();
   const voteId = useId();
   const votes = results.votes ?? [];
   const tally = tallyVotes(votes);
-  const { printed, verdictPrinted, printClass } = useReveal(votes.length);
+  const { printed, verdictPrinted, printClass, stampClass } = useReveal(votes.length);
+  // The totals count up as the votes print, from the votes printed so far.
+  const liveTally = tallyVotes(votes.slice(0, printed));
 
   const meId = me?.id;
   const nameOf = (id) =>
     id === meId ? 'you' : (players.find((player) => player.id === id)?.username ?? 'a player who left');
-  const capitalised = (name) => name.charAt(0).toUpperCase() + name.slice(1);
   // Your own vote: the server's record of it, which the results include.
   const myVoteThisRound = votes.find((vote) => vote.voter_id === meId)?.accused_id ?? myVote ?? null;
   const verdict = describeVerdict({ results, meId, myVote: myVoteThisRound, tally, nameOf });
@@ -159,7 +217,11 @@ function VerdictTicket({ game, results }) {
   const gameOver = room.current_round >= room.round_count;
   const tooFew = !gameOver && players.length < MIN_PLAYERS;
   const verdictClass = printClass(verdictPrinted);
-  const serial = serialFor(meId);
+  const counting = votes.length > 0 && !verdictPrinted;
+  const spyStock = verdictPrinted && results.winner === 'spy';
+  // On the last round the game's winner leads, and the round's verdict steps down a size.
+  const side = gameOver ? `Last round · ${sideOf(results)}` : sideOf(results);
+  const gameResult = gameOver ? describeGameResult(players, meId) : null;
 
   let noVote = 'The round ended before a vote.';
   if (results.ended_by === 'vote') noVote = 'Nobody voted.';
@@ -170,12 +232,44 @@ function VerdictTicket({ game, results }) {
       <div className="mx-auto w-full max-w-[900px] font-archivo text-ink drop-shadow-ticket">
         <section
           aria-labelledby={headId}
-          className="rounded-t-ticket bg-coral px-6 pt-10 pb-9 notch-x [--notch-at:100%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-14 min-[760px]:pb-12"
+          className={`rounded-t-ticket px-6 pt-10 pb-9 transition-colors duration-200 notch-x [--notch-at:100%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-14 min-[760px]:pb-12 ${
+            spyStock ? 'bg-magenta' : 'bg-coral'
+          }`}
         >
-          <h2 id={headId} className={`text-headline font-stretch-[66%] text-balance ${verdictClass}`}>
-            {verdict.headline}
-          </h2>
-          <p className={`mt-3 max-w-[48ch] text-body-lg text-pretty ${verdictClass}`}>{verdict.line}</p>
+          {/* While the votes print, the count fills the space the verdict will take, so
+              nothing moves when it lands. */}
+          <div className="grid">
+            {counting && (
+              <div aria-hidden="true" className="col-start-1 row-start-1">
+                <p className="text-label uppercase text-ink-on-stock">Counting the votes…</p>
+                <p className="mt-3 text-title font-stretch-[66%] text-balance">
+                  {leaderLine(votes.slice(0, printed), nameOf)}
+                </p>
+              </div>
+            )}
+            <div className={`col-start-1 row-start-1 ${verdictClass}`}>
+              {/* The side is stamped in ink on the paper; on the last round it follows
+                  "Last round". */}
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-label uppercase text-ink-on-stock">
+                {/* The space keeps the two apart for screen readers; flex layout ignores it. */}
+                {gameOver && (
+                  <>
+                    <span>Last round</span>{' '}
+                  </>
+                )}
+                <span className={`inline-block rounded-control border-3 border-ink px-2 py-0.5 text-ink ${stampClass}`}>
+                  {sideOf(results)}
+                </span>
+              </p>
+              <h2 id={headId} className="mt-3 text-headline font-stretch-[66%] text-balance break-words">
+                {gameResult ?? verdict.headline}
+              </h2>
+              {gameResult && (
+                <p className="mt-5 text-title font-stretch-[66%] text-balance">{verdict.headline}</p>
+              )}
+              <p className="mt-3 max-w-[48ch] text-body-lg text-pretty">{verdict.line}</p>
+            </div>
+          </div>
           <dl className={`mt-8 grid grid-cols-2 gap-x-7 gap-y-5 min-[760px]:grid-cols-3 ${verdictClass}`}>
             <Field label="The Spy">{meIsSpy ? 'You' : (results.spy_username ?? 'Left the game')}</Field>
             <Field label="The location">{results.location}</Field>
@@ -185,20 +279,18 @@ function VerdictTicket({ game, results }) {
               </Field>
             )}
           </dl>
-          <div className={verdictClass}>
-            <NextStep game={game} host={host} gameOver={gameOver} tooFew={tooFew} />
-          </div>
         </section>
+
+        {/* The tear line runs along the seam, between the notches. It sits outside both
+            halves because their notch masks would clip it. */}
+        <div aria-hidden="true" className="relative z-10 h-0">
+          <span className="perforation-x holes-counter absolute inset-x-[30px] top-0 h-3.5 -translate-y-1/2 [--hole-radius:4.5px] [--hole-pitch:22px]" />
+        </div>
 
         <section
           aria-labelledby={voteId}
-          className="relative rounded-b-ticket bg-yellow px-6 pt-9 pb-5 notch-x [--notch-at:0%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-11 min-[760px]:pb-7"
+          className="rounded-b-ticket bg-yellow px-6 pt-9 pb-5 notch-x [--notch-at:0%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-11 min-[760px]:pb-7"
         >
-          {/* The tear line between the body and the stub. */}
-          <span
-            aria-hidden="true"
-            className="perforation-x holes-counter absolute inset-x-[30px] top-1 h-3.5 [--hole-radius:4.5px] [--hole-pitch:22px]"
-          />
           {votes.length > 0 ? (
             <div className="grid gap-6 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] min-[760px]:gap-12">
               <div>
@@ -213,19 +305,27 @@ function VerdictTicket({ game, results }) {
                   ))}
                 </ol>
               </div>
-              <div className={verdictClass}>
+              <div>
                 <p className="text-label uppercase text-ink-on-stock">Totals</p>
-                <ul className="mt-3">
-                  {tally.totals.map((total) => (
-                    <li
-                      key={total.id}
-                      className="flex items-baseline justify-between gap-4 border-t-3 border-dotted border-ink py-1.5 text-body-lg"
-                    >
-                      <span className="min-w-0 truncate">{capitalised(nameOf(total.id))}</span>
-                      <span className="text-value font-stretch-[75%] tabular-nums">{total.count}</span>
-                    </li>
-                  ))}
-                </ul>
+                {/* The full list, unseen, holds the space, and the live count sits on top of
+                    it, so the stub doesn't grow as the votes come in. */}
+                <div className="mt-3 grid">
+                  <ul aria-hidden="true" className="invisible col-start-1 row-start-1">
+                    {tally.totals.map((total) => (
+                      <TotalRow key={total.id} name={capitalised(nameOf(total.id))} count={total.count} />
+                    ))}
+                  </ul>
+                  <ul className="col-start-1 row-start-1">
+                    {liveTally.totals.map((total) => (
+                      <TotalRow
+                        key={total.id}
+                        name={capitalised(nameOf(total.id))}
+                        count={total.count}
+                        className={printClass(true)}
+                      />
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           ) : (
@@ -236,16 +336,18 @@ function VerdictTicket({ game, results }) {
               <p className={`mt-2 text-body-lg ${verdictClass}`}>{noVote}</p>
             </>
           )}
-          <div className="mt-6 flex items-baseline justify-between gap-4 text-ink-on-stock">
-            <span className="min-w-0 truncate text-small font-bold">{me?.username}</span>
-            {serial && <span className="shrink-0 text-serial font-stretch-[70%] tabular-nums">No {serial}</span>}
+          <div className={verdictClass}>
+            <NextStep game={game} host={host} gameOver={gameOver} tooFew={tooFew} />
           </div>
+          {/* The room and round are in the room bar above, so the foot carries only whose
+              ticket this is. */}
+          <p className="mt-6 truncate text-small font-bold text-ink-on-stock">{me?.username}</p>
         </section>
       </div>
 
       {/* Screen readers hear the verdict once, after the votes. */}
       <p role="status" className="sr-only">
-        {verdictPrinted ? `${verdict.headline} ${verdict.line}` : ''}
+        {verdictPrinted ? [`${side}.`, gameResult, verdict.headline, verdict.line].filter(Boolean).join(' ') : ''}
       </p>
 
       <Standings players={players} meId={meId} gameOver={gameOver} className={verdictClass} />
@@ -279,14 +381,12 @@ function Standings({ players, meId, gameOver, className }) {
                 player.is_away ? 'bg-row-away text-quiet' : 'bg-row text-on-counter'
               }`}
             >
-              <span className="w-6 shrink-0 text-serial font-stretch-[70%] tabular-nums text-quiet">{rank}</span>
+              <span className="w-6 shrink-0 font-mono text-data text-quiet">{rank}</span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-body-lg">{player.username}</p>
                 {tags && <p className="text-small text-quiet">{tags}</p>}
               </div>
-              <span className="shrink-0 text-serial font-stretch-[70%] tabular-nums text-quiet">
-                {points(player.score)}
-              </span>
+              <span className="shrink-0 font-mono text-data text-quiet">{points(player.score)}</span>
             </li>
           );
         })}

@@ -8,6 +8,13 @@ const OUTCOMES = [
   { when: 'The Spy leaves the game mid-round', points: 'Nobody scores', winner: 'Players win' },
 ];
 
+// The winner is stamped in the result's colours: coral paper when the players take the
+// round, magenta (the Spy's stock) when the Spy does. Ink on both.
+const STAMP = {
+  'Players win': 'bg-coral',
+  'Spy wins': 'bg-magenta',
+};
+
 /**
  * Who wins a round, set as a board: one row per outcome, with what happened, who scores
  * and who wins. On the homepage and the rules page.
@@ -22,7 +29,11 @@ export function OutcomeBoard({ className = '' }) {
         >
           <span className="text-body-lg">{outcome.when}</span>
           <span className="text-body text-quiet">{outcome.points}</span>
-          <span className="text-label uppercase min-[760px]:text-right">{outcome.winner}</span>
+          <span className="min-[760px]:text-right">
+            <span className={`inline-block rounded-control px-2 py-1 text-label text-ink uppercase ${STAMP[outcome.winner]}`}>
+              {outcome.winner}
+            </span>
+          </span>
         </li>
       ))}
     </ul>

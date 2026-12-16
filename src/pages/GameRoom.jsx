@@ -9,6 +9,7 @@ import { Playing } from '../components/room/Playing';
 import { Voting } from '../components/room/Voting';
 import { Results } from '../components/room/Results';
 import { LeaveConfirm } from '../components/room/LeaveConfirm';
+import { CodeStub } from '../components/CodeStub';
 
 // Classes the room puts on <html> and <body> while it's open: the counter runs edge to
 // edge under the notch and the home indicator, and a pull past the top doesn't reload
@@ -71,16 +72,17 @@ export default function GameRoom() {
           stub stays put and only what it holds changes. */}
       <main className="flex flex-grow flex-col">
         {closed && (
-          <div className="mx-auto max-w-[420px] px-6 pt-6 pb-20 text-center font-archivo min-[760px]:pt-10">
-            <h2 className="text-title font-stretch-[66%] text-balance">
-              This room doesn’t exist or has closed
-            </h2>
+          // The 404 page's lone stub: a mistyped code is the likelier cause, so the page
+          // asks for the code first and explains closing after.
+          <div className="mx-auto w-full max-w-[440px] px-5 pt-6 pb-20 font-archivo min-[760px]:pt-10">
+            <h1 className="text-headline font-stretch-[66%] text-balance">Check the code</h1>
             {/* The closing rules: leave_room deletes a room when its last player leaves, and
                 the hourly cleanup (0004) one that has been idle for 1 to 4 hours. */}
-            <p className="mt-3 text-body text-quiet">
-              A room closes when its last player leaves, or after an hour or more with nothing happening. Check
-              the code with your host, or create a new room.
+            <p className="mt-4 text-body-lg font-medium text-pretty text-quiet">
+              There’s no room {code?.toUpperCase()} right now. Rooms close when their last player leaves, or
+              after an hour or more with nothing happening.
             </p>
+            <CodeStub idPrefix="closed-code" className="mt-8" />
             {/* The counter carries outline buttons only; filled ones sit on paper. */}
             <Link
               to="/play"

@@ -129,8 +129,8 @@ These apply at all times. Do not violate them for any reason.
 - **Never use inline styles** — Tailwind utility classes only. Patterns a class can't express (perforations, notches, the cover's hatching) are defined once with `@utility` in `src/index.css`.
 - **Never use pill buttons or soft rounded cards** — corners come from the shape tokens: 4px (`rounded-control`) on buttons, inputs, rows, tiles and fields; 10px (`rounded-ticket`) on a whole ticket, stub or sheet. `rounded-full` is for true circles only (notches).
 - **Never bounce** — no springs on UI. Motion uses the motion tokens: `ease-out` for presses, the peek and windows; `ease-drawer` for sheets. No entrance animation on pages or primary actions, nothing animates on a keyboard action, and every motion has a reduced-motion version.
-- **Never use Tailwind's default colour palette or raw hex in components** — use the ticket colour tokens in the table below (`bg-counter`, `bg-coral`, `text-vote-print` …). Counter colours switch between night and day; paper colours never do. Each colour has one job: in the game room, yellow is the vote and coral is you and your secret.
-- **Never load a second typeface** — Archivo (Google Fonts, variable width and weight) is the only family. Its width axis does display (66–75%) and body (100%).
+- **Never use Tailwind's default colour palette or raw hex in components** — use the ticket colour tokens in the table below (`bg-counter`, `bg-coral`, `text-vote-print` …). Counter colours switch between night and day; paper colours never do. Each colour has one job: in the game room, yellow is the vote and coral is you and your secret. After a round, magenta (`bg-magenta`) is the Spy's side, on the verdict and the win table only; nothing is magenta during a round.
+- **Never load a typeface beyond the two** — Archivo (Google Fonts, variable width and weight) sets every word; its width axis does display (66–75%) and body (100%). IBM Plex Mono (500 and 700) sets data only: codes, the timer, totals, points, ranks and stamps (`font-mono`). Never set words in Plex Mono. The data face was added on 2026-12-15 for the 5.2 re-audit.
 - **Never show a secret uncovered** — the location and the Spy role stay covered until the player presses and holds.
 - **Never install a new dependency** without being explicitly asked.
 
@@ -200,9 +200,10 @@ Tailwind's default palette is cleared (`--color-*: initial`), keeping only `whit
 | `{colors.coral}` | `#ff6b4a` | `bg-coral` | You and your secret; the homepage ticket |
 | `{colors.coral-hatch}` | `#e5543a` | (inside the cover utility) | The cover's hatching only |
 | `{colors.yellow}` | `#ffc83d` | `bg-yellow` | The vote; the homepage stub; text selection |
-| `{colors.ink}` | `#17204a` | `text-ink` / `bg-ink` / `border-ink` | Printed on coral, yellow or white; the secret's field |
+| `{colors.magenta}` | `#f96bee` | `bg-magenta` | The Spy's side after a round: the verdict ticket when the Spy wins, the "Spy wins" stamp. Never during a round |
+| `{colors.ink}` | `#17204a` | `text-ink` / `bg-ink` / `border-ink` | Printed on coral, yellow, magenta or white; the secret's field |
 | `{colors.ink-hover}` | `#26306a` | `hover:bg-ink-hover` | Ink button under a fine pointer |
-| `{colors.ink-on-stock}` | `#3a1f2a` | `text-ink-on-stock` | Secondary text on coral or yellow |
+| `{colors.ink-on-stock}` | `#3a1f2a` | `text-ink-on-stock` | Secondary text on coral, yellow or magenta |
 | `{colors.quiet-on-ink}` | `#a9b1e0` | `text-quiet-on-ink` | Hint line inside the navy secret field |
 | `{colors.white}` | `#ffffff` | `bg-white` / `text-white` | Text-input fill; the secret on the navy field |
 | `{colors.placeholder}` | `#5b6488` | `placeholder:text-placeholder` | Placeholder inside a white input |
@@ -224,7 +225,7 @@ Tailwind's default palette is cleared (`--color-*: initial`), keeping only `whit
 | — | `#ffc83d` | `#17204a` | `outline-focus` | Focus ring on the counter (always ink on paper) |
 | — | `transparent` | `#17204a` | `border-input-edge` | A text input's border on the counter |
 | `{colors.disabled-fill}` / `-day` | `#222c5e` | `#c9d0ec` | `disabled:bg-disabled` | Disabled button fill |
-| `{colors.disabled-text}` / `-day` | `#6871a3` | `#6f78a6` | `disabled:text-disabled` | Disabled button label |
+| `{colors.disabled-text}` / `-day` | `#7a83b8` | `#5f6896` | `disabled:text-disabled` | Disabled button label (3.6:1 / 3.5:1 on the fill) |
 
 ### Shape
 | Token | Value | Tailwind | Use |
@@ -267,13 +268,14 @@ Every motion here comes with its reduced-motion version.
 | press | scale 0.97 in 140ms `ease-out`; colours in 150ms `ease` | `press` | Anything you press. A keyboard press doesn't move it; reduced motion keeps only the colour change |
 | window opening | 200ms `ease-out`, from 0.97 and transparent | `animate-window-in motion-reduce:animate-fade-in` | Dialogs on wide screens |
 | sheet rising | 320ms `ease-drawer`, from below the screen | `animate-sheet-in motion-reduce:animate-fade-in` | Sheets on phones |
+| the stamp | 180ms `ease-out` from scale 1.18 and transparent, 120ms after the verdict prints; no rotation | `animate-stamp-in motion-reduce:animate-none` | The verdict's side on the result ticket, once per result. Nowhere else |
 | colour change | `ease`, 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
 
 All motion is CSS: framer-motion was uninstalled after Task 4.4, and a motion library would be a
 new dependency.
 Under `prefers-reduced-motion`, movement becomes a short fade (`motion-reduce:`) or nothing.
 
-### Typography (Archivo)
+### Typography (Archivo, and IBM Plex Mono for data)
 Each is a `--text-<token>` in `@theme` with line height, tracking and weight built in. The
 family is `font-archivo`, set on the body, so every page is in Archivo (the `font-archivo` some
 screens still set on their root is now redundant but harmless). Width isn't part of a text
@@ -286,19 +288,27 @@ token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 | `{typography.title}` | 36px (30–36) | 850 | 66% | `text-title font-stretch-[66%]` |
 | `{typography.value}` | 26px | 800 | 75% | `text-value font-stretch-[75%]` |
 | `{typography.body-lg}` | 18px | 650 (800 on buttons) | 100% | `text-body-lg` |
-| `{typography.body}` | 15px | 500 | 100% | `text-body` |
+| `{typography.body}` | 16px | 500 | 100% | `text-body` |
 | `{typography.small}` | 13px | 600 | 100% | `text-small` |
 | `{typography.label}` | 12px, 0.14em, uppercase | 700 | 100% | `text-label uppercase` |
-| `{typography.serial}` | 13px, 0.08em | 700 | 70% | `text-serial font-stretch-[70%] tabular-nums` |
+| `{typography.data}` | 13px | 500 | IBM Plex Mono | `font-mono text-data` |
 
-Archivo loads from Google Fonts in `index.html` (`wdth,wght@62..100,400..900`). It is the only
-face loaded: Inter went in Task 4.4, with the last old screen.
+Bigger data takes a display token in Plex Mono 700: the timer and the lobby's code
+`font-mono text-headline font-bold`, code boxes `font-mono text-title font-bold`, vote totals
+`font-mono text-value font-bold`. `text-serial` is gone, with the serial numbers.
+
+Archivo and IBM Plex Mono load from Google Fonts in `index.html` (Archivo
+`wdth,wght@62..100,400..900`, Plex Mono `wght@500;700`). They are the only faces: Inter went
+in Task 4.4, and Plex Mono came in as the data face on 2026-12-15.
 
 While Archivo loads, `--font-archivo` uses stand-ins: the `@font-face` rules at the top of
 `src/index.css` turn Arial (or Roboto on Android), already on the device, into faces as wide as
 Archivo at each width and weight in use, so nothing moves when it arrives (Task 4.7). They
-download nothing, so they aren't a second typeface. A new width or weight takes the nearest
-rule's scale, which may not match: measure it and add a rule.
+download nothing, so they aren't another typeface. A new width or weight takes the nearest
+rule's scale, which may not match: measure it and add a rule. Plex Mono's stand-in,
+`IBM Plex Mono Fallback`, is Courier New (Menlo, Droid Sans Mono or Liberation Mono where
+that's missing), which already has Plex Mono's advance width; it only takes Plex Mono's ascent
+and descent, so lines keep their height.
 
 ---
 
@@ -354,7 +364,22 @@ the skills, and they ship with the game.
 ## Status & Tasks
 
 `GEMINI.md` → **Current Status** is the canonical, session-updated checklist; keep the two
-in sync. Snapshot as of 2026-12-13:
+in sync. Snapshot as of 2026-12-15.
+
+**Pick up here.** The plan's **Where we are** section
+(`docs/superpowers/plans/2026-12-13-design-audit-redesign.md`) is the handoff. It says what's
+done and what's left, the order of the next steps, how to run the site, the room harness and
+the checks, what's owed on real devices, and what the 2026-12-15 repo review found (F1–F14).
+In short:
+- Phases 1–4 and Task 5.1 are done. 5.2's re-audit came in on 2026-12-14 (design 4 → 6), and
+  its fixes were built on 2026-12-15. They are **uncommitted** on `redesign`: commit them
+  first. What's left of 5.2 is the motion and break-ui reviews (F12) and the location stamps
+  (Later, with D5). Then 5.4 real devices and 5.3.
+- `redesign` (`6b5756b` plus the uncommitted 5.2 fixes) has never been pushed.
+- Phase 1 is merged into `dev` but was never released; it ships with the redesign.
+- The release number is D10: `npm version minor` would make 1.3.0, and the docs say v1.4.0.
+- The check scripts and room harness live outside the repo, in a Downloads folder whose path
+  is in Claude's memory.
 
 **Live:** https://placeless.vercel.app, on v1.2.1 (`main` @ `5aa4518`, deployed 2026-12-13).
 Vercel deploys every push to `main`; see **Releases & version numbers** above. The marketing
@@ -364,8 +389,9 @@ site, entry flow, How to Play and the full game room are all live.
 were applied on 2026-09-16, 2026-12-12 (`0006`, `0007`) and 2026-12-13; the live game runs on
 the schema and RPCs that `0001`–`0004` create. A second project, `placeless-dev`, was built
 from `0001`–`0008` on 2026-12-13 for local testing, and `0009` (secret votes) ran there the
-same day; the maintainer's local `.env` points at it. The `redesign` client needs `0009`, so
-it must run on production before that client ships.
+same day; the maintainer's local `.env` points at it. The `redesign` client needs `0009`, and
+the v1.2.1 client stops updating live once `0009` runs, so the two must reach production
+together (the plan's Task 5.6 gives the order).
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live
@@ -395,8 +421,13 @@ with a 180px home-screen icon and a `favicon.ico`; the wordmark stays live text.
 begun: 5.1 (2026-12-14) found one AA failure, the cover's small hint over the hatching, now
 on plain coral. It also put the homepage forms on one row from 600px, gave four small links
 taller tap areas, and set the phone's status-bar colour per theme. Every page and room state
-now passes in both themes, and a whole game can be played with the keyboard alone. Plan:
-`docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
+now passes in both themes, and a whole game can be played with the keyboard alone. 5.2's
+re-audit (2026-12-14, the "Placeless redesign audit" Claude Doc) scored the design 6 and the
+product 8; its fixes (2026-12-15) give the guess one neutral "Locked in" for every role, colour
+the verdict by side (magenta for the Spy, after a round only), lead the last round with the
+game's winner, add IBM Plex Mono for data, keep Join a room in the phone header with one name
+field on the homepage, put live room details on the invite, and drop the tilt and the serials.
+Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 
 **Still open:**
 
@@ -407,9 +438,20 @@ now passes in both themes, and a whole game can be played with the keyboard alon
 2. **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out),
    a player who backgrounds the app mid-round, and a refresh mid-game. Live games on
    2026-12-13 already confirmed the round start and the host handover.
+3. **Finish the redesign (Phase 5):** commit the 5.2 fixes, then 5.2's remaining reviews,
+   5.3 regenerate DESIGN.md, 5.4 real devices (which includes item 2), 5.5 status docs, and
+   5.6 the release with `0009`
+   (which includes item 1). The order and the steps are in the plan's Where we are.
+   Phase 1, the game-night fixes, was merged into `dev` (PR #32) but never released; it
+   ships with this release.
 
 **Backlog (optional):**
 
 - Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
 - Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
-  enforces: away players, host handover, the Spy leaving and the next-round minimum.
+  enforces: away players, host handover, the Spy leaving, the next-round minimum and secret
+  votes.
+- `uipro-cli` is tooling but sits in `dependencies`, so Vercel installs it on every build.
+  Moving or removing it is a dependency change, so ask first.
+- Committed `.pyc` files under `.gemini/skills/ui-ux-pro-max/scripts/__pycache__/`; add
+  `__pycache__/` to `.gitignore`.

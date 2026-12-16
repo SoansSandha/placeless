@@ -6,6 +6,9 @@ import { useState, useEffect, useCallback } from 'react';
 // follows it if it changes. Only a pick is saved (D8).
 const STORAGE_KEY = 'placeless_theme';
 const DEVICE_DARK = '(prefers-color-scheme: dark)';
+// A page can show two switches at once (the header's and, on a phone, the footer's), so
+// a pick is announced to every copy of the hook.
+const PICK_EVENT = 'placeless:theme-pick';
 
 function readPick() {
   try {
@@ -29,6 +32,12 @@ export function useTheme() {
   }, []);
 
   useEffect(() => {
+    const onPick = (event) => setPick(event.detail);
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     // The phone's status bar matches the counter, read from the page so it can't drift
     // from the colour tokens.
@@ -38,6 +47,7 @@ export function useTheme() {
 
   const chooseTheme = useCallback((next) => {
     setPick(next);
+    window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: next }));
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

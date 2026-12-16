@@ -105,7 +105,7 @@ export function CodeInput({ ref, idPrefix, value, onChange, invalid = false, des
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint={index === CODE_LENGTH - 1 ? 'go' : 'next'}
-            className="h-[66px] w-full min-w-0 rounded-control border-3 border-ink bg-white p-0 text-center text-[30px] leading-none font-[850] font-stretch-[75%] text-ink uppercase caret-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
+            className="h-[66px] w-full min-w-0 rounded-control border-3 border-ink bg-white p-0 text-center font-mono text-title leading-none font-bold text-ink uppercase caret-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink"
           />
         ))}
       </div>

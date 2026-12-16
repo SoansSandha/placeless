@@ -88,15 +88,15 @@ function HostClose({ onClose }) {
   );
 }
 
-// Your stub in a vote: yellow while you pick and confirm, coral once your vote is in.
-// The Spy's stub is the same, word for word.
+// Your stub in a vote stays yellow, the vote's colour, from the pick to the vote you
+// sent. The Spy's stub is the same, word for word.
 function VoteStub({ me, picked, votedName, onCancel, onConfirm, confirmRef, votedRef }) {
   const labelId = useId();
   const hintId = useId();
 
   if (votedName) {
     return (
-      <Stub labelledBy={labelId} name={me?.username} playerId={me?.id}>
+      <Stub tone="yellow" labelledBy={labelId} name={me?.username}>
         {/* Focus lands here once the vote is sent, so a screen reader hears who it was for. */}
         <div ref={votedRef} tabIndex={-1} className="outline-none">
           <p id={labelId} className="text-label uppercase text-ink-on-stock">
@@ -113,7 +113,7 @@ function VoteStub({ me, picked, votedName, onCancel, onConfirm, confirmRef, vote
 
   const armed = Boolean(picked);
   return (
-    <Stub tone="yellow" labelledBy={labelId} name={me?.username} playerId={me?.id}>
+    <Stub tone="yellow" labelledBy={labelId} name={me?.username}>
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Your vote
       </p>
@@ -138,23 +138,20 @@ function VoteStub({ me, picked, votedName, onCancel, onConfirm, confirmRef, vote
             Not yet
           </button>
         )}
-        {/* aria-disabled, not disabled: focus can rest here and hear what to do first. */}
+        {/* aria-disabled, not disabled: focus can rest here and hear what to do first.
+            The question above names the pick, so the button just says Vote: it fits beside
+            Not yet whatever the name, as "Lock it in" does for a guess. Screen readers still
+            hear who. */}
         <button
           ref={confirmRef}
           type="button"
           aria-disabled={!armed}
+          aria-label={armed ? `Vote for ${picked.username}` : undefined}
           aria-describedby={hintId}
           onClick={armed ? onConfirm : undefined}
-          className={`${STUB_BUTTON} flex min-w-0 items-center justify-center ${armed ? INK : `col-span-2 ${DISABLED}`}`}
+          className={`${STUB_BUTTON} ${armed ? INK : `col-span-2 ${DISABLED}`}`}
         >
-          {armed ? (
-            <>
-              <span className="shrink-0 whitespace-pre">Vote for </span>
-              <span className="truncate">{picked.username}</span>
-            </>
-          ) : (
-            'Vote'
-          )}
+          Vote
         </button>
       </div>
     </Stub>
@@ -215,7 +212,7 @@ export function Voting({ game }) {
           ink on a yellow label by day. */}
       <p
         aria-live="polite"
-        className="-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-body font-semibold text-vote-print dark:ml-0 dark:bg-transparent dark:p-0 min-[760px]:text-[18px]"
+        className="-ml-2 inline-block rounded-control bg-yellow px-2 py-[3px] text-body font-semibold text-vote-print dark:ml-0 dark:bg-transparent dark:p-0 min-[760px]:text-body-lg"
       >
         {votesCast} of {expected} {votesCast === 1 ? 'has' : 'have'} voted
       </p>

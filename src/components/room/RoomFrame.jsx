@@ -10,8 +10,8 @@ const THREE_COLUMNS = `min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_290
 
 /**
  * The frame every phase of the game room shares (DESIGN.md → Layout): the room's head,
- * any notices, the status line, the players, what you can do, and your stub. Only what
- * the stub holds changes from phase to phase.
+ * an error if an action failed, the status line, the players, what you can do, and your
+ * stub. Only what the stub holds changes from phase to phase.
  *
  * Phone (< 760px): one column, max 480px, in the order things happen. The actions and
  * your stub are docked together at the bottom of the screen; the players scroll under
@@ -27,7 +27,7 @@ const THREE_COLUMNS = `min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_290
  * rows), where in the middle, and you on the right. Below 1024px it isn't shown. It
  * comes last in the page, so the keyboard reaches your stub before the 33 places.
  */
-export function RoomFrame({ game, notice, status, actions, stub, beside, children }) {
+export function RoomFrame({ game, status, actions, stub, beside, children }) {
   const docked = Boolean(actions || stub);
   let layout = 'pb-20';
   if (stub) layout = `${WIDE} ${beside ? THREE_COLUMNS : TWO_COLUMNS}`;
@@ -49,13 +49,6 @@ export function RoomFrame({ game, notice, status, actions, stub, beside, childre
             {game.actionError}
           </p>
         )}
-        {/* Always on the page, so a screen reader hears it when words arrive. */}
-        <p
-          role="status"
-          className="mx-5 mb-3 rounded-control bg-row px-4 py-3 text-body text-on-counter empty:m-0 empty:p-0 min-[760px]:mx-0 min-[760px]:mt-5 min-[760px]:mb-0 min-[760px]:empty:m-0"
-        >
-          {notice}
-        </p>
       </div>
 
       {status && (

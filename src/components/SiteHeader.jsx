@@ -5,9 +5,10 @@ const LINK =
   'inline-flex min-h-12 items-center whitespace-nowrap rounded-control underline-offset-[5px] hover:underline aria-[current=page]:underline focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus';
 
 /**
- * The top of the marketing and reading pages: the wordmark, then the links and the
- * theme switch, inline at every width. It sits on the counter and scrolls away with the
- * page: no bar, no blur, no menu button.
+ * The top of the marketing and reading pages: the ticket mark and the wordmark, then the
+ * links, inline at every width, and from 600px the theme switch (below that it is in the
+ * footer, so both links fit). It sits on the counter and scrolls away with the page: no
+ * bar, no blur, no menu button.
  */
 export function SiteHeader() {
   // Where the entry ticket is already on the page (Home, Play, Join), the join form is
@@ -25,8 +26,10 @@ export function SiteHeader() {
     <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-6 font-archivo text-on-counter min-[360px]:gap-4 min-[360px]:px-[clamp(20px,4.5vw,64px)]">
       <Link
         to="/"
-        className="shrink-0 rounded-control text-[22px] leading-none font-extrabold font-stretch-[75%] tracking-[0.01em] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[360px]:text-[26px]"
+        className="flex shrink-0 items-center gap-2 rounded-control text-[22px] leading-none font-extrabold font-stretch-[75%] tracking-[0.01em] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[360px]:text-[26px]"
       >
+        {/* The homepage ticket in small, the same drawing as the favicon. */}
+        <img src="/logo.svg" alt="" width="26" height="26" className="size-[26px] max-[375px]:hidden" />
         Placeless
       </Link>
       <nav
@@ -36,11 +39,12 @@ export function SiteHeader() {
         <NavLink to="/play/how-to-play" end className={LINK}>
           How to play
         </NavLink>
-        {/* On a phone, Join is a scroll away on the homepage, so the link makes room. */}
-        <NavLink to="/play/join" end onClick={goToJoin} className={`${LINK} max-[600px]:hidden`}>
+        {/* Kept at every width: on a phone the join form is the ticket's second half, a
+            scroll away, and this jumps straight to its code boxes. */}
+        <NavLink to="/play/join" end onClick={goToJoin} className={LINK}>
           Join a room
         </NavLink>
-        <ThemeSwitch />
+        <ThemeSwitch className="max-[600px]:hidden" />
       </nav>
     </header>
   );

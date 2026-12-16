@@ -9,15 +9,16 @@ const CHOICES = [
  * The theme switch: two printed choices in one frame, the current one filled in the
  * counter's text colour. A ring around the frame shows keyboard focus, and the focused
  * word is underlined, since a ring around one half would cut into the other.
+ * `className` places it: the header shows it from 600px, the footer below that.
  */
-export function ThemeSwitch() {
+export function ThemeSwitch({ className = '' }) {
   const { theme, chooseTheme } = useTheme();
 
   return (
     <div
       role="group"
       aria-label="Theme"
-      className="flex shrink-0 rounded-control border-3 border-outline-quiet has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-focus"
+      className={`flex shrink-0 rounded-control border-3 border-outline-quiet has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-focus ${className}`}
     >
       {CHOICES.map(({ value, label }) => {
         const chosen = theme === value;
