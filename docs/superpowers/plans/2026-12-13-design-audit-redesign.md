@@ -1,7 +1,7 @@
 # Design Audit Redesign Plan
 
 **Status (2026-12-15):** Phases 1–4 and Task 5.1 are done. 5.2's re-audit is in and its fixes
-are built but **not committed**; the rest of 5.2 and 5.3–5.6 are left. In a new
+are built and committed (`56ddf74`); the rest of 5.2 and 5.3–5.6 are left. In a new
 session, start with **Where we are**, just below: it says what's done, what's left, in what
 order, and how to run the checks. Phase 1 is merged into `dev` but was never released on its
 own, so it ships with the redesign (D9). Migration `0009` must reach production together with
@@ -35,11 +35,9 @@ scores the product 7/10 and the design 4/10. The design scores are low for three
 Read this first in a new session. The phase tables further down hold each task's details.
 
 - **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch at
-  `6b5756b` (Task 5.1), plus the 5.2 fixes in the working tree, **not yet committed**
-  (2026-12-15: 31 files in `src`, two new components, one new hook, `public/og.png`, and
-  `src/components/room/serial.js` deleted). `6b5756b` is 21 commits ahead of `origin/dev`
-  and 0 behind, so it merges into `dev` as a fast-forward. **`redesign` has never been
-  pushed: this machine holds the only copy.** Lint and build are clean with the 5.2 fixes.
+  `56ddf74` (Task 5.2's fixes, 2026-12-15). That's 22 commits ahead of `origin/dev` and 0
+  behind, so it merges into `dev` as a fast-forward. **`redesign` has never been pushed:
+  this machine holds the only copy.** Lint and build are clean at `56ddf74`.
 - **Production.** https://placeless.vercel.app runs v1.2.1 (`main` @ `5aa4518`). `origin/dev`
   adds Phase 1 (`2b30149`, PR #32) on top of it, unreleased. The local `main` is 30 commits
   behind `origin/main`: pull before releasing.
@@ -54,11 +52,11 @@ Read this first in a new session. The phase tables further down hold each task's
 | 2 Direction and design system | 2.1–2.7 | Nothing |
 | 3 Game room | 3.1–3.8 | The checks on real phones (5.4). The Verify step's motion review, second `/break-ui` and per-screen critique weren't recorded as run, so 5.2 does them (F12). |
 | 4 Site pages | 4.1–4.8 | The checks on real phones (5.4) |
-| 5 Polish and release | 5.1; 5.2's fixes (uncommitted) | Commit the 5.2 fixes; 5.2's reviews (F12) and F13's second half; 5.3–5.6 |
+| 5 Polish and release | 5.1; 5.2's fixes (`56ddf74`) | 5.2's reviews (F12) and F13's second half; 5.3–5.6 |
 
 ### Next steps, in order
 
-1. **Commit the 5.2 fixes, then push `redesign`**, at the maintainer's yes (F1). Pushing
+1. **Push `redesign`**, at the maintainer's yes (F1). Pushing
    deploys nothing to players, but Vercel builds a preview whose room fails (F5).
 2. **Finish 5.2.** The re-audit is in and its fixes are built (see the 5.2 row and "The 5.2
    re-audit" below). Left: the impeccable-motion-reviewer agent, `/review-animations` and
@@ -473,7 +471,7 @@ in the 5.4 list.
 | # | Task | Skill | Done when |
 |---|---|---|---|
 | 5.1 | [Design] Run the final accessibility and quality pass | `/impeccable polish`, `/impeccable audit` | **Done 2026-12-14.** **Scanned:** the six site pages (home, Play, Join, the invite ticket, the rules, the 404) and 16 room states, in night and day, at 375 and 1280px: 88 scans in headless Chrome. The room states were the lobby as host and guest; the round as a player and as the Spy, with vote requests, an error, the Locations sheet, the guess and the Leave dialog; the vote before and after voting; and five results. Each scan checked: text contrast against what's painted behind (including the hatching's darker lines and faded ancestors), input edges, focus rings, targets under 24px, accessible names (from Chrome's accessibility tree), headings, `<main>`, sideways scrolling at 320px, and a Tab walk. **Found and fixed:** (1) The cover's hint "Let go and it covers again" was 4.0:1 over the hatching's darker lines, where small text needs 4.5:1. The cover's words now sit on a patch of plain coral (5.3:1), and the hatching is as strong as before. (2) Between 600 and 979px the create form stacked and stretched the name field across the ticket (740px at 960). From 600px it's one row, as on the ticket lying down, and every form on a ticket is at most 560px wide (`EntryTicket`, `InviteTicket`). (3) Four standalone links were 17–23px tall and passed AA only by spacing: "Back to home", "Create a new room instead", "Read the full rules" and "Source on GitHub". A `::after` gives each a 33–39px tap area without moving anything. (4) `theme-color`, left over from 4.3: the phone's status bar takes the counter's colour. The no-flash script sets it, and `useTheme` keeps it in step, reading the colour from the page so it can't drift from the tokens (7 checks). (5) Three paragraphs that ended on a lone word take `text-pretty`. **After:** none of the 88 scans finds a failure. Every Tab stop shows a ring of at least 3:1, no control lacks a name, and nothing scrolls sideways at 320px. The wide homepage is pixel-identical to before. **Keyboard-only play** (new, 61 checks): a whole game with Tab, Enter, Space, Escape and typing only: create and join, the theme switch, the lobby settings, Start, Make host, holding Space to read the secret, asking for a vote and taking it back, the Spy's guess, the phone's Locations sheet, voting, closing the vote, Next round, New game and leaving. **Reduced motion**, measured on the real elements with full motion as the control: a press keeps its size, the sheet fades instead of rising, the cover fades in place instead of lifting, and the result prints at once. Keyboard actions never animate. **Detector:** Impeccable flagged the hatching (the design's signature), the Play page's display headline (the approved ticket) and Vercel's analytics script, which only Vercel serves. None changed. **Theming:** no raw hex, default palette or inline styles in `src`. **Regression:** every earlier suite still passes: the homepage's 40, the site's 58, the entry flow's 92, the rules page's 53, the Leave dialog's 23, and the room's 273 (stub 31, round 57, vote 45, lobby 49, result 39, wide 52). **Not done:** Impeccable's report upload, which would send the report to its service. Done when: WCAG AA on every pair; keyboard-only play works; reduced motion works |
-| 5.2 | [Design] Re-score against the audit | `/impeccable critique`, impeccable-finish-reviewer, impeccable-motion-reviewer, `/review-animations`, `/break-ui` | **Re-audit in (2026-12-14), fixes built (2026-12-15), not committed.** The maintainer ran a second audit against the production build (port 4173) and the room harness (port 5191): the "Placeless redesign audit" Claude Doc. Its scores and the 14 changes it asked for are under "The 5.2 re-audit" below, with what was done about each. Decisions D12–D15 were answered for it. **Checked:** lint and build clean; every suite passes after updating it for the intended changes (counts in Where we are); the split still holds (`index` 291 kB, `supabase` 196 kB, `GameRoom` 44 kB); the live invite was tried against `placeless-dev` with a throwaway room, which was then left. **Left:** the motion reviewer, `/review-animations` and `/break-ui` (F12); F13's bare board; the location stamps (Later). Done when: scores meet the targets below, and the build matches the approved comps. |
+| 5.2 | [Design] Re-score against the audit | `/impeccable critique`, impeccable-finish-reviewer, impeccable-motion-reviewer, `/review-animations`, `/break-ui` | **Re-audit in (2026-12-14), fixes built and committed (2026-12-15, `56ddf74`).** The maintainer ran a second audit against the production build (port 4173) and the room harness (port 5191): the "Placeless redesign audit" Claude Doc. Its scores and the 14 changes it asked for are under "The 5.2 re-audit" below, with what was done about each. Decisions D12–D15 were answered for it. **Checked:** lint and build clean; every suite passes after updating it for the intended changes (counts in Where we are); the split still holds (`index` 291 kB, `supabase` 196 kB, `GameRoom` 44 kB); the live invite was tried against `placeless-dev` with a throwaway room, which was then left. **Left:** the motion reviewer, `/review-animations` and `/break-ui` (F12); F13's bare board; the location stamps (Later). Done when: scores meet the targets below, and the build matches the approved comps. |
 | 5.3 | [Docs] Regenerate DESIGN.md from the shipped code | `/impeccable document`, impeccable-documenter, `/learn-taste` (confirm first) | After the 5.2 fixes. It rewrites DESIGN.md and `.impeccable/design.json`, so ask first. Then check that the CLAUDE.md and GEMINI.md token tables still match it. Done when: DESIGN.md describes what shipped. |
 | 5.4 | [Game] Test on real devices | — | By the maintainer, alongside 5.2, with `npm run dev -- --host` on `placeless-dev`. Done when: everything in "Owed on real devices" (Where we are) is checked, which includes the audit's untested list (reduced motion, screen reader, real touch, slow network, 15 players, a full multi-round game with the Spy guessing). |
 | 5.5 | [Docs] Bring the status docs up to date | — | GEMINI.md and CLAUDE.md status sections (and GEMINI.md's history lines and Tech Stack, F8); the requirements doc (D4, the destination wording, and the rules the live game enforces: away players, host handover, the Spy leaving, the next-round minimum, secret votes); `README.md` (F6); `docs/known-issues.md` (F7: `0009`, secret votes, a fresh review date); the bug-fix plan's status line (F9); this plan's Where we are. |
@@ -497,7 +495,7 @@ two small leaks broke the No Tell Rule on the guess path.
 | Motion | 2 | 6 | 7 |
 | Visual identity | 2 | 5 | 7 |
 
-What it asked for, in its order, and what was done on 2026-12-15 (uncommitted):
+What it asked for, in its order, and what was done on 2026-12-15 (`56ddf74`):
 
 | # | Change | Done |
 |---|---|---|
@@ -516,7 +514,7 @@ What it asked for, in its order, and what was done on 2026-12-15 (uncommitted):
 | 13 | Use the empty space in laptop room screens | Yes. Roomier lobby tiles with names at value size, the lobby code printed once (66px), the timer in Plex Mono. |
 | 14 | A touch of the ticket on the rules page and the closed room | Yes. Coral step numbers, full-colour text and a perforation on the rules page; the closed room reads "Check the code" and offers the yellow code stub. |
 
-**Follow-ups after the self-review (2026-12-15, also uncommitted).** The result ticket's line
+**Follow-ups after the self-review (2026-12-15, in the same commit).** The result ticket's line
 of holes ran 11px below the seam (on the homepage's step 4 too); it now runs along the seam,
 centred between the notches. The totals count up as the votes print, so the stub isn't half
 empty during the count. The side is an ink stamp, and it lands with the game's one stamp

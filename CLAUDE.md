@@ -372,10 +372,9 @@ done and what's left, the order of the next steps, how to run the site, the room
 the checks, what's owed on real devices, and what the 2026-12-15 repo review found (F1–F14).
 In short:
 - Phases 1–4 and Task 5.1 are done. 5.2's re-audit came in on 2026-12-14 (design 4 → 6), and
-  its fixes were built on 2026-12-15. They are **uncommitted** on `redesign`: commit them
-  first. What's left of 5.2 is the motion and break-ui reviews (F12) and the location stamps
+  its fixes were built and committed on 2026-12-15 (`56ddf74`). What's left of 5.2 is the motion and break-ui reviews (F12) and the location stamps
   (Later, with D5). Then 5.4 real devices and 5.3.
-- `redesign` (`6b5756b` plus the uncommitted 5.2 fixes) has never been pushed.
+- `redesign` (`56ddf74`) has never been pushed.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
 - The release number is D10: `npm version minor` would make 1.3.0, and the docs say v1.4.0.
 - The check scripts and room harness live outside the repo, in a Downloads folder whose path
@@ -438,7 +437,7 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 2. **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out),
    a player who backgrounds the app mid-round, and a refresh mid-game. Live games on
    2026-12-13 already confirmed the round start and the host handover.
-3. **Finish the redesign (Phase 5):** commit the 5.2 fixes, then 5.2's remaining reviews,
+3. **Finish the redesign (Phase 5):** 5.2's remaining reviews,
    5.3 regenerate DESIGN.md, 5.4 real devices (which includes item 2), 5.5 status docs, and
    5.6 the release with `0009`
    (which includes item 1). The order and the steps are in the plan's Where we are.
