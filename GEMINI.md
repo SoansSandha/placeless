@@ -255,7 +255,7 @@ Write clean, production-quality code at all times. These apply to every file you
 
 Update this section at the end of every session. Treat this as the source of truth for what is and isn't done. _Last updated: 2026-12-15._
 
-> **Pick up here:** the **Where we are** section of `docs/superpowers/plans/2026-12-13-design-audit-redesign.md` is the handoff: what's done and left, the order of the next steps, how to run the checks, what's owed on real devices, and the 2026-12-15 repo review (F1–F14). The `redesign` branch (`56ddf74`) has never been pushed.
+> **Pick up here:** the **Where we are** section of `docs/superpowers/plans/2026-12-13-design-audit-redesign.md` is the handoff: what's done and left, the order of the next steps, how to run the checks, what's owed on real devices, and the 2026-12-15 repo review (F1–F14). The `redesign` branch is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a draft until then.
 
 > **Live** at https://placeless.vercel.app, on v1.2.1 (`main` @ `5aa4518`, deployed by Vercel on 2026-12-13). Vercel deploys every push to `main`.
 

@@ -374,7 +374,8 @@ In short:
 - Phases 1–4 and Task 5.1 are done. 5.2's re-audit came in on 2026-12-14 (design 4 → 6), and
   its fixes were built and committed on 2026-12-15 (`56ddf74`). What's left of 5.2 is the motion and break-ui reviews (F12) and the location stamps
   (Later, with D5). Then 5.4 real devices and 5.3.
-- `redesign` (`56ddf74`) has never been pushed.
+- `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
+  draft until then.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
 - The release number is D10: `npm version minor` would make 1.3.0, and the docs say v1.4.0.
 - The check scripts and room harness live outside the repo, in a Downloads folder whose path

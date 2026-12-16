@@ -34,10 +34,13 @@ scores the product 7/10 and the design 4/10. The design scores are low for three
 
 Read this first in a new session. The phase tables further down hold each task's details.
 
-- **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch at
-  `56ddf74` (Task 5.2's fixes, 2026-12-15). That's 22 commits ahead of `origin/dev` and 0
-  behind, so it merges into `dev` as a fast-forward. **`redesign` has never been pushed:
-  this machine holds the only copy.** Lint and build are clean at `56ddf74`.
+- **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch;
+  the last code change is `56ddf74` (Task 5.2's fixes, 2026-12-15), and the commits after it
+  are docs. It's 0 behind `origin/dev`, so it merges into `dev` as a fast-forward. Lint and
+  build are clean at `56ddf74`.
+- **Pushed, with a draft PR.** `redesign` was pushed on 2026-12-15, and draft PR #33
+  (`redesign` → `dev`) is open. Keep it a draft until the release (5.6): merging deploys
+  nothing to players, but after it `dev` can't ship a quick v1.2.x fix.
 - **Production.** https://placeless.vercel.app runs v1.2.1 (`main` @ `5aa4518`). `origin/dev`
   adds Phase 1 (`2b30149`, PR #32) on top of it, unreleased. The local `main` is 30 commits
   behind `origin/main`: pull before releasing.
@@ -56,8 +59,8 @@ Read this first in a new session. The phase tables further down hold each task's
 
 ### Next steps, in order
 
-1. **Push `redesign`**, at the maintainer's yes (F1). Pushing
-   deploys nothing to players, but Vercel builds a preview whose room fails (F5).
+1. **Push `redesign`.** Done 2026-12-15, with draft PR #33 into `dev` (F1). Vercel builds a
+   preview of it whose room fails (F5).
 2. **Finish 5.2.** The re-audit is in and its fixes are built (see the 5.2 row and "The 5.2
    re-audit" below). Left: the impeccable-motion-reviewer agent, `/review-animations` and
    `/break-ui` (F12), and step 2's bare board (F13). Fix what they find, then rerun the suites.
@@ -113,7 +116,7 @@ Collected from every phase:
 
 | # | Found | Goes to |
 |---|---|---|
-| F1 | `redesign` has never been pushed; a lost disk loses Phases 2–5. | Next step 1 |
+| F1 | `redesign` had never been pushed; a lost disk would have lost Phases 2–5. | Fixed 2026-12-15: pushed, with draft PR #33 into `dev`. |
 | F2 | The check scripts and the room harness were only in a session scratchpad. A new session can't see it, and a reboot can clear it. Copied to Downloads on 2026-12-15. | D11 |
 | F3 | `npm version minor` on 1.2.1 gives **1.3.0**, but every doc and `0009`'s own comments call the redesign v1.4.0, because 1.3.0 was meant for Phase 1 alone. | D10 |
 | F4 | `0009` and the new client must reach production together, and either order breaks rooms in between. After `0009`, the v1.2.1 client's realtime channel (it still listens to `votes`) delivers no events at all, so open tabs stop updating (settings, the round starting, votes) until they reload onto the new client. Before `0009`, the new client fails in the room, because `votes_cast` and `get_my_vote` don't exist yet. There's no down migration, so rolling the client back to v1.2.1 after `0009` gives a room that doesn't update live. `supabase/README.md` used to say only that the vote counts disappear; corrected on 2026-12-15. | 5.6 |
@@ -475,7 +478,7 @@ in the 5.4 list.
 | 5.3 | [Docs] Regenerate DESIGN.md from the shipped code | `/impeccable document`, impeccable-documenter, `/learn-taste` (confirm first) | After the 5.2 fixes. It rewrites DESIGN.md and `.impeccable/design.json`, so ask first. Then check that the CLAUDE.md and GEMINI.md token tables still match it. Done when: DESIGN.md describes what shipped. |
 | 5.4 | [Game] Test on real devices | — | By the maintainer, alongside 5.2, with `npm run dev -- --host` on `placeless-dev`. Done when: everything in "Owed on real devices" (Where we are) is checked, which includes the audit's untested list (reduced motion, screen reader, real touch, slow network, 15 players, a full multi-round game with the Spy guessing). |
 | 5.5 | [Docs] Bring the status docs up to date | — | GEMINI.md and CLAUDE.md status sections (and GEMINI.md's history lines and Tech Stack, F8); the requirements doc (D4, the destination wording, and the rules the live game enforces: away players, host handover, the Spy leaving, the next-round minimum, secret votes); `README.md` (F6); `docs/known-issues.md` (F7: `0009`, secret votes, a fresh review date); the bug-fix plan's status line (F9); this plan's Where we are. |
-| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) PR `redesign` → `dev`, a fast-forward. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0009`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0009` on production, then the verification queries I provide (F4). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0009` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
+| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) Mark PR #33 (`redesign` → `dev`, a draft since 2026-12-15) ready and merge it, a fast-forward. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0009`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0009` on production, then the verification queries I provide (F4). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0009` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
 | Later | [Design] Draw the 33 destination pictograms (D7) and replace "Ocean Liner" (D5) | `/impeccable shape` | A single-weight SVG set that reads at 24px and full screen; a migration and a client list that match |
 
 ### The 5.2 re-audit (2026-12-14)
