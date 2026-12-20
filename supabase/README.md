@@ -17,6 +17,7 @@ extend it. They are written to be **idempotent / safe to re-run**.
 | `migrations/0007_presence_host_failover.sql` | **Bugfix.** Private `player_presence` table (RLS on, no grants, not in the realtime publication) plus a `heartbeat` RPC that clients call every ~20s. When the host has been silent for more than 90s, the next heartbeat hands host to the earliest-joined player still present. Without it, a host who closed the tab without pressing Leave froze the room. |
 | `migrations/0008_away_players.sql` | **Bugfix.** A player with no heartbeat for more than 90s counts as away (`player_is_away`, and a new `is_away` column on `players_public`). Away players don't count toward calling a vote, aren't waited for once a vote has been open 30s, aren't dealt the spy, don't count toward the 3 players a round needs, and give up their name or seat in a lobby if someone needs it. `heartbeat` re-checks both vote rules. Also: the spy leaving mid-round ends it as a players' win with no points, `next_round` rechecks the 3-player minimum, and new room codes leave out O, 0, I and 1. |
 | `migrations/0009_secret_votes.sql` | **Secret votes (D3).** The browser can no longer read `votes`, and the table leaves the realtime feed; `rooms_public` gains `votes_cast` (a count, never who) and `get_my_vote` returns your own vote this round. Once a round ends, `get_results` also returns every vote in the order cast, how the round ended (`rooms.ended_by`: vote, guess or spy_left) and the place the Spy guessed (`rooms.spy_guess`). **Ship with the v1.4.0 client:** the v1.2.x client reads `votes` directly and listens to it on its realtime channel. Once this runs, that channel delivers no events at all, so a v1.2.x room stops updating live (settings, the round starting, votes) until it reloads onto the new client. There's no down migration. |
+| `migrations/0010_name_rules.sql` | **Names that read as names.** `create_room` and `join_room` pass the name through a private `_clean_name`: it drops invisible characters (zero-width spaces, the Hangul fillers and the like) and direction controls, makes every run of spaces one space, then requires 2 to 20 characters, at least one letter or number, and refuses "You", which is what the game calls each player. The client applies the same rules first. Works with both the v1.2.1 and the v1.4.0 client, so it can run at any time. It stops before changing anything if the database's regular expressions don't count non-Latin letters as letters. |
 
 ## How to apply
 
@@ -28,10 +29,43 @@ will *replace* the read policies and re-grant column privileges to match this ca
 0001_schema.sql  →  0002_security.sql  →  0003_functions.sql  →  0004_realtime_cron.sql
   →  0005_clear_votes_on_new_game.sql  →  0006_atomic_role_assignment.sql
   →  0007_presence_host_failover.sql  →  0008_away_players.sql  →  0009_secret_votes.sql
+  →  0010_name_rules.sql
 ```
 
 `0004` requires the **pg_cron** extension (Database → Extensions). The realtime publication
 edits assume the default `supabase_realtime` publication exists.
+
+### Checking `0010`
+
+Run this in the SQL editor after `0010`. It changes nothing: it calls the name check directly
+and keeps the answers in a temporary table.
+
+```sql
+create temp table name_check (input text, outcome text);
+do $$
+declare v text;
+begin
+  foreach v in array array['  Sam   Lee  ', 'Sam' || U&'\200B', '王芳', 'Đức', 'محمد', '42',
+                           'A', '..', U&'\3164\3164', '🔥🔥', 'you', ' YOU ', 'abcdefghijklmnopqrstu'] loop
+    begin
+      insert into name_check values (v, 'accepted as "' || public._clean_name(v) || '"');
+    exception when others then
+      insert into name_check values (v, sqlerrm);
+    end;
+  end loop;
+end $$;
+select * from name_check
+union all
+select 'anon can call _clean_name', has_function_privilege('anon', 'public._clean_name(text)', 'execute')::text
+union all
+select proname || ' uses _clean_name', (prosrc like '%_clean_name%')::text
+  from pg_proc where proname in ('create_room', 'join_room');
+```
+
+Expected: the first six are accepted as `Sam Lee`, `Sam`, `王芳`, `Đức`, `محمد` and `42`. `A`,
+the two fillers and the 21-letter name say "Name must be 2 to 20 characters"; `..` and the two
+flames say "A name needs a letter or number"; both spellings of you say "That name is
+reserved". `anon can call _clean_name` is `false`, and both functions use it (`true`).
 
 ## Security model (important)
 

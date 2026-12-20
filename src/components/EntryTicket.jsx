@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useRoom } from '../hooks/useRoom';
+import { normaliseName, useRoom } from '../hooks/useRoom';
 import { getSavedName } from '../lib/player';
 import { CodeInput, CODE_LENGTH } from './CodeInput';
 import { Ticket, TicketError, TicketFacts } from './Ticket';
@@ -75,7 +75,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
   const createError = errorFor('create', null);
   const codeError = errorFor('join', 'code');
   const joinError = errorFor('join', null);
-  const typedName = name.trim();
+  const typedName = normaliseName(name);
 
   const heading = compact ? (
     <h2 id={id('home-headline')} className="text-headline font-stretch-[66%] text-balance min-[980px]:text-display">

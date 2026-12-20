@@ -43,10 +43,10 @@ export function Timer({ startedAt, durationMinutes, onExpire, paused = false, of
   const low = safe <= 30;
 
   return (
-    <div className="shrink-0 text-right">
+    <div className="ml-auto shrink-0 text-right">
       <p role="timer">
         <span
-          className={`block font-mono text-headline font-bold tracking-[-0.03em] transition-colors duration-200 min-[760px]:text-[84px] ${low ? 'text-coral-print' : 'text-on-counter'}`}
+          className={`block font-mono text-headline font-bold tracking-[-0.03em] transition-colors duration-200 max-[359px]:text-[48px] min-[760px]:text-[84px] ${low ? 'text-coral-print' : 'text-on-counter'}`}
         >
           {minutes}:{seconds}
         </span>{' '}

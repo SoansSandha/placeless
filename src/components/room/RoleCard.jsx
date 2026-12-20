@@ -141,8 +141,10 @@ export function RoleCard({ me, sample = false, className = '' }) {
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Your secret
       </p>
-      {/* The field clips the lifted cover, so the focus ring goes on the field. */}
-      <div className="relative mt-2 h-[124px] overflow-hidden rounded-control border-3 border-ink bg-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink min-[760px]:h-[156px]">
+      {/* The field clips the lifted cover, so the focus ring goes on the field. Its height
+          is in rem (124px, 156px from 760px, at the default text size), so larger text
+          gets a taller field instead of a clipped hint. "Locked in" (Playing) matches it. */}
+      <div className="relative mt-2 h-[7.75rem] overflow-hidden rounded-control border-3 border-ink bg-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-ink min-[760px]:h-[9.75rem]">
         {/* The words are in the page all round, under the cover. While covered they're
             inert, so find-in-page, text selection and screen readers can't reach them;
             and never translated, so a translation pop-up can't print them either. */}

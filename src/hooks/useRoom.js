@@ -4,11 +4,33 @@ import { loadClient, loadGameRoom } from '../lib/deferred';
 import { playerMessage } from '../lib/playerMessage';
 import { getPlayerId, saveName } from '../lib/player';
 
+// Characters a name never needs. The invisible ones (soft hyphen, zero-width space,
+// word joiner, byte-order mark, and the Hangul fillers, which Unicode counts as
+// letters but print as nothing) let two names look alike; the direction controls
+// can flip the text around a name. _clean_name (migration 0010) drops the same set.
+const DROPPED = /[\u00AD\u200B\u2060\uFEFF\u115F\u1160\u3164\uFFA0\u202A-\u202E\u2066-\u2069]/g;
+
+// The game calls each player "You" ("You voted for Sam"), so a player named You
+// would make those lines read wrong for everyone else.
+const RESERVED_NAME = '“You” is what the game calls each player. Pick another name.';
+
+// The name as the room will show it: no invisible characters, and every run of
+// spaces, tabs or line breaks made one space. The server does the same, so two
+// names that look alike can't both get in.
+export function normaliseName(name) {
+  return name.replace(DROPPED, '').replace(/\s+/gu, ' ').trim();
+}
+
 // Client-side checks matching create_room / join_room, so a bad field is caught
-// before the round trip and shown next to that field.
+// before the round trip and shown next to that field. Lengths count characters as
+// the database does (code points), not JavaScript's UTF-16 units.
 export function nameError(name) {
-  const length = name.trim().length;
-  return length < 2 || length > 20 ? 'Enter a name of 2 to 20 characters.' : null;
+  const clean = normaliseName(name);
+  const length = [...clean].length;
+  if (length < 2 || length > 20) return 'Enter a name of 2 to 20 characters.';
+  if (!/[\p{L}\p{N}]/u.test(clean)) return 'Use at least one letter or number.';
+  if (clean.toLowerCase() === 'you') return RESERVED_NAME;
+  return null;
 }
 
 export function codeError(code) {
@@ -17,12 +39,14 @@ export function codeError(code) {
 
 // What a database error tells the player, and the form field it's about, so it can
 // be shown beside that field. The keys are the RAISE EXCEPTION messages in
-// create_room / join_room (migrations 0003 and 0008); keep them in step. The words
-// match what the database enforces: join_room only admits players while the room is
-// in its lobby, which is when it's new and after the host starts a new game.
-// Any other error is shown under the button as it comes.
+// create_room / join_room and _clean_name (migrations 0008 and 0010); keep them in
+// step. The words match what the database enforces: join_room only admits players
+// while the room is in its lobby, which is when it's new and after the host starts a
+// new game. Any other error is shown under the button as it comes.
 const SERVER_ERRORS = {
   'Name must be 2 to 20 characters': { field: 'name', message: 'Enter a name of 2 to 20 characters.' },
+  'A name needs a letter or number': { field: 'name', message: 'Use at least one letter or number.' },
+  'That name is reserved': { field: 'name', message: RESERVED_NAME },
   'That name is taken in this room': {
     field: 'name',
     message: 'That name is taken in this room. Try another, or add an initial.',
@@ -79,7 +103,7 @@ export function useRoom() {
   };
 
   const createRoom = async (username) => {
-    const name = username.trim();
+    const name = normaliseName(username);
     const badName = nameError(name);
     if (badName) {
       fail('create', 'name', badName);
@@ -107,7 +131,7 @@ export function useRoom() {
   };
 
   const joinRoom = async (username, roomCode) => {
-    const name = username.trim();
+    const name = normaliseName(username);
     const code = roomCode.toUpperCase().trim();
     const badName = nameError(name);
     if (badName) {

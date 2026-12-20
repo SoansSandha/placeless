@@ -40,7 +40,7 @@ function GameSettings({ minutes, rounds, onMinutes, onRounds }) {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((isOpen) => !isOpen)}
-        className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 rounded-control px-4 py-2.5 text-left hover:bg-row-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+        className="press flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 rounded-control px-4 py-2.5 text-left hover:bg-row-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
       >
         <span className="min-w-0">
           <span className="block text-label uppercase text-quiet">Settings</span>

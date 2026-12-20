@@ -102,7 +102,9 @@ function VoteStub({ me, picked, votedName, onCancel, onConfirm, confirmRef, vote
           <p id={labelId} className="text-label uppercase text-ink-on-stock">
             You voted for
           </p>
-          <p className="mt-1 truncate text-title font-stretch-[66%]">{votedName}</p>
+          <p dir="auto" className="mt-1 text-title font-stretch-[66%] text-balance break-words">
+            {votedName}
+          </p>
         </div>
         <p className="mt-2 text-small font-bold text-ink-on-stock">
           Everyone’s votes are shown when the vote closes.
@@ -117,13 +119,13 @@ function VoteStub({ me, picked, votedName, onCancel, onConfirm, confirmRef, vote
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Your vote
       </p>
-      {/* One line in every state, so the stub never grows over the board while you pick. */}
-      <p className="mt-1 flex min-w-0 text-title font-stretch-[66%]">
+      {/* The question names the pick in full: a vote can't be changed, and two players'
+          names can differ only at the end. A long name wraps to a second line, as a long
+          place does in the guess. <bdi> keeps a right-to-left name in its own order. */}
+      <p className="mt-1 text-title font-stretch-[66%] text-balance break-words">
         {armed ? (
           <>
-            <span className="shrink-0 whitespace-pre">Vote for </span>
-            <span className="truncate">{picked.username}</span>
-            <span className="shrink-0">?</span>
+            Vote for <bdi>{picked.username}</bdi>?
           </>
         ) : (
           'Pick a player'

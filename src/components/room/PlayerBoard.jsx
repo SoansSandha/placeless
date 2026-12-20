@@ -35,10 +35,11 @@ function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeH
   let shape = ROW_SHAPE;
   if (roster) shape = `${ROW_SHAPE} ${ROSTER_ROW}`;
   else if (roomy) shape = `${ROW_SHAPE} ${ROOMY_TILE}`;
-  // A roomy tile's name may take two lines instead of being cut short.
+  // From 760px a name may take two lines instead of being cut short: a tile has room for
+  // them, and in a vote two names can differ only at the end. A phone's row keeps one.
   const name = roomy
     ? 'truncate text-body-lg min-[760px]:line-clamp-2 min-[760px]:text-value min-[760px]:whitespace-normal min-[760px]:break-words min-[760px]:font-stretch-[75%]'
-    : 'truncate text-body-lg';
+    : 'truncate text-body-lg min-[760px]:line-clamp-2 min-[760px]:whitespace-normal min-[760px]:break-words';
 
   const content = (
     <div
@@ -46,7 +47,9 @@ function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeH
         roster ? 'min-[1024px]:block min-[1024px]:h-auto' : ''
       }`}
     >
-      <p className={name}>{player.username}</p>
+      <p dir="auto" className={name}>
+        {player.username}
+      </p>
       {tags && <p className={`text-small ${quiet}`}>{tags}</p>}
     </div>
   );
@@ -105,7 +108,7 @@ export function PlayerBoard({
       />
       <ul
         aria-label="Players"
-        className={`grid gap-1.5 min-[760px]:mt-4 min-[760px]:gap-2 ${
+        className={`grid grid-cols-1 gap-1.5 min-[760px]:mt-4 min-[760px]:gap-2 ${
           roomy
             ? 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(208px,1fr))]'
             : 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(176px,1fr))]'

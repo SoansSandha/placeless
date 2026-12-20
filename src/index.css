@@ -9,6 +9,17 @@
    present. useTheme + the no-flash script in index.html toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Hover colours are for a fine pointer only, a mouse or a trackpad. Tailwind's own `hover:`
+   checks only (hover: hover), which some touch screens report too, so a row or button
+   could stay lit after a tap. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /* ------------------------------------------------------------------------------------
    Archivo's stand-ins while it loads, so nothing moves when it swaps in (Task 4.7). Each
    face is a font already on the device (Arial on Windows, macOS and iOS; Roboto on
@@ -494,6 +505,9 @@
      the peek and windows. `ease-drawer` is for a sheet rising on a phone. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Colour changes (transition-colors) use plain `ease`, as `press` does, instead of
+     Tailwind's default curve. Movement always names its curve. */
+  --default-transition-timing-function: ease;
 
   /* Windows and sheets opening. Pair each with its reduced-motion version:
      `animate-window-in motion-reduce:animate-fade-in`. Nothing animates out: a closed
@@ -766,19 +780,20 @@
 }
 
 /* Press feedback for anything you press: it shrinks a little under a finger or pointer
-   (140ms, ease-out) and changes colour with `ease`. Keyboard presses don't move it, and
-   reduced motion keeps the colour change but drops the shrink. */
+   (140ms, ease-out) and changes colour with `ease`. Keyboard presses don't move it, nor
+   does a button that's busy (aria-disabled), since pressing it does nothing. Reduced
+   motion keeps the colour change but drops the shrink. */
 @utility press {
   transition-property: scale, background-color, border-color, color;
   transition-duration: 140ms, 150ms, 150ms, 150ms;
   transition-timing-function: --theme(--ease-out), ease, ease, ease;
 
-  &:active:not(:focus-visible) {
+  &:active:not(:focus-visible, [aria-disabled="true"]) {
     scale: 0.97;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    &:active:not(:focus-visible) {
+    &:active:not(:focus-visible, [aria-disabled="true"]) {
       scale: none;
     }
   }

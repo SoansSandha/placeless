@@ -33,7 +33,10 @@ function useReveal(count) {
   const verdictPrinted = printed > count;
   // The stamp lands once, when the verdict prints; it's the game's only stamp motion.
   const stampClass = verdictPrinted && !reduceMotion ? 'animate-stamp-in motion-reduce:animate-none' : '';
-  return { printed, verdictPrinted, printClass, stampClass };
+  // What follows the verdict (the host's button, the standings) is there when it prints,
+  // without moving: only the votes, the verdict and its stamp print in.
+  const afterVerdictClass = verdictPrinted ? '' : 'invisible';
+  return { printed, verdictPrinted, printClass, stampClass, afterVerdictClass };
 }
 
 // Votes per player, most first. `tied` is true when the top count is shared.
@@ -77,7 +80,9 @@ function describeVerdict({ results, meId, myVote, tally, nameOf }) {
   if (results.winner === 'players') {
     if (meIsSpy) {
       const againstMe = votes.filter((vote) => vote.accused_id === meId).length;
-      return { headline: 'You were caught.', line: `${againstMe} of ${votes.length} votes were for you.` };
+      const noun = votes.length === 1 ? 'vote' : 'votes';
+      const verb = againstMe === 1 ? 'was' : 'were';
+      return { headline: 'You were caught.', line: `${againstMe} of ${votes.length} ${noun} ${verb} for you.` };
     }
     let mine = 'You didn’t vote.';
     if (myVote === results.spy_id) mine = 'You voted for them.';
@@ -98,20 +103,19 @@ function sideOf(results) {
   return results.winner === 'spy' ? 'Spy wins' : 'Players win';
 }
 
-const capitalised = (name) => name.charAt(0).toUpperCase() + name.slice(1);
-
 // Who leads while the votes print: "Sam leads with 2 votes", "Sam and you have 1 vote
-// each". Only the votes printed so far count, so the line moves with the count.
-function leaderLine(votes, nameOf) {
+// each". Only the votes printed so far count, so the line moves with the count. Who is
+// "you" is decided by id: a player could type "you" as their name.
+function leaderLine(votes, { meId, nameOf, subjectOf }) {
   const { totals } = tallyVotes(votes);
   if (totals.length === 0) return '';
   const top = totals[0].count;
   const unit = top === 1 ? 'vote' : 'votes';
-  const leaders = totals.filter((total) => total.count === top).map((total) => nameOf(total.id));
+  const leaders = totals.filter((total) => total.count === top).map((total) => total.id);
   if (leaders.length === 1) {
-    return leaders[0] === 'you' ? `You lead with ${top} ${unit}` : `${capitalised(leaders[0])} leads with ${top} ${unit}`;
+    return leaders[0] === meId ? `You lead with ${top} ${unit}` : `${nameOf(leaders[0])} leads with ${top} ${unit}`;
   }
-  if (leaders.length === 2) return `${capitalised(leaders[0])} and ${leaders[1]} have ${top} ${unit} each`;
+  if (leaders.length === 2) return `${subjectOf(leaders[0])} and ${nameOf(leaders[1])} have ${top} ${unit} each`;
   return `${leaders.length} players have ${top} ${unit} each`;
 }
 
@@ -139,16 +143,21 @@ function Field({ label, children }) {
   return (
     <div className="border-t-3 border-dotted border-ink pt-2.5">
       <dt className="text-label uppercase text-ink-on-stock">{label}</dt>
-      <dd className="mt-1 text-value font-stretch-[75%] break-words">{children}</dd>
+      <dd dir="auto" className="mt-1 text-value font-stretch-[75%] break-words">
+        {children}
+      </dd>
     </div>
   );
 }
 
-// One line of the totals: a name and its votes.
+// One line of the totals: a name and its votes. A long name takes a second line rather
+// than being cut short: two names can differ only at the end.
 function TotalRow({ name, count, className = '' }) {
   return (
     <li className={`flex items-baseline justify-between gap-4 border-t-3 border-dotted border-ink py-1.5 text-body-lg ${className}`}>
-      <span className="min-w-0 truncate">{name}</span>
+      <span dir="auto" className="min-w-0 break-words">
+        {name}
+      </span>
       <span className="font-mono text-value font-bold">{count}</span>
     </li>
   );
@@ -201,13 +210,19 @@ function VerdictTicket({ game, results }) {
   const voteId = useId();
   const votes = results.votes ?? [];
   const tally = tallyVotes(votes);
-  const { printed, verdictPrinted, printClass, stampClass } = useReveal(votes.length);
+  const { printed, verdictPrinted, printClass, stampClass, afterVerdictClass } = useReveal(votes.length);
   // The totals count up as the votes print, from the votes printed so far.
   const liveTally = tallyVotes(votes.slice(0, printed));
+  // A name's total prints in with its first vote; after that only its number changes.
+  // The totals reorder as the votes land, and a moved row would play its print again.
+  const newestAccused = votes[printed - 1]?.accused_id;
 
   const meId = me?.id;
+  // How your ticket names a player: "you" for yourself, anyone else as they typed it.
+  // `subjectOf` starts a sentence, where only "you" changes, to "You".
   const nameOf = (id) =>
     id === meId ? 'you' : (players.find((player) => player.id === id)?.username ?? 'a player who left');
+  const subjectOf = (id) => (id === meId ? 'You' : nameOf(id));
   // Your own vote: the server's record of it, which the results include.
   const myVoteThisRound = votes.find((vote) => vote.voter_id === meId)?.accused_id ?? myVote ?? null;
   const verdict = describeVerdict({ results, meId, myVote: myVoteThisRound, tally, nameOf });
@@ -238,12 +253,13 @@ function VerdictTicket({ game, results }) {
         >
           {/* While the votes print, the count fills the space the verdict will take, so
               nothing moves when it lands. */}
-          <div className="grid">
+          {/* One column, held to the ticket's width, so a long name wraps inside it. */}
+          <div className="grid grid-cols-1">
             {counting && (
               <div aria-hidden="true" className="col-start-1 row-start-1">
                 <p className="text-label uppercase text-ink-on-stock">Counting the votes…</p>
-                <p className="mt-3 text-title font-stretch-[66%] text-balance">
-                  {leaderLine(votes.slice(0, printed), nameOf)}
+                <p className="mt-3 text-title font-stretch-[66%] text-balance break-words">
+                  {leaderLine(votes.slice(0, printed), { meId, nameOf, subjectOf })}
                 </p>
               </div>
             )}
@@ -265,12 +281,16 @@ function VerdictTicket({ game, results }) {
                 {gameResult ?? verdict.headline}
               </h2>
               {gameResult && (
-                <p className="mt-5 text-title font-stretch-[66%] text-balance">{verdict.headline}</p>
+                <p className="mt-5 text-title font-stretch-[66%] text-balance break-words">{verdict.headline}</p>
               )}
-              <p className="mt-3 max-w-[48ch] text-body-lg text-pretty">{verdict.line}</p>
+              <p className="mt-3 max-w-[48ch] text-body-lg text-pretty break-words">{verdict.line}</p>
             </div>
           </div>
-          <dl className={`mt-8 grid grid-cols-2 gap-x-7 gap-y-5 min-[760px]:grid-cols-3 ${verdictClass}`}>
+          {/* One fact a line on a narrow phone: two columns there break "Medieval Tournament"
+              and long names mid-word. */}
+          <dl
+            className={`mt-8 grid grid-cols-1 gap-x-7 gap-y-5 min-[400px]:grid-cols-2 min-[760px]:grid-cols-3 ${verdictClass}`}
+          >
             <Field label="The Spy">{meIsSpy ? 'You' : (results.spy_username ?? 'Left the game')}</Field>
             <Field label="The location">{results.location}</Field>
             {results.ended_by === 'guess' && (
@@ -292,15 +312,19 @@ function VerdictTicket({ game, results }) {
           className="rounded-b-ticket bg-yellow px-6 pt-9 pb-5 notch-x [--notch-at:0%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-11 min-[760px]:pb-7"
         >
           {votes.length > 0 ? (
-            <div className="grid gap-6 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] min-[760px]:gap-12">
+            <div className="grid grid-cols-1 gap-6 min-[760px]:grid-cols-[minmax(0,1fr)_minmax(0,260px)] min-[760px]:gap-12">
               <div>
                 <h3 id={voteId} className="text-label uppercase text-ink-on-stock">
                   The vote
                 </h3>
-                <ol className="mt-3 grid gap-1.5">
+                <ol className="mt-3 grid grid-cols-1 gap-1.5">
                   {votes.map((vote, index) => (
-                    <li key={vote.voter_id} className={`text-body-lg text-pretty ${printClass(printed > index)}`}>
-                      {capitalised(nameOf(vote.voter_id))} voted for {nameOf(vote.accused_id)}
+                    <li
+                      key={vote.voter_id}
+                      className={`text-body-lg text-pretty break-words ${printClass(printed > index)}`}
+                    >
+                      {/* <bdi> keeps a right-to-left name from reordering the sentence. */}
+                      <bdi>{subjectOf(vote.voter_id)}</bdi> voted for <bdi>{nameOf(vote.accused_id)}</bdi>
                     </li>
                   ))}
                 </ol>
@@ -309,19 +333,19 @@ function VerdictTicket({ game, results }) {
                 <p className="text-label uppercase text-ink-on-stock">Totals</p>
                 {/* The full list, unseen, holds the space, and the live count sits on top of
                     it, so the stub doesn't grow as the votes come in. */}
-                <div className="mt-3 grid">
+                <div className="mt-3 grid grid-cols-1">
                   <ul aria-hidden="true" className="invisible col-start-1 row-start-1">
                     {tally.totals.map((total) => (
-                      <TotalRow key={total.id} name={capitalised(nameOf(total.id))} count={total.count} />
+                      <TotalRow key={total.id} name={subjectOf(total.id)} count={total.count} />
                     ))}
                   </ul>
                   <ul className="col-start-1 row-start-1">
                     {liveTally.totals.map((total) => (
                       <TotalRow
                         key={total.id}
-                        name={capitalised(nameOf(total.id))}
+                        name={subjectOf(total.id)}
                         count={total.count}
-                        className={printClass(true)}
+                        className={total.count === 1 && total.id === newestAccused ? printClass(true) : ''}
                       />
                     ))}
                   </ul>
@@ -336,12 +360,14 @@ function VerdictTicket({ game, results }) {
               <p className={`mt-2 text-body-lg ${verdictClass}`}>{noVote}</p>
             </>
           )}
-          <div className={verdictClass}>
+          <div className={afterVerdictClass}>
             <NextStep game={game} host={host} gameOver={gameOver} tooFew={tooFew} />
           </div>
           {/* The room and round are in the room bar above, so the foot carries only whose
               ticket this is. */}
-          <p className="mt-6 truncate text-small font-bold text-ink-on-stock">{me?.username}</p>
+          <p dir="auto" className="mt-6 truncate text-small font-bold text-ink-on-stock">
+            {me?.username}
+          </p>
         </section>
       </div>
 
@@ -350,7 +376,7 @@ function VerdictTicket({ game, results }) {
         {verdictPrinted ? [`${side}.`, gameResult, verdict.headline, verdict.line].filter(Boolean).join(' ') : ''}
       </p>
 
-      <Standings players={players} meId={meId} gameOver={gameOver} className={verdictClass} />
+      <Standings players={players} meId={meId} gameOver={gameOver} className={afterVerdictClass} />
     </>
   );
 }
@@ -367,7 +393,7 @@ function Standings({ players, meId, gameOver, className }) {
       <h2 id={headingId} className="text-label uppercase text-quiet">
         {gameOver ? 'Final standings' : 'Standings'}
       </h2>
-      <ol className="mt-3 grid gap-1.5 min-[760px]:grid-cols-2 min-[760px]:gap-2">
+      <ol className="mt-3 grid grid-cols-1 gap-1.5 min-[760px]:grid-cols-2 min-[760px]:gap-2">
         {standings.map((player) => {
           const rank = 1 + standings.filter((other) => (other.score ?? 0) > (player.score ?? 0)).length;
           const winner = gameOver && topScore > 0 && (player.score ?? 0) === topScore;
@@ -383,7 +409,9 @@ function Standings({ players, meId, gameOver, className }) {
             >
               <span className="w-6 shrink-0 font-mono text-data text-quiet">{rank}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-body-lg">{player.username}</p>
+                <p dir="auto" className="break-words text-body-lg">
+                  {player.username}
+                </p>
                 {tags && <p className="text-small text-quiet">{tags}</p>}
               </div>
               <span className="shrink-0 font-mono text-data text-quiet">{points(player.score)}</span>

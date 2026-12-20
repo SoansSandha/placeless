@@ -69,7 +69,9 @@ export function RoomFrame({ game, status, actions, stub, beside, children }) {
 
       {docked && (
         // Docked on a phone; from 760px its children take their own places in the grid.
-        <div className="sticky bottom-0 z-10 mt-auto min-[760px]:contents">
+        // On a short screen (a phone held sideways, a zoomed laptop) docked, it would
+        // cover most of the page, so there it scrolls with it.
+        <div className="sticky bottom-0 z-10 mt-auto min-[760px]:contents [@media(max-height:500px)]:static">
           {actions && (
             <div className="relative bg-counter px-4 pt-5 pb-3 min-[760px]:bg-transparent min-[760px]:px-0 min-[760px]:pt-4 min-[760px]:pb-6 min-[760px]:[grid-area:actions]">
               {/* A perforation, not a hairline, divides the vote bar from the players. */}

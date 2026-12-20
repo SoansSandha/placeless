@@ -107,7 +107,7 @@ function LockedStub({ me, place }) {
       </p>
       <div
         role="status"
-        className="mt-2 flex h-[124px] flex-col justify-center rounded-control border-3 border-dotted border-ink px-4 min-[760px]:h-[156px]"
+        className="mt-2 flex h-[7.75rem] flex-col justify-center rounded-control border-3 border-dotted border-ink px-4 min-[760px]:h-[9.75rem]"
       >
         <p className="text-title text-balance font-stretch-[66%]">{place}</p>
         <p className="mt-1.5 text-small font-bold text-ink-on-stock">Locked in.</p>

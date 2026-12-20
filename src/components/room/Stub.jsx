@@ -23,7 +23,7 @@ export function Stub({ labelledBy, name, tone = 'coral', sample = false, classNa
       aria-labelledby={sample ? undefined : labelledBy}
       className={`font-archivo ${sample ? 'drop-shadow-stub' : 'min-[760px]:drop-shadow-stub'} ${className}`}
     >
-      <div className={`relative transition-colors duration-200 ${paper} px-5 text-ink [--notch-at:15px] ${sample ? STANDING : DOCKED}`}>
+      <div className={`relative ${paper} px-5 text-ink [--notch-at:15px] ${sample ? STANDING : DOCKED}`}>
         {/* The tear line: punched holes that show the counter behind the paper. */}
         <span
           aria-hidden="true"
@@ -33,7 +33,9 @@ export function Stub({ labelledBy, name, tone = 'coral', sample = false, classNa
         />
         {children}
         {/* Whose ticket it is: the name is the only thing printed at its foot. */}
-        <p className="mt-3 truncate text-small font-bold text-ink-on-stock">{name}</p>
+        <p dir="auto" className="mt-3 truncate text-small font-bold text-ink-on-stock">
+          {name}
+        </p>
       </div>
     </Frame>
   );
