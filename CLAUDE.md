@@ -373,8 +373,9 @@ the checks, what's owed on real devices, and what the 2026-12-15 repo review fou
 In short:
 - Phases 1–4 and Task 5.1 are done. 5.2's re-audit came in on 2026-12-14 (design 4 → 6), and
   its fixes were built and committed on 2026-12-15 (`56ddf74`). Its reviews (motion,
-  animations, break-ui) and their fixes were done on 2026-12-19, with name rules in the forms
-  and in migration `0010`. Next: the maintainer runs `0010`, then 5.4 real devices and 5.3.
+  animations, break-ui) and their fixes were done on 2026-12-19 (`a520002`), with name rules
+  in the forms and in migration `0010`, which ran on `placeless-dev` the same day. Next: 5.4
+  real devices and 5.3; `0010` can run on production any time.
   The location stamps are Later, with D5.
 - `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
   draft until then.
@@ -393,9 +394,9 @@ the schema and RPCs that `0001`–`0004` create. A second project, `placeless-de
 from `0001`–`0008` on 2026-12-13 for local testing, and `0009` (secret votes) ran there the
 same day; the maintainer's local `.env` points at it. The `redesign` client needs `0009`, and
 the v1.2.1 client stops updating live once `0009` runs, so the two must reach production
-together (the plan's Task 5.6 gives the order). `0010` (name rules, 2026-12-19) hasn't run
-anywhere yet; it works with both clients, so it can run any time, `placeless-dev` first, with
-the check in `supabase/README.md` → Checking `0010`.
+together (the plan's Task 5.6 gives the order). `0010` (name rules) ran on `placeless-dev` on
+2026-12-19 and hasn't run on production yet; it works with both clients, so it can run there
+any time, with the check in `supabase/README.md` → Checking `0010`.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live
@@ -442,7 +443,7 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 2. **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out),
    a player who backgrounds the app mid-round, and a refresh mid-game. Live games on
    2026-12-13 already confirmed the round start and the host handover.
-3. **Finish the redesign (Phase 5):** run `0010` (any time),
+3. **Finish the redesign (Phase 5):** run `0010` on production (any time),
    5.3 regenerate DESIGN.md, 5.4 real devices (which includes item 2), 5.5 status docs, and
    5.6 the release with `0009`
    (which includes item 1). The order and the steps are in the plan's Where we are.
