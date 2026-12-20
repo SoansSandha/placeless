@@ -1,6 +1,8 @@
 # Placeless — Known Issues
 
-_Last reviewed: 2026-12-12, against `main` @ `0fc84f0` (the code running in production)._
+_Statuses last updated: 2026-12-19, for the redesign release (the `redesign` branch with
+migrations `0001`–`0010`). The full review below was done on 2026-12-12, against `main` @
+`0fc84f0`, the code then running in production._
 
 **How this was reviewed.** Every file was read and every game flow traced through the
 client hooks and the SQL functions. Lint and the production build were run (both pass). The
@@ -9,7 +11,9 @@ realtime docs and source were checked for how change events are delivered.
 **Not done:** a live multiplayer playtest. There was no database access, so anything
 marked _from code_ is a traced failure that has not been reproduced in a real game.
 
-Line numbers below refer to `main` @ `0fc84f0` and will drift as the code changes.
+Line numbers below refer to `main` @ `0fc84f0`. The redesign rebuilt or removed several of
+the files they point to (`Navbar.jsx` is gone, and `PlayHub.jsx`, `Lobby.jsx`, `Voting.jsx`
+and `Results.jsx` were rewritten), so treat them as history.
 
 > ⚠️ **This repo is public.** BUG-16 (open lobbies, no rate limits) is still open. Think
 > before publishing its details. BUG-02's fix has been live since 2026-12-12.
@@ -36,6 +40,16 @@ Line numbers below refer to `main` @ `0fc84f0` and will drift as the code change
 | [BUG-16](#bug-16) | Low | Anyone can list open lobbies and join them; no rate limits | Security | Open, deferred on 2026-12-13 until there is real traffic or abuse |
 | [BUG-17](#bug-17) | Low | Room codes contain look-alike characters | UX | Fixed, live in v1.2.0 (0008 + PR #24) |
 | [BUG-18](#bug-18) | Low | Empty `.env.example`; out-of-date comment | Repo | Fixed, shipped in v1.2.1 (PR #27, released in #29) |
+| [BUG-19](#bug-19) | Low | Names can print as nothing, look like another player's, or be "You" | SQL + client | **Fixed**: 0010 live on production (2026-12-19); the forms' matching check ships with the redesign |
+| [BUG-20](#bug-20) | Low | The host is offered Next round when fewer than 3 players are present | Client | Open (found 2026-12-19) |
+| [BUG-21](#bug-21) | Low | Leaving hands over host with a read-then-write | SQL | Open (found 2026-12-19); the fix is a migration |
+| [BUG-22](#bug-22) | Low | New game resets roles and scores even when the room isn't at the end of a game | SQL | Open (found 2026-12-19); the fix is a migration |
+| [BUG-23](#bug-23) | Low | The lobby's − and + buttons are text characters used as icons | UI | Open (found 2026-12-19) |
+| [BUG-24](#bug-24) | Low | The Leave dialog says you can't rejoin "this round"; it's until a new game | Copy | Open (found 2026-12-19) |
+| [BUG-25](#bug-25) | Low | The server allows a guess during the vote and Make host outside the lobby; the game offers neither | SQL + client | Open (found 2026-12-19); decide which side is right |
+| [BUG-26](#bug-26) | Low | The name fields and the server count a name's length and letters differently | Client | Open (found 2026-12-19) |
+| [BUG-27](#bug-27) | Low | A lobby where nobody acts for an hour is deleted with players still in it | SQL | Open (found 2026-12-19); may be intended |
+| [BUG-28](#bug-28) | Low | Unused CSS and a stale design brief left over from the redesign | Repo | Open (found 2026-12-19) |
 
 The fix plan for the High issues is in
 [`superpowers/plans/2026-12-12-high-impact-bug-fixes.md`](superpowers/plans/2026-12-12-high-impact-bug-fixes.md).
@@ -308,10 +322,115 @@ so O/0 and I/1 get confused when codes are read out over voice.
 `.env.example` is empty (CLAUDE.md says it should list the variable names with blank
 values), and [useRoom.js:7](../src/hooks/useRoom.js#L7) still says the cap is 10 players.
 
+<a id="bug-19"></a>**BUG-19 · Names can print as nothing, look like another player's, or be "You".**
+Found by the worst-case run of Task 5.2 (`/break-ui`, 2026-12-19). A name only had to be 2
+to 20 characters once the spaces at its ends were trimmed. So zero-width spaces or Hangul
+fillers made a name that prints as nothing; "Sam" plus a zero-width space passed the
+duplicate check against "Sam"; direction controls could flip the text around a name; and a
+player called "You" made lines like "You voted for Sam" read wrong for everyone else.
+**Fixed:** `0010_name_rules.sql` (production and `placeless-dev`, 2026-12-19) cleans every
+new name in `create_room` and `join_room`: it drops invisible characters and direction
+controls, makes each run of spaces one space, and requires 2 to 20 characters, at least one
+letter or number, and not "You". The forms apply the same rules before sending
+(`normaliseName` and `nameError` in `useRoom.js`, on `redesign`, shipping with the
+release). Names already in a room were left as they were. What the forms still count
+differently from the server is BUG-26.
+
+BUG-20 to BUG-28 were found on 2026-12-19, while DESIGN.md was regenerated and
+`docs/placeless-requirements.md` was checked against the code. None has been seen in a game.
+
+<a id="bug-20"></a>**BUG-20 · The host is offered Next round when fewer than 3 players are present.**
+The verdict ticket decides between Next round and New game by counting every seated player
+(`tooFew = players.length < MIN_PLAYERS` in `Results.jsx`), but `next_round` counts only the
+players who aren't away (`0008`). With away players in the room, the host can see Next
+round, press it, and get "You need at least 3 players here to start the next round". Fix
+direction: count only players who aren't away (`is_away` on `players_public`), as the server
+does.
+
+<a id="bug-21"></a>**BUG-21 · Leaving hands over host with a read-then-write.**
+When the host leaves, `leave_room` (latest in `0009`) checks that no one else is host, then
+promotes the earliest-joined player in a separate `UPDATE` with no `is_host = false` guard,
+and without the per-room lock the heartbeat failover takes (`0007`). CLAUDE.md forbids a
+read-then-write for host promotion. The window is narrow, but a failover running at the same
+moment could leave two hosts, and the player promoted can be one who is away (the failover
+then moves host on a beat later). Fix direction: promote in one guarded statement, skip away
+players, and take the same lock as the failover. It needs a new migration, so ask first.
+
+<a id="bug-22"></a>**BUG-22 · New game resets roles and scores even when the room isn't at the end of a game.**
+`play_again` (latest in `0005`) guards the room reset and the vote delete on
+`status = 'ended'`, but then resets every player (`is_spy = false`, `score = 0`,
+`wants_vote = false`) whatever the room's state. A stale or repeated New game press that
+lands during a live round would clear the Spy and everyone's points mid-round. Fix
+direction: reset the players only when the room reset happened (`if found`). It needs a new
+migration, so ask first.
+
+<a id="bug-23"></a>**BUG-23 · The lobby's − and + buttons are text characters used as icons.**
+The round-length and rounds settings step with buttons that print the characters "−" and
+"+" (`StepButton` in `NumberSetting.jsx`). DESIGN.md's Don'ts forbid emoji or Unicode
+characters as icons. Screen readers aren't affected: each button has a label ("Fewer
+minutes", "More rounds"). Fix direction: draw the two marks with CSS or an inline SVG, at
+the same size; no new dependency.
+
+<a id="bug-24"></a>**BUG-24 · The Leave dialog says you can't rejoin "this round"; it's until a new game.**
+The dialog reads "You'll leave the room and can't rejoin this round" (`LeaveConfirm.jsx`).
+But `join_room` admits a new player only while the room is in its lobby, so a player who
+leaves can't come back until the host starts a new game, which can be several rounds later.
+Fix direction: say so, for example "can't rejoin until the host starts a new game".
+
+<a id="bug-25"></a>**BUG-25 · The server allows a guess during the vote and Make host outside the lobby; the game offers neither.**
+- `spy_guess` (latest in `0009`) accepts a guess while the room is `voting` as well as
+  `playing`. The game offers the guess only before a vote starts, and the rules page says
+  so ("Until a vote starts"). A Spy who calls the function from the browser's console could
+  guess during the vote, an option no one else knows exists.
+- `transfer_host` (`0003`) accepts any phase. The game offers Make host only in the lobby
+  (`PlayerMenu.jsx`).
+
+Neither has been seen in a game. Fix direction: decide which side is right. Making the server
+match the game needs a migration, so ask first.
+
+<a id="bug-26"></a>**BUG-26 · The name fields and the server count a name's length and letters differently.**
+- The name fields use `maxLength={20}` (`EntryTicket.jsx`, `InviteTicket.jsx`), which counts
+  UTF-16 units: an emoji counts as 2. The server counts 20 characters after cleaning
+  (`0010`), so a name with emoji in it stops short of what the server allows.
+- The forms test for a letter or number with `/[\p{L}\p{N}]/u`, and the server with
+  `[[:alnum:]]`, which follows the database's character classes. They may disagree on rare
+  characters; the server's message then shows instead of the form's.
+
+Fix direction: count characters (`[...name].length`) instead of relying on `maxLength`, and
+keep the letter test as close to the server's as the browser allows.
+
+<a id="bug-27"></a>**BUG-27 · A lobby where nobody acts for an hour is deleted with players still in it.**
+The hourly cleanup (`0004`) deletes a lobby whose `last_activity_at` is more than an hour
+old. Heartbeats don't update it (only a host failover does, `0008`), so a group that sits in
+the lobby for an hour without anyone joining, leaving or changing a setting loses the room
+while everyone is still on the page. That may be intended: rooms are meant to be short-lived.
+Fix direction, if not: let `heartbeat` touch the room, or have the cleanup skip lobbies with
+recent presence. Either needs a migration.
+
+<a id="bug-28"></a>**BUG-28 · Unused CSS and a stale design brief left over from the redesign.**
+- The `.tnum` class in `src/index.css` isn't used anywhere.
+- Four stand-in `@font-face` rules for Archivo at 700 and 70% width (two for Arial, two for
+  Roboto, in `src/index.css`) serve a width nothing uses any more; the condensed roles use
+  66% and 75%.
+- The redesign's direction contract (`.impeccable/surfaces/src-pages-home-jsx.md`) still
+  describes the serial numbers and the tilted homepage ticket, which the 5.2 re-audit
+  removed. DESIGN.md says the build wins where they differ.
+
+Fix direction: delete the unused rules (and rerun the font-swap check from Task 4.7), and
+bring the brief in line with DESIGN.md.
+
 ---
 
 ## Still to verify
-- Nothing outstanding. Migrations through 0007 are confirmed on production (2026-12-12).
+- **The `anon` select checks on production** (`supabase/README.md` → Verify): the
+  realtime half of the secrecy check passed in a live game on 2026-12-13, but the direct
+  reads haven't been run. After `0009` runs at the release, `select * from votes` as `anon`
+  must fail too.
+- **A live playtest of the untested paths:** two games in a row in one room (BUG-01's fix),
+  a player who backgrounds the app mid-round (BUG-04) and a refresh mid-game. These are on
+  the redesign's real-device list (Task 5.4).
+- Migrations `0001`–`0008` and `0010` are on production; `0009` (secret votes) goes live
+  with the redesign's client (Task 5.6 of the redesign plan).
 
 ## Checked and working
 
@@ -322,10 +441,15 @@ values), and [useRoom.js:7](../src/hooks/useRoom.js#L7) still says the cap is 10
 - **Realtime publication on production** (checked 2026-12-12): `rooms`, `players`, `votes` and
   `events`. `player_presence` is correctly absent. `events` isn't added by any migration (it was
   added in the dashboard), but no event payload holds a secret and the app never subscribes to it.
-- `npm run lint` is clean and `npm run build` passes (the bundle-size warning at 614 kB is
-  already in the backlog).
+  `0009` takes `votes` out of the publication when it runs: votes become secret, so during
+  a round the browser sees only how many are in (`rooms_public.votes_cast`) and its own
+  (`get_my_vote`), and `get_results` reveals every vote once the round ends.
+- `npm run lint` is clean and `npm run build` passes with no size warning (2026-12-19, on
+  `redesign`): the main file is 292 kB (91 kB gzipped), with the game room and the Supabase
+  client split into files of their own (Task 4.8).
 - The client's location list and the database's match exactly (33 each).
-- Page content fits a 375px screen (only the navbar overflows).
+- Every page and room state fits a 320px screen with no sideways scroll, in both themes (the
+  redesign's Tasks 5.1 and 5.2, 2026-12-14 and 2026-12-19).
 - Timer expiry is gated by the server clock with a 2-second grace period. The client
   corrects for clock skew and retries every 5 seconds at 00:00.
 - Joining, casting votes, calling a vote and resolving a vote lock the room row, so

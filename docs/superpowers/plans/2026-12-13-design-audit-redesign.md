@@ -2,12 +2,12 @@
 
 **Status (2026-12-19):** Phases 1–4 and Task 5.1 are done. 5.2's re-audit fixes are
 committed (`56ddf74`), and its reviews (motion, animations, `/break-ui`) and their fixes were
-done on 2026-12-19 (`a520002`); 5.3–5.6 are left. In a new session, start with **Where we are**, just
-below: it says what's done, what's left, in what order, and how to run the checks. Phase 1 is
-merged into `dev` but was never released on its own, so it ships with the redesign (D9).
-Migration `0009` must reach production together with the redesign's client (5.6); `0010`
-(name rules) ran on `placeless-dev` on 2026-12-19 and works with both clients, so it can reach
-production at any time.
+done on 2026-12-19 (`a520002`). 5.3 (DESIGN.md) and 5.5 (status docs) were done the same
+day; 5.4 (real devices) and 5.6 (the release) are left. In a new session, start with **Where
+we are**, just below: it says what's done, what's left, in what order, and how to run the
+checks. Phase 1 is merged into `dev` but was never released on its own, so it ships with the
+redesign (D9). Migration `0009` must reach production together with the redesign's client
+(5.6); `0010` (name rules) ran on both databases on 2026-12-19.
 
 **Source:** the "Placeless design audit" Claude Doc
 (https://claude.ai/artifact/1ddKCBnWnLs2ozY9L83wSQ). Read it with the Claude Docs
@@ -37,19 +37,20 @@ scores the product 7/10 and the design 4/10. The design scores are low for three
 Read this first in a new session. The phase tables further down hold each task's details.
 
 - **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch;
-  the last code change is the 5.2 reviews' fixes (`a520002`, 2026-12-19). It's 0
-  behind `origin/dev`, so it merges into `dev` as a fast-forward. Lint and build are clean.
+  the last code change is the 5.2 reviews' fixes (`a520002`, 2026-12-19), followed by
+  5.3's and 5.5's docs. It's 0 behind `origin/dev`, so it merges into `dev` as a
+  fast-forward. Lint and build are clean.
 - **Pushed, with a draft PR.** `redesign` was pushed on 2026-12-15, and draft PR #33
   (`redesign` → `dev`) is open. Keep it a draft until the release (5.6): merging deploys
   nothing to players, but after it `dev` can't ship a quick v1.2.x fix.
 - **Production.** https://placeless.vercel.app runs v1.2.1 (`main` @ `5aa4518`). `origin/dev`
   adds Phase 1 (`2b30149`, PR #32) on top of it, unreleased. The local `main` is 30 commits
   behind `origin/main`: pull before releasing.
-- **Databases.** Production has `0001`–`0008`. `placeless-dev` has `0001`–`0010` (`0010`, the
-  name rules, ran there on 2026-12-19), and the local `.env` points at it. Vercel (Production
-  and Preview) points at production. `0010` hasn't run on production yet. It works with both
-  clients, so the maintainer can run it there at any time, with the check in
-  `supabase/README.md` → Checking `0010`.
+- **Databases.** Production has `0001`–`0008` and `0010`. `placeless-dev` has `0001`–`0010`,
+  and the local `.env` points at it. `0010` (name rules) ran on `placeless-dev` and then
+  production on 2026-12-19; it works with both clients. `0009` waits for the release (F4).
+  Vercel (Production and Preview) points at production, so a preview's room fails until
+  Preview points at `placeless-dev` (F5).
 
 ### Each phase
 
@@ -59,7 +60,7 @@ Read this first in a new session. The phase tables further down hold each task's
 | 2 Direction and design system | 2.1–2.7 | Nothing |
 | 3 Game room | 3.1–3.8 | The checks on real phones (5.4). The Verify step's motion review and second `/break-ui` ran in 5.2 (F12, 2026-12-19). |
 | 4 Site pages | 4.1–4.8 | The checks on real phones (5.4) |
-| 5 Polish and release | 5.1; 5.2: the re-audit's fixes (`56ddf74`), then its reviews and their fixes (2026-12-19) | Running `0010` on production; 5.3–5.6. Optional: a re-score against the 5.2 targets |
+| 5 Polish and release | 5.1; 5.2: the re-audit's fixes (`56ddf74`), then its reviews and their fixes (`a520002`); `0010` on both databases; 5.3 and 5.5 (2026-12-19) | 5.4 and 5.6. Optional: a re-score against the 5.2 targets |
 
 ### Next steps, in order
 
@@ -67,14 +68,12 @@ Read this first in a new session. The phase tables further down hold each task's
    preview of it whose room fails (F5).
 2. **Finish 5.2.** Done 2026-12-19: the reviews ran and their fixes are built (see "The 5.2
    reviews" below). F13 is closed.
-3. **Run `0010` on production**, by the maintainer, followed by the check in
-   `supabase/README.md` → Checking `0010`. It ran on `placeless-dev` on 2026-12-19, and it
-   works with both clients, so it can go any time before the release (5.6 step 5 at the latest).
-4. **5.4 Real devices**, by the maintainer. Run `npm run dev -- --host` and open the LAN
-   address it prints on each phone. The checklist is below.
-5. **5.3 Regenerate DESIGN.md** with `/impeccable document`, which also rewrites
-   `.impeccable/design.json`. Only with the maintainer's OK, since it rewrites DESIGN.md.
-6. **5.5 Status docs.** The list is in the 5.5 row.
+3. **Run `0010`.** Done 2026-12-19, on `placeless-dev` and then production.
+4. **5.3 Regenerate DESIGN.md.** Done 2026-12-19 (see the 5.3 row).
+5. **5.5 Status docs.** Done 2026-12-19 (see the 5.5 row).
+6. **5.4 Real devices**, by the maintainer. Run `npm run dev -- --host` and open the LAN
+   address it prints on each phone. The checklist is below. To try it on a Vercel preview
+   instead, point Preview's Supabase variables at `placeless-dev` first (F5).
 7. **5.6 Release.** Answer D10 first. The steps are in the 5.6 row.
 
 ### Running things locally
@@ -131,10 +130,10 @@ Collected from every phase:
 | F3 | `npm version minor` on 1.2.1 gives **1.3.0**, but every doc and `0009`'s own comments call the redesign v1.4.0, because 1.3.0 was meant for Phase 1 alone. | D10 |
 | F4 | `0009` and the new client must reach production together, and either order breaks rooms in between. After `0009`, the v1.2.1 client's realtime channel (it still listens to `votes`) delivers no events at all, so open tabs stop updating (settings, the round starting, votes) until they reload onto the new client. Before `0009`, the new client fails in the room, because `votes_cast` and `get_my_vote` don't exist yet. There's no down migration, so rolling the client back to v1.2.1 after `0009` gives a room that doesn't update live. `supabase/README.md` used to say only that the vote counts disappear; corrected on 2026-12-15. | 5.6 |
 | F5 | A Vercel preview of `redesign` uses production, which lacks `0009`, so its room fails. To test on a preview, point Preview's env vars at `placeless-dev` first. Otherwise test locally. | 5.6, F1 |
-| F6 | `README.md`, which is public, still lists Framer Motion, "playful spring-based motion" and the deleted `Button`, `Navbar` and `ThemeToggle`. | 5.5 |
-| F7 | `docs/known-issues.md` was last reviewed on 2026-12-12 against `0fc84f0`. It doesn't mention `0009` or that votes are secret, and its "only the navbar overflows" and 614 kB bundle warning are out of date. | 5.5 |
-| F8 | GEMINI.md's Done list still says framer-motion is installed and Inter is loaded, and its Tech Stack still says React 18 and React Router v6. | 5.5 |
-| F9 | `2026-12-12-high-impact-bug-fixes.md` still says "Status: Draft", though everything in it shipped. | 5.5 |
+| F6 | `README.md`, which is public, still lists Framer Motion, "playful spring-based motion" and the deleted `Button`, `Navbar` and `ThemeToggle`. | Fixed 2026-12-19 (5.5): the stack, features, migrations to `0010`, secret votes and the components. |
+| F7 | `docs/known-issues.md` was last reviewed on 2026-12-12 against `0fc84f0`. It doesn't mention `0009` or that votes are secret, and its "only the navbar overflows" and 614 kB bundle warning are out of date. | Fixed 2026-12-19 (5.5): statuses updated for the release, BUG-19 (names) added, the "Still to verify" list renewed. |
+| F8 | GEMINI.md's Done list still says framer-motion is installed and Inter is loaded, and its Tech Stack still says React 18 and React Router v6. | Fixed 2026-12-19 (5.5). |
+| F9 | `2026-12-12-high-impact-bug-fixes.md` still says "Status: Draft", though everything in it shipped. | Fixed 2026-12-19 (5.5). |
 | F10 | `uipro-cli` (tooling) is in `dependencies`, so every Vercel build installs it. | Backlog. Moving or removing it changes dependencies, so ask first. |
 | F11 | `.pyc` files under `.gemini/skills/ui-ux-pro-max/scripts/__pycache__/` are committed, and `.gitignore` has no `__pycache__` line. | Backlog |
 | F12 | Not recorded as run: Phase 3's `/review-animations` and motion reviewer, the second `/break-ui`, and `/impeccable critique` per screen. | Done 2026-12-19 in 5.2 (see "The 5.2 reviews"). The per-screen critique is covered by the re-audit, which went through every screen. |
@@ -485,10 +484,10 @@ in the 5.4 list.
 |---|---|---|---|
 | 5.1 | [Design] Run the final accessibility and quality pass | `/impeccable polish`, `/impeccable audit` | **Done 2026-12-14.** **Scanned:** the six site pages (home, Play, Join, the invite ticket, the rules, the 404) and 16 room states, in night and day, at 375 and 1280px: 88 scans in headless Chrome. The room states were the lobby as host and guest; the round as a player and as the Spy, with vote requests, an error, the Locations sheet, the guess and the Leave dialog; the vote before and after voting; and five results. Each scan checked: text contrast against what's painted behind (including the hatching's darker lines and faded ancestors), input edges, focus rings, targets under 24px, accessible names (from Chrome's accessibility tree), headings, `<main>`, sideways scrolling at 320px, and a Tab walk. **Found and fixed:** (1) The cover's hint "Let go and it covers again" was 4.0:1 over the hatching's darker lines, where small text needs 4.5:1. The cover's words now sit on a patch of plain coral (5.3:1), and the hatching is as strong as before. (2) Between 600 and 979px the create form stacked and stretched the name field across the ticket (740px at 960). From 600px it's one row, as on the ticket lying down, and every form on a ticket is at most 560px wide (`EntryTicket`, `InviteTicket`). (3) Four standalone links were 17–23px tall and passed AA only by spacing: "Back to home", "Create a new room instead", "Read the full rules" and "Source on GitHub". A `::after` gives each a 33–39px tap area without moving anything. (4) `theme-color`, left over from 4.3: the phone's status bar takes the counter's colour. The no-flash script sets it, and `useTheme` keeps it in step, reading the colour from the page so it can't drift from the tokens (7 checks). (5) Three paragraphs that ended on a lone word take `text-pretty`. **After:** none of the 88 scans finds a failure. Every Tab stop shows a ring of at least 3:1, no control lacks a name, and nothing scrolls sideways at 320px. The wide homepage is pixel-identical to before. **Keyboard-only play** (new, 61 checks): a whole game with Tab, Enter, Space, Escape and typing only: create and join, the theme switch, the lobby settings, Start, Make host, holding Space to read the secret, asking for a vote and taking it back, the Spy's guess, the phone's Locations sheet, voting, closing the vote, Next round, New game and leaving. **Reduced motion**, measured on the real elements with full motion as the control: a press keeps its size, the sheet fades instead of rising, the cover fades in place instead of lifting, and the result prints at once. Keyboard actions never animate. **Detector:** Impeccable flagged the hatching (the design's signature), the Play page's display headline (the approved ticket) and Vercel's analytics script, which only Vercel serves. None changed. **Theming:** no raw hex, default palette or inline styles in `src`. **Regression:** every earlier suite still passes: the homepage's 40, the site's 58, the entry flow's 92, the rules page's 53, the Leave dialog's 23, and the room's 273 (stub 31, round 57, vote 45, lobby 49, result 39, wide 52). **Not done:** Impeccable's report upload, which would send the report to its service. Done when: WCAG AA on every pair; keyboard-only play works; reduced motion works |
 | 5.2 | [Design] Re-score against the audit | `/impeccable critique`, impeccable-finish-reviewer, impeccable-motion-reviewer, `/review-animations`, `/break-ui` | **Re-audit in (2026-12-14), fixes built and committed (2026-12-15, `56ddf74`).** The maintainer ran a second audit against the production build (port 4173) and the room harness (port 5191): the "Placeless redesign audit" Claude Doc. Its scores and the 14 changes it asked for are under "The 5.2 re-audit" below, with what was done about each. Decisions D12–D15 were answered for it. **Checked:** lint and build clean; every suite passes after updating it for the intended changes (counts in Where we are); the split still holds (`index` 291 kB, `supabase` 196 kB, `GameRoom` 44 kB); the live invite was tried against `placeless-dev` with a throwaway room, which was then left. **Reviews (2026-12-19):** the motion reviewer, `/review-animations` and `/break-ui` ran, and their fixes are committed (`a520002`), with name rules in the forms and in migration `0010` (see "The 5.2 reviews" below). F13's bare board is kept. **Left:** the location stamps (Later); a re-score against the targets, if the maintainer wants one. Done when: scores meet the targets below, and the build matches the approved comps. |
-| 5.3 | [Docs] Regenerate DESIGN.md from the shipped code | `/impeccable document`, impeccable-documenter, `/learn-taste` (confirm first) | After the 5.2 fixes. It rewrites DESIGN.md and `.impeccable/design.json`, so ask first. Then check that the CLAUDE.md and GEMINI.md token tables still match it. From the 5.2 motion review: DESIGN.md says nothing animates on a keyboard action (Motion, and the list of what never animates), but colours still change on one; it should say nothing moves. Done when: DESIGN.md describes what shipped. |
+| 5.3 | [Docs] Regenerate DESIGN.md from the shipped code | `/impeccable document`, impeccable-documenter, `/learn-taste` (confirm first) | **Done 2026-12-19,** with the maintainer's OK, as a refresh: the North Star, the Overview's voice, the Named Rules and the Do's and Don'ts were kept, and every token, value and component was read again from the code. **Corrected:** button, row and secret-field sizes, rem type sizes and the real fallback faces, the homepage headings (a fixed 56px). **Added, as shipped:** the stub's ink and outline buttons, Stay, the Locations filter, the roomy lobby tile and Settings row, the vote stub's states and Close the vote now, the Spy-side verdict and the outcome stamps, the theme switch, the site header and footer, the outcome board, the room's loading and failed screens; the breakpoints (360 to 1280px, and under 500px tall), long names wrapping, `print-in`, `ease` as the default timing, hover under a fine pointer only, and `press` skipping `aria-disabled`. **Removed:** the serials, the tilt and points during a round. The keyboard wording now says nothing moves (colours still change), in DESIGN.md and in the Hard Rules of CLAUDE.md and GEMINI.md, whose token tables were brought in line (the `press` exemption, `print-in`, the default `ease`, no 70% width, the timer's sizes, which stamps are mono). `.impeccable/design.json` was rewritten to match. **Not canonized, left as found:** the number setting's − and + are glyphs used as icons (DESIGN.md's Don'ts forbid them); `.tnum` in `src/index.css` and the Arial/Roboto stand-in for 700 at 70% width are unused; the direction contract (`.impeccable/surfaces/src-pages-home-jsx.md`) still describes the serials and the tilt. Original note: after the 5.2 fixes. It rewrites DESIGN.md and `.impeccable/design.json`, so ask first. Then check that the CLAUDE.md and GEMINI.md token tables still match it. From the 5.2 motion review: DESIGN.md says nothing animates on a keyboard action (Motion, and the list of what never animates), but colours still change on one; it should say nothing moves. Done when: DESIGN.md describes what shipped. |
 | 5.4 | [Game] Test on real devices | — | By the maintainer, alongside 5.2, with `npm run dev -- --host` on `placeless-dev`. Done when: everything in "Owed on real devices" (Where we are) is checked, which includes the audit's untested list (reduced motion, screen reader, real touch, slow network, 15 players, a full multi-round game with the Spy guessing). |
-| 5.5 | [Docs] Bring the status docs up to date | — | GEMINI.md and CLAUDE.md status sections (and GEMINI.md's history lines and Tech Stack, F8); the requirements doc (D4, the destination wording, and the rules the live game enforces: away players, host handover, the Spy leaving, the next-round minimum, secret votes); `README.md` (F6); `docs/known-issues.md` (F7: `0009`, secret votes, a fresh review date); the bug-fix plan's status line (F9); this plan's Where we are. |
-| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) Mark PR #33 (`redesign` → `dev`, a draft since 2026-12-15) ready and merge it, a fast-forward. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) If `0010` hasn't run on production yet, the maintainer runs it and its check (`supabase/README.md`; it works with both clients). The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0009`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0009` on production, then the verification queries I provide (F4). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0009` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
+| 5.5 | [Docs] Bring the status docs up to date | — | **Done 2026-12-19.** The requirements doc was checked against the code (the client on `redesign` and `0001`–`0010`) and rewritten section by section: the entry and invite tickets, D4 (the Locations list for everyone), away players, the five host-handover paths, the Spy leaving, the next-round minimum, secret votes, name rules, rounds and points, the real schema, grants and functions. `README.md` (F6), `docs/known-issues.md` (F7: statuses for the release, BUG-19 to BUG-22), GEMINI.md's Tech Stack and history lines (F8), the bug-fix plan's status (F9), CLAUDE.md and GEMINI.md's status sections and this plan's Where we are. Also fixed: `supabase/README.md`'s win table (it said the clock running out made the Spy win; it starts the vote) and `docs/placeless-hosting.md` (Preview can use another database; variables take effect on the next deploy). **Found while checking, logged in known-issues as BUG-20 to BUG-28, not fixed:** Next round offered with fewer than 3 players present (20), `leave_room`'s read-then-write host handover (21), `play_again` resetting players outside the end of a game (22), the lobby's − and + glyphs (23), the Leave dialog's "can't rejoin this round" (24; it's until a new game), a guess during the vote and Make host outside the lobby accepted by the server but not offered (25), name length and letters counted differently by the forms and the server (26), idle lobbies deleted with players in them (27, maybe intended), and unused CSS plus a stale design brief (28). Original scope: GEMINI.md and CLAUDE.md status sections (and GEMINI.md's history lines and Tech Stack, F8); the requirements doc (D4, the destination wording, and the rules the live game enforces: away players, host handover, the Spy leaving, the next-round minimum, secret votes); `README.md` (F6); `docs/known-issues.md` (F7: `0009`, secret votes, a fresh review date); the bug-fix plan's status line (F9); this plan's Where we are. |
+| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) Mark PR #33 (`redesign` → `dev`, a draft since 2026-12-15) ready and merge it, a fast-forward. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) `0010` is already on production (2026-12-19). The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0009`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0009` on production, then the verification queries I provide (F4). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0009` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
 | Later | [Design] Draw the 33 destination pictograms (D7) and replace "Ocean Liner" (D5) | `/impeccable shape` | A single-weight SVG set that reads at 24px and full screen; a migration and a client list that match |
 
 ### The 5.2 re-audit (2026-12-14)
@@ -577,7 +576,7 @@ real phones (5.4).
 query; recaptured, the tie reveal prints each total once and nothing prints after the verdict
 but its stamp; every suite passes (counts in Where we are); the worst-case shots were taken
 again and only the intended changes moved. Committed as `a520002`. `0010` ran on
-`placeless-dev` on 2026-12-19; production hasn't had it yet.
+`placeless-dev` and then production on 2026-12-19.
 
 ### Score targets for 5.2 (the audit's scores; the targets are this plan's)
 

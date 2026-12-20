@@ -25,9 +25,9 @@ is discussed and agreed.**
 2. `DESIGN.md` wins for **all visual decisions**.
 3. `DESIGN.md` describes the **Ticket stubs** look, adopted on 2026-12-13 (decisions D1 and
    D2 in `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`). It replaced the
-   purple "alpha-playful" system (Inter, pill buttons, bouncy springs). It is a seed written
-   from the two approved prototypes; re-run `/impeccable document` after the Phase 3–4 build
-   so it records the shipped system.
+   purple "alpha-playful" system (Inter, pill buttons, bouncy springs). It began as a seed
+   written from the two approved prototypes and was regenerated from the shipped code on
+   2026-12-19 (Task 5.3), so it records the system as built.
 
 ---
 
@@ -37,10 +37,10 @@ Mirrored from `GEMINI.md`, annotated with the versions actually installed (`pack
 
 | Layer | Per `GEMINI.md` | Actually installed | Notes |
 |---|---|---|---|
-| Framework | React 18 + Vite | **React 19.2.5**, Vite 8 | Repo is on React 19, not 18 — flagged, not yet reconciled in `GEMINI.md`. |
-| Routing | React Router v6 (`<Routes>`/`<Route>`, **no loaders/actions**) | **react-router-dom 7.15.0** | Keep the behavioral rule: declarative `<Routes>`/`<Route>` only, no data-router loaders/actions. |
-| Styling | Tailwind CSS (Vite plugin) | `@tailwindcss/vite` + `tailwindcss` 4.x | Tailwind **v4** — config lives in `vite.config.js` / `index.css`, no `tailwind.config.js`. |
-| Animation | (motion tokens in `DESIGN.md`) | CSS only (framer-motion uninstalled after Task 4.4) | CSS transitions and keyframes with the motion tokens. A gesture that tracks a finger would need a motion library again: ask first, it's a new dependency. No springs on UI. |
+| Framework | React 19 + Vite 8 | **React 19.2.5**, Vite 8 | `GEMINI.md` was brought up to React 19 on 2026-12-19 (it used to say 18). |
+| Routing | React Router 7, declarative only (`<Routes>`/`<Route>`, **no loaders/actions**) | **react-router-dom 7.15.0** | Keep the behavioral rule: declarative `<Routes>`/`<Route>` only, no data-router loaders/actions. |
+| Styling | Tailwind CSS v4 (Vite plugin) | `@tailwindcss/vite` + `tailwindcss` 4.x | Tailwind **v4** — config lives in `vite.config.js` / `index.css`, no `tailwind.config.js`. |
+| Animation | CSS only, no animation library | CSS only (framer-motion uninstalled after Task 4.4) | CSS transitions and keyframes with the motion tokens. A gesture that tracks a finger would need a motion library again: ask first, it's a new dependency. No springs on UI. |
 | Backend | Supabase (`@supabase/supabase-js` v2) | 2.105.4 | Database, Realtime, RLS. Anon/publishable key only. |
 | Hosting | Vercel (deploy from GitHub `main`) | — | Auto-deploys on push to `main`. |
 | Auth | None — anonymous UUID via `localStorage` (`placeless_player_id`) | — | UUID is internal, never shown to the user. |
@@ -128,9 +128,9 @@ These apply at all times. Do not violate them for any reason.
 - **Never refactor working code** unless explicitly instructed.
 - **Never use inline styles** — Tailwind utility classes only. Patterns a class can't express (perforations, notches, the cover's hatching) are defined once with `@utility` in `src/index.css`.
 - **Never use pill buttons or soft rounded cards** — corners come from the shape tokens: 4px (`rounded-control`) on buttons, inputs, rows, tiles and fields; 10px (`rounded-ticket`) on a whole ticket, stub or sheet. `rounded-full` is for true circles only (notches).
-- **Never bounce** — no springs on UI. Motion uses the motion tokens: `ease-out` for presses, the peek and windows; `ease-drawer` for sheets. No entrance animation on pages or primary actions, nothing animates on a keyboard action, and every motion has a reduced-motion version.
+- **Never bounce** — no springs on UI. Motion uses the motion tokens: `ease-out` for presses, the peek and windows; `ease-drawer` for sheets. No entrance animation on pages or primary actions, nothing moves on a keyboard action (colours may still change), and every motion has a reduced-motion version.
 - **Never use Tailwind's default colour palette or raw hex in components** — use the ticket colour tokens in the table below (`bg-counter`, `bg-coral`, `text-vote-print` …). Counter colours switch between night and day; paper colours never do. Each colour has one job: in the game room, yellow is the vote and coral is you and your secret. After a round, magenta (`bg-magenta`) is the Spy's side, on the verdict and the win table only; nothing is magenta during a round.
-- **Never load a typeface beyond the two** — Archivo (Google Fonts, variable width and weight) sets every word; its width axis does display (66–75%) and body (100%). IBM Plex Mono (500 and 700) sets data only: codes, the timer, totals, points, ranks and stamps (`font-mono`). Never set words in Plex Mono. The data face was added on 2026-12-15 for the 5.2 re-audit.
+- **Never load a typeface beyond the two** — Archivo (Google Fonts, variable width and weight) sets every word; its width axis does display (66–75%) and body (100%). IBM Plex Mono (500 and 700) sets data only: codes, the timer, totals, points, ranks, the footer's build stamp and the homepage's step stamps (`font-mono`); the verdict's stamps are Archivo. Never set words in Plex Mono. The data face was added on 2026-12-15 for the 5.2 re-audit.
 - **Never show a secret uncovered** — the location and the Spy role stay covered until the player presses and holds.
 - **Never install a new dependency** without being explicitly asked.
 
@@ -265,11 +265,12 @@ Every motion here comes with its reduced-motion version.
 |---|---|---|---|
 | `ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | `ease-out` | The peek (220ms open, 160ms close) |
 | `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | `ease-drawer` | A sheet rising on a phone (320ms) |
-| press | scale 0.97 in 140ms `ease-out`; colours in 150ms `ease` | `press` | Anything you press. A keyboard press doesn't move it; reduced motion keeps only the colour change |
+| press | scale 0.97 in 140ms `ease-out`; colours in 150ms `ease` | `press` | Anything you press. A keyboard press doesn't move it, and neither does a button marked `aria-disabled`; reduced motion keeps only the colour change |
 | window opening | 200ms `ease-out`, from 0.97 and transparent | `animate-window-in motion-reduce:animate-fade-in` | Dialogs on wide screens |
 | sheet rising | 320ms `ease-drawer`, from below the screen | `animate-sheet-in motion-reduce:animate-fade-in` | Sheets on phones |
 | the stamp | 180ms `ease-out` from scale 1.18 and transparent, 120ms after the verdict prints; no rotation | `animate-stamp-in motion-reduce:animate-none` | The verdict's side on the result ticket, once per result. Nowhere else |
-| colour change | `ease`, 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
+| print-in | 150ms `ease-out`, from 4px lower and transparent | `animate-print-in` | The result ticket's votes and vote totals as they print, each once. Nowhere else |
+| colour change | `ease` (the default timing, `--default-transition-timing-function`), 150–200ms | `transition-colors duration-200` | Lit/unlit rows, the armed bar, the timer going coral |
 
 All motion is CSS: framer-motion was uninstalled after Task 4.4, and a motion library would be a
 new dependency.
@@ -279,7 +280,7 @@ Under `prefers-reduced-motion`, movement becomes a short fade (`motion-reduce:`)
 Each is a `--text-<token>` in `@theme` with line height, tracking and weight built in. The
 family is `font-archivo`, set on the body, so every page is in Archivo (the `font-archivo` some
 screens still set on their root is now redundant but harmless). Width isn't part of a text
-token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
+token, so condensed roles add `font-stretch-[66%]` (or 75%).
 
 | Token | Size | Weight | Width | Tailwind |
 |---|---|---|---|---|
@@ -294,7 +295,7 @@ token, so condensed roles add `font-stretch-[66%]` (or 70/75%).
 | `{typography.data}` | 13px | 500 | IBM Plex Mono | `font-mono text-data` |
 
 Bigger data takes a display token in Plex Mono 700: the timer and the lobby's code
-`font-mono text-headline font-bold`, code boxes `font-mono text-title font-bold`, vote totals
+`font-mono text-headline font-bold` (the timer drops to 48px under 360px and grows to 84px from 760px), code boxes `font-mono text-title font-bold`, vote totals
 `font-mono text-value font-bold`. `text-serial` is gone, with the serial numbers.
 
 Archivo and IBM Plex Mono load from Google Fonts in `index.html` (Archivo
@@ -374,9 +375,9 @@ In short:
 - Phases 1–4 and Task 5.1 are done. 5.2's re-audit came in on 2026-12-14 (design 4 → 6), and
   its fixes were built and committed on 2026-12-15 (`56ddf74`). Its reviews (motion,
   animations, break-ui) and their fixes were done on 2026-12-19 (`a520002`), with name rules
-  in the forms and in migration `0010`, which ran on `placeless-dev` the same day. Next: 5.4
-  real devices and 5.3; `0010` can run on production any time.
-  The location stamps are Later, with D5.
+  in the forms and in migration `0010`, now on both databases. 5.3 (DESIGN.md regenerated)
+  and 5.5 (status docs) were done the same day. Next: 5.4 real devices, then the release
+  (5.6). The location stamps are Later, with D5.
 - `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
   draft until then.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
@@ -388,15 +389,16 @@ In short:
 Vercel deploys every push to `main`; see **Releases & version numbers** above. The marketing
 site, entry flow, How to Play and the full game room are all live.
 
-**Database:** migrations `0001`–`0008` are all on the production Supabase project. `0005`–`0008`
-were applied on 2026-09-16, 2026-12-12 (`0006`, `0007`) and 2026-12-13; the live game runs on
+**Database:** migrations `0001`–`0008` and `0010` are on the production Supabase project. `0005`–`0008`
+were applied on 2026-09-16, 2026-12-12 (`0006`, `0007`) and 2026-12-13, and `0010` on
+2026-12-19; the live game runs on
 the schema and RPCs that `0001`–`0004` create. A second project, `placeless-dev`, was built
 from `0001`–`0008` on 2026-12-13 for local testing, and `0009` (secret votes) ran there the
 same day; the maintainer's local `.env` points at it. The `redesign` client needs `0009`, and
 the v1.2.1 client stops updating live once `0009` runs, so the two must reach production
-together (the plan's Task 5.6 gives the order). `0010` (name rules) ran on `placeless-dev` on
-2026-12-19 and hasn't run on production yet; it works with both clients, so it can run there
-any time, with the check in `supabase/README.md` → Checking `0010`.
+together (the plan's Task 5.6 gives the order). `0010` (name rules, 2026-12-19) ran on
+`placeless-dev` and then production the same day; it works with both clients, so it didn't
+have to wait for the release.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live
@@ -443,19 +445,21 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
 2. **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out),
    a player who backgrounds the app mid-round, and a refresh mid-game. Live games on
    2026-12-13 already confirmed the round start and the host handover.
-3. **Finish the redesign (Phase 5):** run `0010` on production (any time),
-   5.3 regenerate DESIGN.md, 5.4 real devices (which includes item 2), 5.5 status docs, and
-   5.6 the release with `0009`
-   (which includes item 1). The order and the steps are in the plan's Where we are.
+3. **Finish the redesign (Phase 5):** 5.4 real devices (which includes item 2), then 5.6
+   the release with `0009` (which includes item 1). The order and the steps are in the
+   plan's Where we are.
    Phase 1, the game-night fixes, was merged into `dev` (PR #32) but never released; it
    ships with this release.
+4. **Decide on BUG-20 to BUG-28** (`docs/known-issues.md`, found 2026-12-19). The three that
+   matter most: Next round offered with fewer than 3 players present (client),
+   `leave_room`'s read-then-write host handover and `play_again` resetting players outside
+   the end of a game (both need a migration, so ask first). The rest are small: the lobby's
+   − and + glyphs, the Leave dialog's wording, two server actions the game doesn't offer,
+   name length counting, idle lobbies being cleaned up, and unused CSS. None has been seen
+   in a game.
 
 **Backlog (optional):**
 
-- Reconcile the React 18 / RR v6 wording in `GEMINI.md` with the installed React 19 / RR 7.
-- Update `docs/placeless-requirements.md` (last changed 2026-09-16) to the rules the live game
-  enforces: away players, host handover, the Spy leaving, the next-round minimum and secret
-  votes.
 - `uipro-cli` is tooling but sits in `dependencies`, so Vercel installs it on every build.
   Moving or removing it is a dependency change, so ask first.
 - Committed `.pyc` files under `.gemini/skills/ui-ux-pro-max/scripts/__pycache__/`; add

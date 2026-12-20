@@ -91,10 +91,16 @@ browser (`localStorage` key `placeless_player_id`) — treat it as a **bearer se
 
 ## Win conditions (encoded in the RPCs)
 
-| Outcome | `rooms.winner` | Where |
-|---|---|---|
-| Untied plurality vote lands on the spy | `players` | `cast_vote` |
-| Vote misses (wrong person, or a tie) | `spy` | `cast_vote` |
-| Spy guesses the location correctly | `spy` | `spy_guess` |
-| Spy guesses wrong | `players` | `spy_guess` |
-| Timer expires with no resolution | `spy` | `expire_timer` |
+| Outcome | `rooms.winner` | Points | Where |
+|---|---|---|---|
+| Untied plurality vote lands on the spy | `players` | 1 to each player who voted for the spy | `resolve_votes` |
+| Vote misses (wrong person, a tie, or no votes) | `spy` | 1 to the spy | `resolve_votes` |
+| Spy guesses the location correctly | `spy` | 1 to the spy | `spy_guess` |
+| Spy guesses wrong | `players` | none | `spy_guess` |
+| The spy leaves during the round or the vote | `players` | none | `leave_room` (`0008`) |
+
+The round's clock running out doesn't end the round: `expire_timer` starts the vote. The
+vote closes when everyone present has voted (`_resolve_if_all_voted`, from `cast_vote`),
+after 5 minutes (`expire_vote`) or when the host closes it (`skip_vote`), and each of those
+calls `resolve_votes`. (Until 2026-12-19 this table said the spy won when the clock ran
+out; `expire_timer` has started the vote since `0003`.)

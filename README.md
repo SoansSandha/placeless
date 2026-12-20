@@ -4,7 +4,7 @@
 
 **A free, browser-based multiplayer social deduction game — Spyfall, reimagined for the modern web.**
 
-No accounts. No installs. Share a 4-letter code and play.
+No accounts. No installs. Share a four-character room code and play.
 
 [Live demo](https://placeless.vercel.app) · [Report an issue](https://github.com/SoansSandha/placeless/issues)
 
@@ -16,16 +16,19 @@ No accounts. No installs. Share a 4-letter code and play.
 
 One player is secretly the **Spy**. Everyone else shares a secret **location**. Through
 rounds of pointed questions, the group tries to expose the Spy — while the Spy tries to
-blend in and deduce the location. It's a party game of bluffing and deduction, playable
-over any voice or video call, straight from the browser.
+blend in and deduce the location. It's a party game of bluffing and deduction, played on
+a call or around one table, with everyone on their own phone or laptop.
 
 - **3–15 players** per room
-- **1–10 rounds** per game, with per-player **scoring** and final standings
-- **~33 locations**, one secret role per round
-- **Round timer** (3–15 min) that rolls straight into a vote when it expires
-- **Anyone can call a vote** — it triggers once at least half the room agrees
-- The **Spy can guess the location** at any time to steal the win
-- **Light & dark mode**, fully responsive, playful spring-based motion
+- **1–10 rounds** per game; points carry over from round to round, and the most points wins
+- **33 locations**; every player, the Spy included, can see the full list during a round
+- **Round timer** (3–15 min); when it runs out, the vote starts
+- **Anyone can ask for a vote**: it starts once at least half the players have asked.
+  Players who have been away for over 90 seconds aren't counted
+- **Secret votes**: nobody sees who voted for whom until the round ends
+- The **Spy can guess the location** at any time; a guess ends the round, right or wrong
+- **Night and day themes** that follow the device until you pick one, built for phones and
+  laptops, with a reduced-motion version of every movement
 
 ## Tech stack
 
@@ -33,8 +36,9 @@ over any voice or video call, straight from the browser.
 |---|---|
 | Framework | React 19 + Vite 8 |
 | Routing | React Router 7 (declarative) |
-| Styling | Tailwind CSS v4 (`@theme`, class-based dark mode) |
-| Animation | Framer Motion |
+| Styling | Tailwind CSS v4 (`@theme` tokens, class-based night and day themes) |
+| Type | Archivo and IBM Plex Mono, from Google Fonts |
+| Animation | CSS transitions and keyframes (no animation library) |
 | Backend | Supabase — Postgres, Realtime, Row Level Security |
 | Hosting | Vercel (auto-deploy from `main`) |
 | Analytics | Vercel Web Analytics + Speed Insights |
@@ -57,6 +61,11 @@ There is no auth server; a player's identity is an unguessable UUID kept in thei
 - **Every mutation is a `SECURITY DEFINER` Postgres function (RPC)** authorized on the
   caller's bearer UUID. The anonymous client has no direct `INSERT`/`UPDATE`/`DELETE`.
 - **Roles are assigned server-side only** — the client can never write `is_spy`.
+- **Votes are secret** — the client can't read the `votes` table. During a round it sees
+  only how many votes are in (`rooms_public.votes_cast`) and its own (`get_my_vote`); every
+  vote is revealed by `get_results` once the round ends.
+- **Names are checked on the server** as well as in the form: invisible characters are
+  dropped, and a name needs 2 to 20 characters with at least one letter or number.
 - **Race conditions are handled in SQL** — room joins, host promotion, and vote resolution
   use row locks / single-statement guards so concurrent clients can't corrupt state.
 - **Timers are server-time-gated** — the countdown is anchored to the server clock, and
@@ -80,7 +89,7 @@ cp .env.example .env
 
 # 3. Apply the database migrations
 #    First enable pg_cron (Database → Extensions). Then, in the Supabase SQL Editor,
-#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0008
+#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0010
 
 # 4. Run it
 npm run dev
@@ -97,11 +106,11 @@ npm run dev
 
 ```
 src/
-  components/   Shared UI (Button, Navbar, ThemeToggle, room/*)
-  hooks/        All Supabase access + app hooks (useGameRoom, useRoom, useTheme, ...)
+  components/   Shared UI (SiteHeader, Footer, EntryTicket, InviteTicket, ThemeSwitch, room/*)
+  hooks/        All Supabase access + app hooks (useGameRoom, useRoom, useRoomPreview, useTheme, ...)
   pages/        One file per route
   data/         Static data (locations)
-  lib/          Supabase client init, and small helpers
+  lib/          Supabase client init (loaded on demand), and small helpers
 supabase/
   migrations/   Schema, RLS + column grants, SECURITY DEFINER RPCs, realtime + cleanup cron
 ```
@@ -113,7 +122,10 @@ Routes: `/` · `/play` · `/play/join` · `/play/how-to-play` · `/room/:code`
 Deployed on **Vercel** from the `main` branch. A `vercel.json` rewrites all paths to
 `index.html` so client-side routes (like shared `/room/:code` invite links) resolve on a
 hard refresh. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the Vercel project,
-and apply the Supabase migrations to the same project the deployment points at.
+and apply the Supabase migrations to the same project the deployment points at. Preview
+deployments read the Preview environment's values, so point them at a database that has the
+migrations the previewed branch needs. Both values are built into the site, so a change takes
+effect on the next deployment.
 
 ## License
 

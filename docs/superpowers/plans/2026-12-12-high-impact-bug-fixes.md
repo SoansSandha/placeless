@@ -1,8 +1,11 @@
 # High-Impact Bug Fixes Implementation Plan
 
-**Status:** Draft. The decisions in the next section are needed before any code is written.
-CLAUDE.md requires sign-off for new database functions and schema changes, and Tasks 2 and
-4 include both.
+**Status: done.** All four fixes are live on production: BUG-01 through `0005`, BUG-02
+through `0006`, BUG-03 through `0007` and the heartbeat, and BUG-04 in the client (v1.1.0,
+2026-12-12 and 2026-12-13). Live games on 2026-12-13 confirmed BUG-02's and BUG-03's fixes.
+Still to test in a live game: two games in a row in one room (BUG-01) and a player who
+backgrounds the app (BUG-04); both are on the redesign's real-device list (Task 5.4 of
+`2026-12-13-design-audit-redesign.md`). The rest of this file is the plan as it was written.
 
 **Goal:** Fix the four High issues in [`docs/known-issues.md`](../../known-issues.md):
 - BUG-01: old votes break the next game

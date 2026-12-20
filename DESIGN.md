@@ -43,60 +43,60 @@ colors:
   backdrop-day: "rgba(23, 32, 74, 0.45)"
 typography:
   display:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(46px, 6.6vw, 96px)"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "clamp(2.875rem, 6.6vw, 6rem)"
     fontWeight: 850
     lineHeight: 0.92
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 66"
   headline:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "56px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "3.5rem"
     fontWeight: 850
     lineHeight: 0.9
     letterSpacing: "0em"
     fontVariation: "'wdth' 66"
   title:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "36px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "2.25rem"
     fontWeight: 850
     lineHeight: 1
     letterSpacing: "0em"
     fontVariation: "'wdth' 66"
   value:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "26px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "1.625rem"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "0em"
     fontVariation: "'wdth' 75"
   body-lg:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "18px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 650
     lineHeight: 1.3
     letterSpacing: "0em"
   body:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "1rem"
     fontWeight: 500
     lineHeight: 1.45
     letterSpacing: "0em"
   small:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "13px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.45
     letterSpacing: "0em"
   label:
-    fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "12px"
+    fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "0.14em"
   data:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "13px"
+    fontFamily: "IBM Plex Mono, IBM Plex Mono Fallback, ui-monospace, monospace"
+    fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: "0em"
@@ -117,15 +117,28 @@ components:
     typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "58px"
-    padding: "0 30px"
+    padding: "0 28px"
   button-ink-hover:
     backgroundColor: "{colors.ink-hover}"
+  button-ink-stub:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.white}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.control}"
+    height: "54px"
+    padding: "6px 10px"
+  button-ink-outline:
+    textColor: "{colors.ink}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.control}"
+    height: "54px"
+    padding: "6px 10px"
   button-vote:
     textColor: "{colors.vote-print}"
     typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "54px"
-    padding: "0 28px"
+    padding: "6px 16px"
   button-vote-asked:
     backgroundColor: "{colors.yellow}"
     textColor: "{colors.ink}"
@@ -134,16 +147,30 @@ components:
     typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "54px"
-    padding: "0 22px"
+    padding: "0 16px"
+  button-stay:
+    textColor: "{colors.on-counter}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.control}"
+    height: "54px"
+    padding: "0 28px"
   button-disabled:
     backgroundColor: "{colors.disabled-fill}"
     textColor: "{colors.disabled-text}"
   input:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
+    typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "58px"
     padding: "0 16px"
+  input-filter:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.control}"
+    height: "48px"
+    padding: "0 14px"
   code-box:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
@@ -156,7 +183,7 @@ components:
     typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "52px"
-    padding: "0 16px"
+    padding: "6px 16px"
   player-row-lit:
     backgroundColor: "{colors.yellow}"
     textColor: "{colors.ink}"
@@ -166,9 +193,17 @@ components:
   player-tile:
     backgroundColor: "{colors.row}"
     textColor: "{colors.on-counter}"
+    typography: "{typography.body-lg}"
     rounded: "{rounded.control}"
     height: "78px"
     padding: "13px 14px 12px"
+  player-tile-roomy:
+    backgroundColor: "{colors.row}"
+    textColor: "{colors.on-counter}"
+    typography: "{typography.value}"
+    rounded: "{rounded.control}"
+    height: "112px"
+    padding: "16px 16px 14px"
   notice:
     backgroundColor: "{colors.row}"
     textColor: "{colors.on-counter}"
@@ -180,15 +215,19 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.ticket}"
     padding: "30px 20px 16px"
+  stub-vote:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
   secret-field:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.white}"
     typography: "{typography.headline}"
     rounded: "{rounded.control}"
-    height: "124px"
+    height: "7.75rem"
   place-option:
     backgroundColor: "{colors.row}"
     textColor: "{colors.on-counter}"
+    typography: "{typography.body}"
     rounded: "{rounded.control}"
     height: "48px"
     padding: "6px 12px"
@@ -199,24 +238,42 @@ components:
     backgroundColor: "{colors.coral}"
     textColor: "{colors.ink}"
     rounded: "{rounded.ticket}"
+    padding: "clamp(40px, 4vw, 56px) clamp(24px, 4.2vw, 60px)"
   ticket-stub:
     backgroundColor: "{colors.yellow}"
     textColor: "{colors.ink}"
     rounded: "{rounded.ticket}"
+  verdict-ticket-spy:
+    backgroundColor: "{colors.magenta}"
+    textColor: "{colors.ink}"
+  outcome-stamp-players:
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    padding: "4px 8px"
+  outcome-stamp-spy:
+    backgroundColor: "{colors.magenta}"
+    textColor: "{colors.ink}"
+  theme-switch:
+    textColor: "{colors.on-counter}"
+    rounded: "{rounded.control}"
+    height: "38px"
+    padding: "0 12px"
+  theme-switch-chosen:
+    backgroundColor: "{colors.on-counter}"
+    textColor: "{colors.counter}"
 ---
 
-<!-- Written on 2026-12-13 as a seed from the two prototypes the user approved in Task 2.2 of
-docs/superpowers/plans/2026-12-13-design-audit-redesign.md (the homepage ticket and the round
-screen), and finished the same day for Phase 3. The tokens match src/index.css (Tasks
-2.3–2.5). The lobby, the vote, the verdict ticket, the room bar's connection state, notices,
-the row menu and the number setting are derived from the system and have not been
-prototyped; the user accepted them, and the No Tell Rule's two changes to the round
-prototype, on 2026-12-13. Re-run /impeccable document once Phases 3–4 are built, to capture the shipped
-components. The direction contract is in .impeccable/surfaces/src-pages-home-jsx.md.
-Edited by hand on 2026-12-15 for the 5.2 re-audit fixes: magenta for the Spy's side after a
-round, IBM Plex Mono for data, no tilt and no serials, one name field on the homepage, the
-neutral "Locked in", the live invite and the Leave dialog's Stay. Task 5.3 regenerates the
-whole file from the code. -->
+<!-- Regenerated from the shipped code on 2026-12-19 (Task 5.3 of
+docs/superpowers/plans/2026-12-13-design-audit-redesign.md), refreshing the 2026-12-13 seed
+that was written from the two prototypes approved in Task 2.2 and hand-edited on 2026-12-15
+for the 5.2 re-audit. Every token and value here was read from src/index.css, index.html,
+src/components and src/pages on the redesign branch; the qualitative language (the North
+Star, the Overview, the Named Rules, the Do's and Don'ts) is the user's, kept from the seed
+and reworded only where the code disagrees. The direction contract is in
+.impeccable/surfaces/src-pages-home-jsx.md; where it differs from this file (serial
+numerals, the -1.2deg tilt), the build and this file win. -->
 
 # Design System: Placeless
 
@@ -267,52 +324,55 @@ A cool counter and two saturated paper stocks, with navy ink doing all the print
 counter has a night and a day value; the paper has one.
 
 ### Primary (ticket stock: the same in both themes)
-- **Coral ticket stock** (#ff6b4a): the ticket body on the homepage; in the room, your stub
-  (the room code, your secret, your outcome), the place the Spy picked to guess, and the body
-  of the verdict ticket. Coral means *yours*.
+- **Coral ticket stock** (#ff6b4a): the ticket body on the site pages; in the room, your stub
+  (the room code, your secret, your guess), the place you picked to guess, and the body of the
+  verdict ticket when the players win. On the outcome board, the "Players win" stamp. Coral
+  means *yours*.
 - **Coral hatch** (#e5543a): only the diagonal hatching on the cover that hides a secret.
 
 ### Secondary (ticket stock: the same in both themes)
-- **Yellow stub** (#ffc83d): the homepage's tear-off stub; in the room, everything about the
-  vote: the players asking for one (lit rows), the vote button while your request stands, the
-  vote status, your pick in a vote, your stub after you've voted, and the verdict ticket's
-  stub, which holds the votes. Also text selection.
+- **Yellow stub** (#ffc83d): the site ticket's tear-off stub and the lone stub on the 404 and
+  closed-room pages; in the room, everything about the vote: the players asking for one (lit
+  rows), the vote button while your request stands, the vote status (as a label by day), your
+  pick in a vote, your stub through the vote, and the verdict ticket's stub, which holds the
+  votes. Also text selection on the site pages.
 
 ### The Spy's stock (the same in both themes; after a round only)
 - **Magenta stock** (#f96bee): the Spy's side, on public screens after a round. The verdict
-  ticket's body turns magenta when the Spy wins (coral when the players do), and the homepage
-  and rules page print "Spy wins" on a magenta stamp beside a coral "Players win". Nothing is
-  magenta during a round, on any screen (the No Tell Rule).
+  ticket's body turns magenta when the Spy wins (it stays coral when the players do), and the
+  outcome board on the homepage and rules page prints "Spy wins" on a magenta stamp beside a
+  coral "Players win". Nothing is magenta during a round, on any screen (the No Tell Rule).
 
 ### Neutral: the paper's inks (the same in both themes)
-- **Navy ink** (#17204a): text and borders printed on coral, yellow, magenta or white, and the fill of
-  the secret's field.
+- **Navy ink** (#17204a): text and borders printed on coral, yellow, magenta or white, and the
+  fill of the secret's field.
 - **Ink hover** (#26306a): an ink button under a fine pointer.
-- **Ink on stock** (#3a1f2a): secondary text printed on coral, yellow or magenta (labels, the
-  name at a stub's foot).
+- **Ink on stock** (#3a1f2a): secondary text printed on coral, yellow or magenta (labels,
+  hints, the name at a stub's foot).
 - **Quiet on ink** (#a9b1e0): the hint line inside the navy secret field.
-- **White** (#ffffff): the fill of text inputs and code boxes, and the secret printed on the
-  navy field. The only other white surface is the chosen half of the theme switch by night.
+- **White** (#ffffff): the fill of text inputs, the filter and code boxes, and the secret
+  printed on the navy field. The only other white surface is the chosen half of the theme
+  switch by night.
 - **Placeholder** (#5b6488): placeholder text inside a white input.
 
 ### Neutral: the counter
 
 | Role | By night | By day |
 |---|---|---|
-| Counter: the ground of every page and sheet | #17204a | #d7ddf3 |
+| Counter: the ground of every page, sheet and window | #17204a | #d7ddf3 |
 | Text printed on the counter | white #ffffff | navy ink #17204a |
-| Row: resting player rows, tiles, options, notices | #222c5e | #f2f4fc |
+| Row: resting player rows, tiles, options, notices, the settings row, the outcome board | #222c5e | #f2f4fc |
 | Row hover (fine pointers only) | #2b3670 | #e8ecfa |
 | Row away: an away player, flat and pale | #1b2453 | #e4e8f7 |
 | Perforation holes drawn on the counter | #2e3a75 | #a9b3dc |
-| Quiet text (round, rules, tags, points) | #a9b1e0 | #47528c |
-| Outline quiet: a quiet button's border | #4a5596 | #66719f |
+| Quiet text (round line, rules under controls, tags, points, leads) | #a9b1e0 | #47528c |
+| Outline quiet: a quiet button's border, the theme switch's frame, the row menu's edge | #4a5596 | #66719f |
 | The vote, printed on the counter (vote button at rest, vote status) | yellow #ffc83d | navy ink #17204a, status on a yellow label |
-| Coral printed on the counter (the timer's last 30 seconds) | coral #ff6b4a | deep coral #a82f17 |
-| Focus ring | yellow #ffc83d | navy ink #17204a |
+| Coral printed on the counter (the timer's last 30 seconds, the homepage's step stamps, the rules page's step numbers) | coral #ff6b4a | deep coral #a82f17 |
+| Focus ring on the counter | yellow #ffc83d | navy ink #17204a |
 | A text input on the counter | no border | 3px navy ink border |
 | Disabled button | #222c5e fill, #7a83b8 label | #c9d0ec fill, #5f6896 label |
-| Backdrop behind a sheet | rgba(6, 10, 30, 0.72) | rgba(23, 32, 74, 0.45) |
+| Backdrop behind a sheet or window | rgba(6, 10, 30, 0.72) | rgba(23, 32, 74, 0.45) |
 
 ### Named Rules
 
@@ -356,42 +416,55 @@ night, 3.5 by day). Disabled labels are exempt from 4.5:1 but still clear 3:1 on
 
 **Two voices, each with one job.** **Archivo** (Google Fonts, variable; loaded at width
 62–100% and weight 400–900) sets the words. Its width axis does the work of a display face:
-condensed (66–75%) for display and printed values; normal width (100%) for everything people
-read in sentences. **IBM Plex Mono** (Google Fonts, 500 and 700) sets data only: room codes,
-the timer, vote totals, points and ranks, the homepage's step numbers and the build stamp. Information looks printed; talk looks spoken. While the fonts
-load, stand-ins made from faces already on the device hold their place, so nothing moves when
-they arrive: Arial or Roboto scaled to Archivo's widths, and Courier New (or Menlo, Droid
-Sans Mono or Liberation Mono) set to Plex Mono's line height. system-ui and ui-monospace are
-the last resorts.
+condensed (66% for display, 75% for printed values and the wordmark) and normal width (100%)
+for everything people read in sentences. **IBM Plex Mono** (Google Fonts, 500 and 700) sets
+data only: room codes, the timer, vote totals, points and ranks, the homepage's step stamps
+and the build stamp. Information looks printed; talk looks spoken. While the fonts load,
+stand-ins made from faces already on the device hold their place, so nothing moves when they
+arrive: Arial or Roboto scaled to Archivo's widths at each width and weight in use (measured
+`@font-face` rules at the top of `src/index.css`, none downloaded), and Courier New (or Menlo,
+Droid Sans Mono or Liberation Mono) set to Plex Mono's ascent and descent. system-ui and
+ui-monospace are the last resorts.
 
 ### Hierarchy
-- **Display** (850, 46–96px fluid, line-height 0.92, -0.01em, 66% width): the homepage
-  headline only.
-- **Headline** (850, 44–84px, line-height 0.88–0.95, 66% width): the secret ("Beach",
-  "You're the Spy"), the stub's heading, the verdict, and on the last round the game's result.
-  The homepage's section headings use it from 40px on phones to 64px. The timer and the
-  lobby's room code are this size in Plex Mono 700 (the code 66px from 760px).
-- **Title** (850, 30–36px, line-height 1, 66% width): sheet headings, the "Lock in Beach?" and
-  "Vote for Sam?" lines, the leader line while votes print, the round's verdict under a last
-  round's result. Code boxes are this size in Plex Mono 700.
+- **Display** (850, 46–96px fluid, line-height 0.92, -0.01em, 66% width): the site ticket's
+  headline ("Everyone knows where you are. Except one of you.", "Join room K7RD"), and the
+  closing ticket's heading from 980px.
+- **Headline** (850, 56px, line-height 0.9, 66% width): the secret ("Beach", "You're the
+  Spy"), the stub's "Got a code?", the verdict and on the last round the game's result, the
+  homepage's section headings, the 404 and closed-room headings. The timer and the lobby's room
+  code are this size in Plex Mono 700.
+- **Title** (850, 36px, line-height 1, 66% width): the Locations sheet's heading, the "Lock in
+  Beach?" and "Vote for Sam?" questions, the name under "You voted for", the place under "Your
+  guess", the leader line while votes print, the round's verdict under a last round's result,
+  "Leave this round?", the closing ticket's "Got a code?". The rules page's step headings use it
+  from 30px. Code boxes are this size in Plex Mono 700.
 - **Value** (800, 26px, line-height 1.05, 75% width): printed field values, the cover's "Hold
-  to read", a number setting's value. The homepage's list of the 33 places is body large at
-  700 and 75% width.
-- **Body large** (650, 18px): player names, status lines in the room from 760px, the rules
-  page's text, inputs on a ticket; button labels at 800. The lead under a homepage section
-  heading is body large at 500, in quiet text.
-- **Body** (500, 16px, line-height 1.45, measure ≤ 62ch): status lines, notices, paragraphs.
-- **Small** (600, 13px): the rule under a control, tags beside a name, hints, field errors,
-  the name at a stub's foot.
-- **Label** (700, 12px, 0.14em, uppercase): the label of a printed field ("YOUR SECRET").
-- **Data** (IBM Plex Mono 500, 13px): points and ranks in the standings, the homepage's step
-  numbers, the build stamp. Bigger data (the timer, codes,
+  to read", a number setting's value, the homepage's step headings, the lobby's tile names from
+  760px. Vote totals are this size in Plex Mono 700. The homepage's list of the 33 places is
+  body large at 700 and 75% width.
+- **Body large** (650, 18px, line-height 1.3): player names, the vote lines on the verdict
+  stub, status lines in the room from 760px, the rules page's text (at 500), inputs on a ticket
+  (at 600), the Locations panel's heading (at 800); button labels at 800. The lead under a
+  homepage section heading is body large at 500, in quiet text.
+- **Body** (500, 16px, line-height 1.45, measure ≤ 62ch): status lines on phones, notices,
+  paragraphs, place options (at 650, 800 when picked), the room head's "ROOM K7RD" (at 700,
+  uppercase, 0.04em). A form label on a ticket ("Your name") is body at 700.
+- **Small** (600, 13px, line-height 1.45): the rule under a control, tags beside a name, hints,
+  field errors and stub notes (at 700), the name at a stub's foot (at 700), the terms line, the
+  footer.
+- **Label** (700, 12px, 0.14em, uppercase): the label of a printed field ("YOUR SECRET"),
+  "LEFT" under the timer, the settings row, "STANDINGS", the side stamps.
+- **Data** (IBM Plex Mono 500, 13px, line-height 1.2): points and ranks in the standings, the
+  build stamp; the homepage's "Step 1"–"Step 4" stamps at 700. Bigger data (the timer, codes,
   vote totals) takes a display size in Plex Mono 700.
 
 These nine sizes are the scale. A few named elements keep sizes of their own: the wordmark
-(18–26px), the header links (14–16px) and the theme switch (13–14px), the secret in its field
-(44–66px), the timer on wide screens (84px) and the lobby's code (66px from 760px). Anything
-else uses the nine.
+(18px in the room bar; 26px in the site header, 22px under 360px), the header links (14–16px),
+the theme switch (13–14px), the secret in its field (56px, 66px from 760px; a secret longer
+than 12 characters 44px, 50px from 760px), the timer (48px under 360px, 84px from 760px), the
+lobby's code (66px from 760px), and the rules page's own heading sizes (the page title
+44–84px, step numbers 40–72px, "Who wins a round?" 40–64px). Anything else uses the nine.
 
 ### Named Rules
 
@@ -411,45 +484,61 @@ Phone first. One column up to 480px wide; the content runs top to bottom in the 
 happen (status, then the players, then what you can do, then your ticket).
 
 - **Spacing:** an 8px unit. Rows and tiles sit 6–8px apart; groups 16–24px apart; sections
-  32–48px apart. Page edges are 16–20px on phones and 28–40px on wide screens.
-- **Breakpoints:** 600px (the theme switch moves from the footer into the header; a form on a
-  ticket goes to one row), 760px (the game room becomes
-  a board beside a side column; sheets become windows), 980px (the homepage ticket lies down),
-  1024px (the round opens the Locations list beside the players), 1100px (the side column
-  widens).
-- **Game room frame:** every phase (lobby, round, vote, result) keeps the same frame: the room
-  bar at the top, the players in the middle, and your stub. Only what the stub holds changes.
-- **Game room, phone (< 760px):** one column, max 480px, the coral stub docked at the bottom
-  of the screen above the safe area.
+  32–48px apart. In the game room, page edges are 16–20px on phones, 28px from 760px and 40px
+  from 1100px. The site pages sit in a 1440px frame whose edges grow with the screen
+  (16–96px), around a 1248px column.
+- **Breakpoints:** 360px (under it, the site header tightens to 16px edges and a 22px
+  wordmark, and the timer drops to 48px), 375px (under it, the header's ticket mark goes), 400px (the
+  verdict's facts go to two columns), 600px (the theme switch moves from the footer into the
+  header; a form on a ticket goes to one row), 760px (the game room becomes a board beside a
+  side column; sheets and confirms become windows), 980px (the site ticket lies down), 1024px
+  (the round opens the Locations list beside the players), 1100px (the side column widens),
+  1280px (the homepage's sample round widens its first and last steps). Under 500px tall (a
+  phone held sideways, a zoomed laptop), the docked stub scrolls with the page instead.
+- **Names:** a long name takes a second line rather than being cut short wherever two names
+  could be told apart only at the end: the vote question, "You voted for", the board's tiles
+  from 760px (two lines at most), the verdict's facts, vote lines and totals, and the
+  standings. A phone's player row, the invite's "Who's in" and the name at a stub's foot keep
+  one line and end in an ellipsis. Every name carries `dir="auto"` or sits in `<bdi>`, so a
+  right-to-left name keeps its own order.
+- **Game room frame:** every phase (lobby, round, vote) keeps the same frame: the room bar at
+  the top, the room's head, the status line, the players, and your stub. Only what the stub
+  holds changes. The result keeps the room bar and head and gives the column to the verdict
+  ticket.
+- **Game room, phone (< 760px):** one column, max 480px, with the actions and the coral stub
+  docked together at the bottom of the screen above the safe area; the players scroll under
+  them, divided from the actions by a perforation.
 - **Game room, wide (≥ 760px):** two columns, max 1240px. The players become a board of tiles
-  (`repeat(auto-fill, minmax(176px, 1fr))`) beside a sticky side column holding your stub
-  (290px; 340px from 1100px). The lobby's tiles are roomier, for a laptop on a call: at least
-  112px tall, names at value size over two lines, `minmax(208px, 1fr)`. The lobby prints the
-  room code once, on your stub; the room bar reads "In the lobby".
-- **The round on a laptop (≥ 1024px):** three columns under the room's head, still max 1240px.
-  Who on the left: the vote status, Ask for a vote (full width) and the players as a column of
-  52px rows. Where in the middle (1.6 times as wide): the Locations list, open, its heading
-  level with the vote status, then a line, the filter and the 33 places in three columns
-  running down in alphabetical order. You on the right: your stub. There is no Locations button
-  at this width. The other phases keep the two-column board.
-- **The result:** the stub grows into the verdict ticket and moves to the top of the column,
-  above the standings: full width on phones; from 760px, centred, max 900px wide, upright.
-- **Homepage:** one ticket, max 1248px, lying flat on the counter with its stub to the
-  right. At ≤ 980px it stands upright with the stub below a horizontal perforation. The body
-  creates a room and the stub joins one. One Your name field, on the body beside Create a
-  room, serves both: the stub says "You'll join as Priya." (or "Fill in "Your name" first."),
-  and Enter in the name joins only once a whole code is typed, so it never creates a room by
-  mistake. From 600px each form is at most 560px wide, and Create a room sits beside the name
-  field in one row. Below the ticket, in the same 1248px column and 88–152px apart: the terms line in
-  quiet small text; "A round in thirty seconds", four steps (one column, two from 760px, four
-  from 1100px), each a heading, a line and a real game piece in made-up sample data, at most
-  320px wide (only the first, the stub, can be used: hold it to read "Beach"), each under a
-  "Step 1"–"Step 4" stamp in Plex Mono, and from 1100px all four on one row joined by a
-  perforation; the 33
-  locations in columns (two, then three from 600px, four from 980px, five from 1100px); who
-  wins a round as rows, then the ticket again, compact ("One code gets everyone in.", no
-  printed fields), so a reader at the bottom can start or join without scrolling back, and a
-  link to the rules.
+  (`repeat(auto-fill, minmax(176px, 1fr))`) under a perforation, beside a sticky side column
+  holding your stub (290px; 340px from 1100px). The lobby's tiles are roomier, for a laptop on
+  a call: at least 112px tall, names at value size over up to two lines, `minmax(208px, 1fr)`.
+  The lobby prints the room code once, on your stub; the room head reads "In the lobby".
+- **The round on a laptop (≥ 1024px):** three columns under the room's head, still max 1240px
+  (`1fr 1.6fr 290px`, the stub 340px from 1100px). Who on the left: the vote status, Ask for a
+  vote (full width) and the players as a column of 52px rows. Where in the middle: the
+  Locations list, open, its heading level with the vote status, then a line, the filter and the
+  33 places in three columns running down in alphabetical order. You on the right: your stub.
+  There is no Locations button at this width. The other phases keep the two-column board.
+- **The result:** the verdict ticket takes the top of the column, above the standings: full
+  width on phones; from 760px, centred, max 900px wide, upright. Its facts are one column under
+  400px, two from 400px and three from 760px; the votes and the totals sit side by side from
+  760px (the totals 260px wide).
+- **Homepage:** one ticket, max 1248px, lying flat on the counter with its stub to the right
+  (the body and stub at 900 : 348). At ≤ 980px it stands upright with the stub below a
+  horizontal perforation. The body creates a room and the stub joins one. One Your name field,
+  on the body beside Create a room, serves both: the stub says "You'll join as Priya." (or
+  "Fill in "Your name" first."), and Enter in the name joins only once a whole code is typed,
+  so it never creates a room by mistake. From 600px each form is at most 560px wide, and
+  Create a room sits beside the name field in one row. Below the ticket, in the same 1248px
+  column and 88–152px apart: the terms line in quiet small text; "A round in thirty seconds",
+  four steps (one column, two from 760px, four from 1100px), each a stamp, a heading, a line
+  and a real game piece in made-up sample data, at most 320px wide (only the first, the stub,
+  can be used: hold it to read "Beach"), each under a "Step 1"–"Step 4" stamp in Plex Mono
+  printed in coral on the counter, and from 1100px all four on one row joined by a
+  perforation; the 33 locations in columns (two, then three from 600px, four from 980px, five
+  from 1100px); who wins a round as the outcome board, then the ticket again, compact ("One
+  code gets everyone in.", no printed fields), so a reader at the bottom can start or join
+  without scrolling back, and a link to the rules.
 - **Play and Join:** the same ticket on its own, in the homepage's place. Join without a code
   starts with the cursor in the first code box and the whole stub on screen. An invite link
   opens the invite ticket: the body reads "Join room K7RD" (the code in Plex Mono, printed only
@@ -463,17 +552,18 @@ happen (status, then the players, then what you can do, then your ticket).
   stub (10px corners, notches left and right) with the code boxes and Go to the room, which
   opens the room's own address. A closed room reads "Check the code", says rooms close when
   their last player leaves or after an hour or more with nothing happening, and adds Create a
-  new room under the stub.
+  new room under the stub as a quiet button.
 - **Rules page:** a reference document on the counter, max 1248px. The six steps share one
   left edge; each step's number (condensed, coral printed on the counter, 40–72px) hangs in
   its own column to the left, and on phones sits beside its heading. The text is body large in
   the counter's full text colour, and the key rule in each step is extra bold, so the bold
-  alone reads as the rules. Edge cases are margin
-  notes, a printed label then the case in quiet body text: from 1100px in a third column
-  beside the rule they qualify, below that under it. Lines stay within 45–75 characters.
-  A perforation tears the steps from "Who wins a round?", which is the homepage's outcome
-  board, then the scoring line and its notes, then a quiet Start a game.
-- **Touch targets:** 48px minimum; primary buttons are 54–58px tall.
+  alone reads as the rules. Edge cases are margin notes, a printed label then the case in
+  quiet body text: from 1100px in a third column beside the rule they qualify, below that
+  under it. Lines stay within 62 characters. A perforation tears the steps from "Who wins a
+  round?", which is the homepage's outcome board, then the scoring line and its notes, then a
+  quiet Start a game.
+- **Touch targets:** 48px minimum; primary buttons are 54–58px tall. A standalone text link
+  reaches 8px above and below its words.
 - **Sheets:** on phones a sheet rises from the bottom to 92% of the screen height; from 760px
   it is a centred window (max 860 × 740px). Its height is fixed, so filtering never makes it
   jump.
@@ -487,17 +577,18 @@ happen (status, then the players, then what you can do, then your ticket).
 
 ## Elevation & Depth
 
-Flat. The counter, rows, tiles and controls carry no shadow. A ticket is the only thing that
+Flat. The counter, rows, tiles and controls carry no shadow. Paper is the only thing that
 lifts off the counter, with one soft shadow under it.
 
 **Shadow Vocabulary:**
-- **Ticket on the counter** (`drop-shadow(0 22px 34px rgba(4, 8, 30, 0.5))`): the homepage
-  ticket and the verdict ticket. `drop-shadow` follows the notches; `box-shadow` would not.
+- **Ticket on the counter** (`drop-shadow(0 22px 34px rgba(4, 8, 30, 0.5))`): the site
+  ticket and the verdict ticket. `drop-shadow` follows the notches; `box-shadow` would not, and
+  the notch mask would clip it, so the shadow is cast from the ticket's wrapper.
 - **Stub beside the board** (`drop-shadow(0 18px 28px rgba(4, 8, 30, 0.45))`): the stub in the
-  wide game room.
+  wide game room, the lone yellow stub, and the sample pieces on the homepage.
 - **Docked stub** (`0 -10px 24px rgba(4, 8, 30, 0.35)`): the phone stub, lifting the list that
   scrolls under it.
-- **Backdrop** (`rgba(6, 10, 30, 0.72)`): behind a sheet.
+- **Backdrop** (`rgba(6, 10, 30, 0.72)`): behind a sheet or window.
 - **By day** the same shadows use the ink's hue at lower strength: ticket
   `drop-shadow(0 22px 34px rgba(23, 32, 74, 0.26))`, stub beside the board
   `drop-shadow(0 18px 28px rgba(23, 32, 74, 0.22))`, docked stub
@@ -509,18 +600,22 @@ halos, no hard offset shadows. A menu or a notice on the counter is flat.
 ## Shapes
 
 - **Corners:** 4px on everything you press or read (buttons, inputs, rows, tiles, options, code
-  boxes, notices, menus, the secret's field). 10px on the outside of a whole ticket, stub or
-  sheet; a stub docked to the screen edge rounds only its top corners.
+  boxes, notices, menus, the settings row, stamps, the secret's field). 10px on the outside of
+  a whole ticket, stub, sheet or window; a stub docked to the screen edge, and a sheet on a
+  phone, round only their top corners. Full circles only for notches.
 - **Perforations:** a row of punched holes (radial-gradient circles, 3–4.5px radius at a
   14–22px pitch, spaced to whole holes) in the colour of whatever is behind the paper. They
-  divide a ticket from its stub, the vote bar from the board, a sheet's list from its bar.
-  Between a ticket and its stub the holes run along the seam, centred between the notches.
+  divide a ticket from its stub, the vote bar from the board, a sheet's list
+  from its bar, the cover's lower edge, the rules from "Who wins a round?", and the homepage's
+  four steps. Between a ticket and its stub the holes run along the seam, centred between the
+  notches.
 - **Notches:** half-circles cut from the edge of a ticket where a perforation meets it (10–22px
   radius), masked out of the paper so the counter shows through.
-- **Dotted rules:** inside a ticket, a printed field, a line of a list (who's in, the votes)
-  or the step after the votes may sit under a 3px dotted ink rule.
+- **Dotted rules:** inside a ticket, a printed field, a line of a list (who's in, the totals),
+  the step after the votes, or the "Locked in" field may sit under a 3px dotted ink rule.
 - **Borders:** 3px solid when a border means something (an outline button, an input on stock,
-  the secret's field, a menu's edge). No 1px hairlines.
+  the secret's field, a menu's edge, the theme switch's frame, the side stamp). No 1px
+  hairlines.
 - **Tilt:** none. Nothing is rotated: people type on level paper.
 
 **The No Hairline Rule.** Regions are divided by perforations, notches or a change of paper,
@@ -529,36 +624,42 @@ never by a thin line.
 ## Components
 
 ### Buttons
-Square-cornered (4px), 54–58px tall, label in body-large at 800. Pressing scales to 0.97
-(140ms ease-out); a keyboard press doesn't move it. There is no filled button printed straight
-on the counter: a primary action sits on paper (a stub or a ticket) as an ink button, and the
-counter carries outline buttons only.
+Square-cornered (4px), 54–58px tall, label in body-large at 800, with a 3px edge in every
+state so switching never moves the label. Pressing scales to 0.97 (140ms ease-out) while
+colours change in 150ms `ease`; a keyboard press and a button marked `aria-disabled` don't
+move. There is no filled button printed straight on the counter: a primary action sits on
+paper (a stub or a ticket) as an ink button, and the counter carries outline buttons only.
 - **Ink** (on coral or yellow stock): ink fill, white label; ink hover under a fine pointer.
-  Create a room and Join the room on the homepage; Share invite and Start the round on the
-  lobby stub; every confirm (Lock it in, Vote); Next round on the verdict ticket's stub.
+  On a ticket 58px tall (Create a room, Join the room, Go to the room); on a stub 54px (Share
+  invite until the round can start, Start the round, Lock it in, Vote, Next round or New game).
 - **Ink outline** (on stock): 3px ink border, ink label, no fill. The second action on a stub
-  ("Not yet", Share invite once Start is ready).
+  (Not yet; Share invite once Start is ready, which never swaps places with it).
 - **Vote** (on the counter): by night a 3px yellow border and yellow label; by day a 3px ink
   border and ink label. While your vote request stands it fills yellow with an ink label
-  (the border stays ink by day) and reads "Cancel your vote request".
+  (the border stays ink by day) and reads "Cancel your vote request". The host's armed Close
+  the vote takes the vote's border and label, unfilled.
 - **Quiet** (on the counter): 3px outline-quiet border, label in the counter's text colour.
-  Locations, Not yet, Reload.
+  Locations, Close, Reload, Close the vote now, Not yet, Create a new room, Start a game.
 - **Stay** (on the counter, the Leave confirm only): 3px border and label in the counter's
   text colour, so the safe choice is the one that looks like a button. Leave room beside it
   is a quiet underlined text button.
-- **Disabled:** the theme's disabled fill and label, no press scale, the reason stated as text
-  next to it ("Needs 3 players to start · 2 here").
+- **Disabled:** the theme's disabled fill and label, a transparent edge, no press scale, the
+  reason stated as text next to it ("Needs 3 players to start · 2 here"). A button that should
+  stay reachable is `aria-disabled` rather than `disabled`, so focus can rest on it and hear
+  why.
 
 ### Inputs
-White fill, navy ink text, 4px corners, 48–58px tall, body-large text. On stock they carry a 3px
-ink border; on the counter, none by night and a 3px ink border by day (white on the day
-counter is too close to tell apart). Placeholder in placeholder colour. The code entry is four
-56 × 66px boxes in Plex Mono 700 at title size that advance on each character and accept a
+White fill, navy ink text, 4px corners, body-large text. On a ticket, 58px tall with a 3px ink
+border and a body-at-700 label above ("Your name"); the Locations filter is 48px; on the
+counter, none by night and a 3px ink border by day (white on the day counter is too close to
+tell apart). Placeholder in placeholder colour. Every field is 16px or larger, so a phone
+never zooms in. The code entry is four 56 × 66px boxes in Plex Mono 700 at title size that
+advance on each character, step back on Backspace, move with the arrow keys, and accept a
 pasted code or invite link (`/room/K7RD` or `?code=K7RD`).
 - **Errors:** the message sits under the field in small text at 700, in the colour of the
   surface's text (ink on stock, the counter's text colour on the counter), and says what to do
-  ("Names are 2 to 20 characters."). The field is linked to it and marked invalid. Errors are
-  never coral: coral is you.
+  ("Enter a name of 2 to 20 characters."). The field is linked to it, marked invalid and
+  focused. Errors are never coral: coral is you.
 
 ### Notices
 Flat statements on the counter for errors, lost connections and waiting: a row-fill block (4px
@@ -569,36 +670,40 @@ states ("Waiting for Priya to start the round") are polite status updates. No co
 icon: the words carry it.
 
 ### Player rows and tiles
-- **Row** (phone, and the round on a laptop): 52px tall, row fill: name (body large), tags
-  (small, quiet). No points during play: they're in the standings after each round.
-- **Tile** (wide): 78px tall, name on top, tags below. In the lobby, at least 112px tall with
-  the name at value size.
+- **Row** (phone, and the round on a laptop): 52px tall, row fill: name (body large, one
+  line), tags (small, quiet). No points during play: they're in the standings after each round.
+- **Tile** (wide): 78px tall, name on top (up to two lines), tags below. In the lobby, at least
+  112px tall with the name at value size.
 - **Lit:** a player asking for a vote turns yellow with ink text. **Away:** row-away fill,
-  quiet text. **You:** tagged "You" in text, never by colour. **Host:** tagged "Host".
+  quiet text. **You:** tagged "You" in text, never by colour. **Host:** tagged "Host". Every
+  status is printed as words ("Wants a vote", "Your pick", "Your vote", "Away"); colour only
+  repeats it.
 - **Joining** (lobby): a new player's row appears in place with no entrance animation; the
   status line counts them ("4 here · up to 15").
 - **Picking** (vote): every other player's row is a button. Picking one fills it yellow with
-  ink text and tags it "Your pick"; your own row isn't a button. Nobody's row shows whether
-  they have voted.
+  ink text and tags it "Your pick"; your own row isn't a button. Once you've voted, your choice
+  is tagged "Your vote". Nobody's row shows whether they have voted.
 
 ### Row menu
-The host's actions for a player ("Make host"). A flat panel on the counter: row fill, 3px
-outline-quiet border, 4px corners, no shadow, options 48px tall in body large. It opens under
-the row's menu button and closes on Escape, on a pick, or on a tap outside. On phones it can
-be a short sheet.
+The host's actions for a player ("Make host"), in the lobby only, behind a 48px button drawn
+as three dots (inline SVG). A flat panel on the counter: row fill, 3px outline-quiet border,
+4px corners, no shadow, at least 180px wide, options 48px tall in body large. It opens at once
+under the button and closes on Escape (handing focus back), on a pick, or on a tap outside.
 
 ### Room bar
 The top of every game-room screen.
-- **First line:** the wordmark left (condensed 75%, 800, 18px), Leave right (quiet, underlined
-  on hover). Leave sits apart from everything else so it isn't pressed by mistake.
+- **First line:** the wordmark left (condensed 75%, 800, 18px; not a link, so a stray tap
+  can't drop you out of a round), Leave right (body, 600, quiet, underlined under a fine
+  pointer). Leave sits apart from everything else so it isn't pressed by mistake.
 - **Head:** in the lobby "IN THE LOBBY" alone (the code is on your stub, and there's no round
-  yet); in play the room ("ROOM
-  K7RD", 16–18px, 700, uppercase) with the round under it in quiet small text ("Round 2 of
-  3"); the timer on the right.
-- **Timer:** Plex Mono 700 numerals (56px on phones, 84px wide), with a small uppercase
-  "LEFT" under them. In the last 30 seconds the numerals turn coral printed on the counter
-  (200ms colour change). It doesn't pulse, shake or count louder. Screen readers hear "30
-  seconds left" once.
+  yet); in play the room ("ROOM K7RD", 16px, 18px from 760px, 700, uppercase, one line) with
+  the round under it in quiet small text ("Round 2 of 3", "Round 2 of 3 · Voting"); the timer
+  on the right. The head stays on one line; the timer drops under the room only when larger
+  text leaves no room beside it.
+- **Timer:** Plex Mono 700 numerals (56px on phones, 48px under 360px, 84px from 760px), with a
+  small uppercase "LEFT" under them. It counts the round, then the vote's 5 minutes. In the
+  last 30 seconds the numerals turn coral printed on the counter (200ms colour change). It
+  doesn't pulse, shake or count louder. Screen readers hear "30 seconds left" once.
 - **Connection:** shown only when it fails. The round line gains "· Reconnecting…" at once; if
   the connection hasn't come back after 10 seconds, a notice under the room bar says so and
   offers Reload.
@@ -607,51 +712,68 @@ The top of every game-room screen.
 The line above the players. In the round: "Sam wants a vote · 1 of 2 needed"; while a vote is
 open: "3 of 5 have voted". By night, yellow text; by day, ink text on a yellow label that fits
 the text (4px corners, 3px 8px padding). With nothing live it is quiet text and unlabelled
-("No one has asked for a vote yet").
+("No one has asked for a vote yet"). Under it, the rule in quiet small text ("A vote starts
+when half the players here ask: 2 of 4."). While a vote is open the host also gets Close the
+vote now, after the players, which arms into Not yet and Close the vote.
 
-### Number setting
-The host's round length (3–15 minutes) and rounds (1–10). A printed value (value style,
-tabular, "8 min") between two 48px quiet buttons marked − and + (named "Fewer minutes" and
-"More minutes" for screen readers), each disabled at its limit. The
-settings sit in one row the host can open; other players see the values as plain text.
+### Settings row and number setting
+In the lobby the host's settings sit in one row on the counter: row fill, a "SETTINGS" label
+over "8 min a round · 3 rounds", and Change (Done when open), quiet and underlined. Open, it
+holds two number settings: round length (3–15 minutes) and rounds (1–10). Each is a label over
+a printed value (value style, tabular, "8 min") between two 48px quiet step buttons named
+"Fewer minutes" and "More minutes" (or rounds) for screen readers, each `aria-disabled` at its
+limit. Other players read the summary as plain quiet text ("…, set by the host").
 
 ### Theme switch
 Two printed choices, Dark and Light, in a 3px outline-quiet frame (4px corners); the current
 one is filled in the counter's text colour with the counter colour as its label. 38px tall
-(34px on phones). Until the player picks, the device's setting decides, and the page follows it
-if it changes. The choice is saved and applied before first paint. It sits in the site
-header from 600px and in the footer below that; two copies on one page stay in step. Keyboard focus rings the
-whole frame and underlines the focused word, since a ring round one half would cut into the
-other.
+from 600px (34px below). Until the player picks, the device's setting decides, and the page
+follows it if it changes. The choice is saved and applied before first paint, with the status
+bar's colour. It sits in the site header from 600px and in the footer below that; two copies
+on one page stay in step. Keyboard focus rings the whole frame and underlines the focused
+word, since a ring round one half would cut into the other.
 
-### Site header
-On the marketing and reading pages: the ticket mark (26px) and the wordmark left (condensed
-75%, 800, 26px), then How to play, Join a room and the theme switch inline (16px, 550;
-underlined on hover). No bar, no blur, no pill, no menu button. The current page's link stays
-underlined. Join a room shows at every width, since joining is what most people on a phone
-came to do. Under 600px the theme switch moves to the footer to make room. Under 375px the
-mark goes, and under 360px the page edges (16px), the wordmark (22px) and the gaps tighten so
-it all still fits on one line.
+### Site header and footer
+On the marketing and reading pages, on the counter, scrolling away with the page: the ticket
+mark (26px) and the wordmark left (condensed 75%, 800, 26px), then How to play, Join a room
+and the theme switch inline (14–16px, 550; underlined under a fine pointer). No bar, no blur,
+no pill, no menu button. The current page's link stays underlined. Join a room shows at every
+width, since joining is what most people on a phone came to do; where the ticket is already on
+the page it jumps to the first code box. Under 600px the theme switch moves to the footer to
+make room. Under 375px the mark goes, and under 360px the page edges (16px), the wordmark
+(22px) and the gaps tighten so it all still fits on one line. The footer, in quiet small text,
+holds the Spyfall credit, Source on GitHub and the build stamp (version · commit) in
+Plex Mono; spacing, not a rule, divides it from the page.
 
 ### Printed fields
 A fact on paper: a label (12px, 700, 0.14em, uppercase, ink on stock) over a value (value
 style, ink), under a 3px dotted ink rule with 10px between rule and label. They sit in a row of
-three or four on a ticket ("PLAYERS 3–15", "PRICE Free") and one per line on a stub.
+four on a ticket (two columns under 980px: "LOCATION Secret", "PLAYERS 3–15", "PRICE Free",
+"WHERE On a call or at one table"), and one per line on a stub.
+
+### Outcome board
+Who wins a round, on the homepage and the rules page: one row-fill row per outcome (what
+happened in body large, who scores in quiet body), and the side stamped at the end in an ink
+label on a filled 4px stamp: coral for "Players win", magenta for "Spy wins". From 760px the
+three sit in columns.
 
 ### Signature: the stub and its cover
 A coral stub with a perforated top edge holds the one secret on the screen: a printed field
-("YOUR SECRET") over a navy field, hidden by a hatched coral cover with a perforated lower
-edge. The cover's words, "Hold to read" and the hint "Let go and it covers again", sit on a
-patch of plain coral: over the hatching's darker lines the small hint would fall below 4.5:1. Press and hold lifts the cover (`translateY(-104%)`, 220ms ease-out after a 90ms hold
-delay); letting go drops it (160ms). Letting go mid-lift reverses from where it is. Keyboard:
-Space or Enter held. Screen readers: a click shows it for four seconds and announces it. It
-closes when the page is hidden. Reduced motion swaps the lift for a 120ms fade. While covered,
-the secret is hidden from screen readers and can't be focused, selected or machine-translated.
-The foot carries the player's name.
+("YOUR SECRET") over a navy field (7.75rem tall, 9.75rem from 760px, so larger text grows it
+instead of clipping it), hidden by a hatched coral cover with a perforated lower edge. The
+cover's words, "Hold to read" and the hint "Let go and it covers again", sit on a patch of
+plain coral: over the hatching's darker lines the small hint would fall below 4.5:1. Press and
+hold lifts the cover (`translateY(-104%)`, 220ms ease-out after a 90ms hold delay); letting go
+drops it (160ms). Letting go mid-lift reverses from where it is. Keyboard: Space or Enter held,
+which opens and closes it at once, without moving. Screen readers: a click shows it for four
+seconds and announces it. It closes when the page is hidden or the cover loses focus. Reduced
+motion swaps the lift for a 120ms fade. While covered, the secret is hidden from screen readers
+and can't be focused, selected or machine-translated. The foot carries the player's name.
 
 The Spy's stub is the same stub: the label reads "YOUR SECRET" for everyone, which is true for
 the Spy too, and the field holds "You're the Spy" in the same white headline with the hint
-"Listen for the location in their questions." in quiet on ink.
+"Listen for the location in their questions." in quiet on ink. A location's hint reads
+"Everyone but the Spy has this location."
 
 ### Signature: the stub through the game
 The stub is your ticket. It stays docked in the same place (bottom on phones, beside the board
@@ -659,67 +781,81 @@ from 760px) and only its contents change:
 
 | Phase | The stub holds | Its colour |
 |---|---|---|
-| Lobby | A printed field with the room code (Plex Mono 700, headline size, 66px from 760px; the only place the lobby prints it), Share invite, and for the host Start the round (disabled with its reason until 3 players are here); others read "Waiting for Priya to start" | Coral |
-| Round | Your covered secret; on a laptop, your guess to confirm once you pick a place; after any confirm, "Locked in." for four seconds | Coral |
-| Vote | Your pick, then confirm ("Vote for Sam?"); after voting, "You voted for Sam" as a printed field | Yellow throughout: the vote is yellow |
-| Result | Grows into the verdict ticket | Coral body (magenta when the Spy wins), yellow stub |
+| Lobby | A printed field with the room code (Plex Mono 700, headline size, 66px from 760px; the only place the lobby prints it), Share invite ("Link copied" for a moment after), and for the host Start the round (disabled with its reason until 3 players are here, then the ink button, with "4 here · ready to start" under it); others read "Waiting for Priya to start" | Coral |
+| Round | Your covered secret; on a laptop, your guess to confirm once you pick a place; after any confirm, "YOUR GUESS", the place and "Locked in." in a dotted field for four seconds | Coral |
+| Vote | "Pick a player" with a disabled Vote; your pick, then confirm ("Vote for Sam?"); after voting, "You voted for Sam" as a printed field and "Everyone's votes are shown when the vote closes." | Yellow throughout: the vote is yellow |
+| Result | Becomes the verdict ticket | Coral body (magenta when the Spy wins), yellow stub |
 
 ### Signature: pick, then confirm
-A consequential choice (the Spy's guess, the vote) is two steps. Picking an option fills it;
-the bottom bar then turns into a stub that names the choice with Not yet and the confirm
-button. Nothing is sent until the confirm.
+A consequential choice (the Spy's guess, the vote, the host closing a vote) is two steps.
+Picking an option fills it; the bottom bar then turns into a stub that names the choice with
+Not yet and the confirm button. Nothing is sent until the confirm.
 - **The guess:** everyone opens the same Locations sheet from the same quiet button, and at
-  rest it looks the same for everyone (the No Tell Rule). Picking a place does the same for
-  every player: it fills coral, and the bar turns into a coral stub ("Lock in Beach?", "If
-  you're the Spy, this ends the round, right or wrong.") with Not yet and Lock it in. The words
-  are true whoever reads them. Confirming does the same for every player too: the sheet closes
-  and your stub shows "YOUR GUESS", the place, and "Locked in." in a dotted box, in place, for
-  four seconds. Only the Spy's confirm sends a guess, which ends the round for everyone; anyone
-  else's sends nothing, and nothing on the screen says which happened. A filter above the list
-  narrows it; Enter picks the first match and moves focus to the confirm. On a laptop the list
-  is open beside the players, and the confirm is your own stub, as in the vote: it reads "YOUR
+  rest it looks the same for everyone (the No Tell Rule): the heading, a line saying only the
+  Spy's guess counts, the filter, the places (two columns on phones, four in the window), and a
+  bar with Close and a disabled Lock it in. Picking a place does the same for every player: it
+  fills coral, and the bar turns into a coral stub ("Lock in Beach?", "If you're the Spy, this
+  ends the round, right or wrong.") with Not yet and Lock it in. The words are true whoever
+  reads them. Confirming does the same for every player too: the sheet closes and your stub
+  shows "YOUR GUESS", the place, and "Locked in." in a dotted field, in place, for four seconds.
+  Only the Spy's confirm sends a guess, which ends the round for everyone; anyone else's sends
+  nothing, and nothing on the screen says which happened. A filter above the list narrows it;
+  Enter picks the first match and moves focus to the confirm. Tapped open on a touch screen,
+  focus starts on the heading so the keyboard doesn't cover the list. On a laptop the list is
+  open beside the players, and the confirm is your own stub, as in the vote: it reads "YOUR
   GUESS" with Not yet and Lock it in, at the covered stub's height, and Not yet hands focus
   back to the place.
 - **The vote:** the players' board is the list. Picking a player fills their row yellow, and
-  the bar turns into a yellow stub ("Vote for Sam?", "You can't change it after.") with Not
-  yet and Vote. The question names the pick, so the button just says Vote and never wraps or
-  cuts a name short; screen readers hear "Vote for Sam".
+  the yellow stub asks "Vote for Sam?" ("You can't change it after.") with Not yet and Vote.
+  The question names the pick in full, wrapping a long name to a second line, so the button
+  just says Vote and never wraps; screen readers hear "Vote for Sam".
 
 ### Signature: the verdict ticket
 The result is printed on a ticket, the biggest paper in the game, and its body is coloured by
 side: coral when the players win, magenta when the Spy does. Above the headline the side is
-stamped in ink: "PLAYERS WIN" or "SPY WINS" in a 3px ink box. The headline is the verdict, written for the player
-reading it ("You caught the Spy.", "You got away with it."), then the Spy's name, then printed
-fields: THE SPY, THE LOCATION and, if the Spy guessed, THE GUESS ("Beach · Right"). On the
-last round "LAST ROUND" is printed beside the stamp, and the headline is the game's result
-("You win the game.", "Priya wins the game.", "Priya and Sam share the win."), with the round's
-verdict under it at title size. The perforated yellow stub holds the vote: one line per voter
-("Priya voted for Sam") and the totals in Plex Mono. Under a dotted rule after the votes, the
-host's Next round (or New game) is an ink button; everyone else reads "Waiting for Priya to
-start the next round". The foot carries only your name: the room and round are in the room
-bar above. The standings follow under the ticket as player rows, ranks and points in Plex
-Mono.
+stamped in ink: "PLAYERS WIN" or "SPY WINS" in a 3px ink box. The headline is the verdict,
+written for the player reading it ("You caught the Spy.", "You got away with it.", "The Spy
+left."), then a line that says why, then printed fields: THE SPY,
+THE LOCATION and, if the Spy guessed, THE GUESS ("Beach · Right"). On the last round "LAST
+ROUND" is printed before the stamp, and the headline is the game's result ("You win the
+game.", "Priya wins the game.", "Priya and Sam share the win."), with the round's verdict under
+it at title size. The perforated yellow stub holds the vote: one line per voter ("Priya voted
+for Sam") and the totals beside them, names in body large and counts in Plex Mono. Under a
+dotted rule after the votes, the host's Next round (or New game) is an ink button; everyone
+else reads "Waiting for Priya to start the next round". If fewer than 3 players are left, it
+says the game can't go on and offers New game. The foot carries only your name: the room and
+round are in the room bar above. The standings follow under the ticket as player rows (two
+columns from 760px), ranks and points in Plex Mono data, the leaders tagged "Winner" after the
+last round.
 
 **The reveal:** the votes print one at a time, 400ms apart (all of them within 4 seconds in a
 big room), each fading in over 150ms with a 4px rise. Meanwhile the body reads "COUNTING THE
 VOTES…" over the leader ("Sam leads with 2 votes", "Priya and Sam have 1 vote each"), and the
-totals count up beside the votes, so the wait reads as suspense, not a stall. The full list of
-totals is laid out unseen underneath, so the stub never grows. Then the verdict prints in the
-same place and the body takes its side's colour (200ms), and 120ms later the side's stamp
-lands: from 1.18 times its size and transparent, in 180ms ease-out, with no rotation and no
-overshoot. It's the game's one stamp motion. Nothing else moves. Under reduced motion everything appears
-at once. Screen readers hear the verdict once, after the votes.
+totals count up beside the votes, a name printing in only with its first vote, so the wait
+reads as suspense, not a stall. The full list of totals is laid out unseen underneath, so the
+stub never grows. Then the verdict prints in the same place and the body takes its side's
+colour (200ms), and 120ms later the side's stamp lands: from 1.18 times its size and
+transparent, in 180ms ease-out, with no rotation and no overshoot. It's the game's one stamp
+motion. Next round and the standings are simply there when the verdict prints; nothing else
+moves. Under reduced motion everything appears at once. Screen readers hear the verdict once,
+after the votes.
 
 ### Motion vocabulary
 - **ease-out** `cubic-bezier(0.23, 1, 0.32, 1)`: presses (140ms), the peek (220/160ms),
-  windows opening (200ms, from scale 0.97 and transparent).
+  windows opening (200ms, from scale 0.97 and transparent), the reveal's print (150ms).
 - **ease-drawer** `cubic-bezier(0.32, 0.72, 0, 1)`: a sheet rising on a phone (320ms).
-- **ease** 150–200ms: colour changes (lit, armed, picked, low time, the verdict's side).
-- **The reveal:** 150ms fades, 400ms apart, once per result.
+- **ease** 150–200ms: colour changes (lit, armed, picked, low time, the verdict's side). It is
+  the default timing for every colour transition; movement always names its own curve.
+- **The reveal:** 150ms prints with a 4px rise, 400ms apart, once per result.
 - **The stamp:** the verdict's side lands 120ms after the verdict prints, 180ms ease-out from
   scale 1.18 and transparent. Once per result, and used nowhere else.
+- **Fade-in** (150ms `ease`): the reduced-motion version of windows and sheets, and the
+  backdrop behind them. Nothing animates out: a closed dialog goes at once.
 - Every motion has a reduced-motion version: a short fade or nothing. Nothing loops, and
-  nothing animates on a keyboard action.
+  nothing moves on a keyboard action: the peek, a sheet or a confirm opened from the keyboard
+  appears at once, and a keyboard press doesn't shrink a button. Colours still change.
+- Hover colours apply only under a fine pointer (a mouse or trackpad), so nothing stays lit
+  after a tap.
 
 ## Do's and Don'ts
 
@@ -737,10 +873,11 @@ at once. Screen readers hear the verdict once, after the votes.
 - **Do** make every message true for whoever reads it, Spy or not.
 - **Do** make consequential actions pick-then-confirm.
 - **Do** use 4px corners on controls and 10px on a whole ticket or sheet.
-- **Do** show the focus ring (3px, 3px offset) in yellow on the night counter and in ink on the
-  day counter and on stock.
+- **Do** show the focus ring (3px, 3px offset; 2px on rows and places) in yellow on the night
+  counter and in ink on the day counter and on stock.
 - **Do** say what went wrong and what to do next in words, on a flat notice.
 - **Do** keep the tickets identical by night and by day; only the counter changes.
+- **Do** let a name wrap to a second line where two names could differ only at the end.
 
 ### Don't:
 - **Don't** use pill buttons, large rounded cards, or any radius above 10px.
@@ -751,7 +888,7 @@ at once. Screen readers hear the verdict once, after the votes.
 - **Don't** print props that say nothing (serial numbers, a constant stamp); a ticket's marks
   carry information or go.
 - **Don't** use springs or bounce on UI, entrance animations on pages or primary actions,
-  looping animations (no pulsing timer), or any animation on a keyboard-triggered action.
+  looping animations (no pulsing timer), or any movement on a keyboard-triggered action.
 - **Don't** draw hairline dividers, coloured halos or hard offset shadows.
 - **Don't** fill a surface with white except a text input, a code box, or the chosen half of
   the theme switch by night.

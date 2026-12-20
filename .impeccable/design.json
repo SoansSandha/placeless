@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T20:14:22.826Z",
+  "generatedAt": "2026-12-20T05:00:54.000Z",
   "title": "Design System: Placeless",
   "extensions": {
     "colorMeta": {
@@ -47,6 +47,21 @@
           "#c59f48",
           "#e2c689",
           "#ffedc5"
+        ]
+      },
+      "magenta": {
+        "role": "tertiary",
+        "displayName": "Magenta stock (the Spy's side)",
+        "canonical": "#f96bee",
+        "tonalRamp": [
+          "#2a0027",
+          "#520a4c",
+          "#7d1a74",
+          "#a82e9c",
+          "#d046c4",
+          "#f96bee",
+          "#fca6f5",
+          "#fedcfb"
         ]
       },
       "ink": {
@@ -322,7 +337,7 @@
       "disabled-text": {
         "role": "neutral",
         "displayName": "Disabled label (night)",
-        "canonical": "#6871a3",
+        "canonical": "#7a83b8",
         "tonalRamp": [
           "#080a17",
           "#1f2339",
@@ -537,7 +552,7 @@
       "disabled-text-day": {
         "role": "neutral",
         "displayName": "Disabled label (day)",
-        "canonical": "#6f78a6",
+        "canonical": "#5f6896",
         "tonalRamp": [
           "#080a16",
           "#202338",
@@ -558,39 +573,39 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "the homepage headline only."
+        "purpose": "The site ticket's headline; the closing ticket's heading from 980px."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "the timer, the secret (\"Beach\", \"You're the Spy\"), the stub's heading, the room code, the verdict."
+        "purpose": "The secret, the verdict, the stub's heading, the homepage's section headings; in Plex Mono 700, the timer and the lobby's code."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "sheet headings, the \"Guess Beach?\" and \"Vote for Sam?\" lines."
+        "purpose": "Sheet headings, the confirm questions, the leader line; in Plex Mono 700, the code boxes."
       },
       "value": {
         "displayName": "Value",
-        "purpose": "printed field values, the cover's \"Hold to read\", a number setting's value."
+        "purpose": "Printed field values, the cover's \"Hold to read\", a number setting; in Plex Mono 700, vote totals."
       },
       "body-lg": {
         "displayName": "Body large",
-        "purpose": "player names; button labels at 800."
+        "purpose": "Player names, status lines from 760px, the rules text, inputs on a ticket; button labels at 800."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "status lines, notices, paragraphs."
+        "purpose": "Status lines on phones, notices, paragraphs, place options."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "the rule under a control, tags beside a name, hints, field errors."
+        "purpose": "Rules under controls, tags, hints, field errors, the name at a stub's foot."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "the label of a printed field (\"YOUR LOCATION\")."
+        "purpose": "The label of a printed field, uppercase at 0.14em; the side stamps."
       },
-      "serial": {
-        "displayName": "Serial",
-        "purpose": "serial numbers, points, the build stamp."
+      "data": {
+        "displayName": "Data",
+        "purpose": "IBM Plex Mono: points, ranks, the step and build stamps."
       }
     },
     "shadows": [
@@ -598,13 +613,13 @@
         "name": "ticket",
         "value": "drop-shadow(0 22px 34px rgba(4, 8, 30, 0.5))",
         "day": "drop-shadow(0 22px 34px rgba(23, 32, 74, 0.26))",
-        "purpose": "The homepage ticket and the verdict ticket. A filter, so it follows the notches."
+        "purpose": "The site ticket and the verdict ticket. A filter on the wrapper, so it follows the notches."
       },
       {
         "name": "stub",
         "value": "drop-shadow(0 18px 28px rgba(4, 8, 30, 0.45))",
         "day": "drop-shadow(0 18px 28px rgba(23, 32, 74, 0.22))",
-        "purpose": "The stub beside the board in the wide game room."
+        "purpose": "The stub beside the board in the wide game room, the lone yellow stub, and the homepage's sample pieces."
       },
       {
         "name": "docked",
@@ -623,7 +638,7 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Presses, the peek, windows opening."
+        "purpose": "Presses, the peek, windows opening, the reveal's print."
       },
       {
         "name": "ease-drawer",
@@ -631,42 +646,64 @@
         "purpose": "A sheet rising on a phone."
       },
       {
+        "name": "default-transition-timing",
+        "value": "ease",
+        "purpose": "Every colour transition (--default-transition-timing-function). Movement names its own curve."
+      },
+      {
         "name": "press",
         "value": "scale 0.97, 140ms ease-out; colours 150ms ease",
-        "purpose": "Anything you press. No movement on a keyboard press; reduced motion keeps only the colour change."
+        "purpose": "Anything you press. No shrink on a keyboard press (:focus-visible) or an aria-disabled button; reduced motion keeps only the colour change."
       },
       {
         "name": "peek",
         "value": "translateY(-104%), 220ms ease-out after a 90ms hold; 160ms back",
-        "purpose": "The cover lifting off the secret. Reduced motion: a 120ms fade."
+        "purpose": "The cover lifting off the secret. Opens at once from the keyboard. Reduced motion: a 120ms fade."
       },
       {
         "name": "window-in",
         "value": "200ms ease-out from scale 0.97 and transparent",
-        "purpose": "A dialog opening from 760px. Reduced motion: fade-in."
+        "purpose": "A dialog opening from 760px. Reduced motion: fade-in. None when opened from the keyboard."
       },
       {
         "name": "sheet-in",
         "value": "320ms ease-drawer from translateY(100%)",
-        "purpose": "A sheet rising on a phone. Reduced motion: fade-in."
+        "purpose": "A sheet rising on a phone. Reduced motion: fade-in. None when opened from the keyboard."
       },
       {
         "name": "fade-in",
         "value": "150ms ease from transparent",
-        "purpose": "The reduced-motion version of windows and sheets."
+        "purpose": "The reduced-motion version of windows and sheets, and the backdrop."
       },
       {
         "name": "colour-change",
-        "value": "150–200ms ease",
-        "purpose": "Lit, armed, picked, the timer going coral."
+        "value": "150-200ms ease",
+        "purpose": "Lit, armed, picked, the timer going coral, the verdict's side."
       },
       {
-        "name": "reveal",
-        "value": "150ms fade with a 4px rise, 400ms apart, within 4s in total",
-        "purpose": "The votes printing one by one at the result. Reduced motion: all at once."
+        "name": "print-in",
+        "value": "150ms ease-out from transparent and 4px down; 400ms apart, within 4s in total",
+        "purpose": "The votes and the verdict printing at the result. Reduced motion: all at once."
+      },
+      {
+        "name": "stamp-in",
+        "value": "180ms ease-out, 120ms delay, from scale 1.18 and transparent",
+        "purpose": "The verdict's side landing, once per result. Reduced motion: none."
       }
     ],
     "breakpoints": [
+      {
+        "name": "tight-phone",
+        "value": "360px"
+      },
+      {
+        "name": "header-mark",
+        "value": "375px"
+      },
+      {
+        "name": "verdict-facts-two",
+        "value": "400px"
+      },
       {
         "name": "site-header",
         "value": "600px"
@@ -676,12 +713,24 @@
         "value": "760px"
       },
       {
-        "name": "home-ticket-lies-down",
+        "name": "ticket-lies-down",
         "value": "980px"
+      },
+      {
+        "name": "round-three-columns",
+        "value": "1024px"
       },
       {
         "name": "room-wider",
         "value": "1100px"
+      },
+      {
+        "name": "sample-round-wide",
+        "value": "1280px"
+      },
+      {
+        "name": "short-screen-undock",
+        "value": "max-height 500px"
       }
     ]
   },
@@ -690,85 +739,94 @@
       "name": "Ink Button",
       "kind": "button",
       "refersTo": "button-ink",
-      "description": "The primary action, always printed on paper (a stub or a ticket).",
-      "html": "<div class=\"ds-paper\"><button class=\"ds-btn-ink\">Start the round</button></div>",
-      "css": ".ds-paper { background: #ff6b4a; padding: 20px; border-radius: 10px; } .ds-btn-ink { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; height: 58px; border: 0; background: #17204a; color: #ffffff; } .ds-btn-ink:focus-visible { outline: 3px solid #17204a; outline-offset: 3px; } @media (hover: hover) { .ds-btn-ink:hover { background: #26306a; } } .ds-btn-ink:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-ink:active:not(:focus-visible) { scale: none; } }"
+      "description": "The primary action, always printed on paper: 58px on a ticket, 54px on a stub, with an ink outline beside it for the second action.",
+      "html": "<div class=\"ds-paper\"><button class=\"ds-btn-ink\">Start the round</button> <button class=\"ds-btn-ink-outline\">Not yet</button></div>",
+      "css": ".ds-paper { display: flex; gap: 10px; background: #ff6b4a; padding: 20px; border-radius: 10px; } .ds-btn-ink { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 54px; padding: 6px 16px; border-radius: 4px; border: 3px solid transparent; font-size: 18px; line-height: 1.1; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; padding: 0 28px; min-height: 58px; border-color: #17204a; background: #17204a; color: #ffffff; } .ds-btn-ink-outline { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 54px; padding: 6px 16px; border-radius: 4px; border: 3px solid transparent; font-size: 18px; line-height: 1.1; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; border-color: #17204a; background: transparent; color: #17204a; } .ds-btn-ink:focus-visible, .ds-btn-ink-outline:focus-visible { outline: 3px solid #17204a; outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-btn-ink:hover { background: #26306a; border-color: #26306a; } } .ds-btn-ink:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-ink:active { scale: none; } } .ds-btn-ink-outline:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-ink-outline:active { scale: none; } }"
     },
     {
       "name": "Vote Button",
       "kind": "button",
       "refersTo": "button-vote",
-      "description": "Ask for a vote, on the counter. Fills yellow while your request stands.",
+      "description": "Ask for a vote, on the counter: yellow by night, ink by day; fills yellow while your request stands.",
       "html": "<button class=\"ds-btn-vote\" aria-pressed=\"false\">Ask for a vote</button> <button class=\"ds-btn-vote\" aria-pressed=\"true\">Cancel your vote request</button>",
-      "css": ".ds-btn-vote { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; border: 3px solid var(--counter-vote-print, #ffc83d); background: transparent; color: var(--counter-vote-print, #ffc83d); } .ds-btn-vote[aria-pressed=\"true\"] { background: #ffc83d; color: #17204a; } .ds-btn-vote:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-vote:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-vote:active:not(:focus-visible) { scale: none; } }"
+      "css": ".ds-btn-vote { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 54px; padding: 6px 16px; border-radius: 4px; border: 3px solid transparent; font-size: 18px; line-height: 1.1; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; border-color: var(--counter-vote-print, #ffc83d); background: transparent; color: var(--counter-vote-print, #ffc83d); } .ds-btn-vote[aria-pressed=\"true\"] { background: #ffc83d; color: #17204a; } .ds-btn-vote:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-vote:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-vote:active { scale: none; } }"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Secondary actions on the counter: Locations, Not yet, Reload.",
-      "html": "<button class=\"ds-btn-quiet\">Locations</button> <button class=\"ds-btn-quiet\" disabled>Waiting</button>",
-      "css": ".ds-btn-quiet { font-family: \"Archivo\", system-ui, sans-serif; height: 54px; padding: 0 28px; border-radius: 4px; font-size: 18px; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; border: 3px solid var(--counter-outline-quiet, #4a5596); background: transparent; color: var(--counter-text, #ffffff); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-quiet:disabled { border-color: transparent; background: var(--counter-disabled-fill, #222c5e); color: var(--counter-disabled-text, #6871a3); cursor: not-allowed; } .ds-btn-quiet:not(:disabled):active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet:not(:disabled):active:not(:focus-visible) { scale: none; } }"
+      "description": "Outline actions on the counter (Locations, Close, Reload), and the disabled state with its reason beside it.",
+      "html": "<button class=\"ds-btn-quiet\">Locations</button> <button class=\"ds-btn-quiet\" aria-disabled=\"true\">Start the round</button>",
+      "css": ".ds-btn-quiet { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 54px; padding: 6px 16px; border-radius: 4px; border: 3px solid transparent; font-size: 18px; line-height: 1.1; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; border-color: var(--counter-outline-quiet, #4a5596); background: transparent; color: var(--counter-text, #ffffff); } .ds-btn-quiet[aria-disabled=\"true\"] { border-color: transparent; background: var(--counter-disabled-fill, #222c5e); color: var(--counter-disabled-text, #7a83b8); cursor: not-allowed; } .ds-btn-quiet:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-btn-quiet:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet:active { scale: none; } }"
     },
     {
       "name": "Text Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "White field, ink text. A 3px ink border on stock, and on the day counter.",
-      "html": "<label class=\"ds-label\">Your name <input class=\"ds-input\" placeholder=\"e.g. Sam\"></label>",
-      "css": ".ds-label { font-family: \"Archivo\", system-ui, sans-serif; display: grid; gap: 8px; font-size: 15px; font-weight: 700; color: var(--counter-text, #ffffff); } .ds-input { font-family: \"Archivo\", system-ui, sans-serif; height: 58px; padding: 0 16px; border: 3px solid var(--counter-input-edge, transparent); border-radius: 4px; background: #ffffff; color: #17204a; font-size: 19px; } .ds-input::placeholder { color: #5b6488; } .ds-input:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; }"
+      "description": "The name field on a ticket: white, ink text, a 3px ink border, a body-at-700 label, the error in ink under it.",
+      "html": "<div class=\"ds-paper-in\"><label class=\"ds-label\" for=\"ds-name\">Your name</label><input id=\"ds-name\" class=\"ds-input\" aria-invalid=\"true\" aria-describedby=\"ds-err\" value=\"P\"><p id=\"ds-err\" class=\"ds-err\">Enter a name of 2 to 20 characters.</p></div>",
+      "css": ".ds-paper-in { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; background: #ff6b4a; padding: 24px; border-radius: 10px; color: #17204a; max-width: 380px; } .ds-label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 700; } .ds-input { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; box-sizing: border-box; width: 100%; height: 58px; padding: 0 16px; border: 3px solid #17204a; border-radius: 4px; background: #ffffff; color: #17204a; caret-color: #17204a; font-size: 18px; font-weight: 600; } .ds-input::placeholder { color: #5b6488; } .ds-input:focus-visible { outline: 3px solid #17204a; outline-offset: 3px; } .ds-err { margin: 8px 0 0; font-size: 13px; line-height: 1.45; font-weight: 700; }"
+    },
+    {
+      "name": "Code Boxes",
+      "kind": "input",
+      "refersTo": "code-box",
+      "description": "The room code as four 56 x 66px boxes in Plex Mono 700, on the yellow stub.",
+      "html": "<div class=\"ds-codes\"><input class=\"ds-code\" value=\"K\" aria-label=\"Room code, character 1 of 4\"><input class=\"ds-code\" value=\"7\" aria-label=\"Room code, character 2 of 4\"><input class=\"ds-code\" value=\"R\" aria-label=\"Room code, character 3 of 4\"><input class=\"ds-code\" aria-label=\"Room code, character 4 of 4\"></div>",
+      "css": ".ds-codes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 254px; background: #ffc83d; padding: 24px; border-radius: 10px; } .ds-code { font-family: \"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, monospace; box-sizing: border-box; width: 100%; min-width: 0; height: 66px; padding: 0; border: 3px solid #17204a; border-radius: 4px; background: #ffffff; color: #17204a; text-align: center; text-transform: uppercase; font-size: 36px; line-height: 1; font-weight: 700; } .ds-code:focus-visible { outline: 3px solid #17204a; outline-offset: 3px; }"
     },
     {
       "name": "Player Row",
       "kind": "custom",
       "refersTo": "player-row",
-      "description": "A player on the counter: resting, lit (asking for a vote) and away.",
-      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><span class=\"ds-name\">Priya</span><span class=\"ds-tag\">You · Host</span><span class=\"ds-pts\">2</span></li><li class=\"ds-row ds-lit\"><span class=\"ds-name\">Sam</span><span class=\"ds-tag\">Wants a vote</span><span class=\"ds-pts\">1</span></li><li class=\"ds-row ds-away\"><span class=\"ds-name\">Jordan</span><span class=\"ds-tag\">Away</span><span class=\"ds-pts\">1</span></li></ul>",
-      "css": ".ds-rows { font-family: \"Archivo\", system-ui, sans-serif; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .ds-row { min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); transition: background-color 200ms ease, color 200ms ease; } .ds-name { flex: 1; font-size: 18px; font-weight: 650; } .ds-tag { font-size: 13px; font-weight: 600; color: var(--counter-quiet, #a9b1e0); } .ds-pts { font-size: 14px; font-weight: 700; font-stretch: 70%; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--counter-quiet, #a9b1e0); } .ds-lit { background: #ffc83d; color: #17204a; } .ds-lit .ds-tag, .ds-lit .ds-pts { color: #17204a; } .ds-away { background: var(--counter-row-away, #1b2453); color: var(--counter-quiet, #a9b1e0); }"
+      "description": "A player on the counter: resting, lit (asking for a vote) and away. Status in words; no points during play.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-row\"><div><p class=\"ds-name\">Priya</p><p class=\"ds-tag\">You · Host</p></div></li><li class=\"ds-row ds-lit\"><div><p class=\"ds-name\">Sam</p><p class=\"ds-tag\">Wants a vote</p></div></li><li class=\"ds-row ds-away\"><div><p class=\"ds-name\">Jordan</p><p class=\"ds-tag\">Away</p></div></li></ul>",
+      "css": ".ds-rows { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 480px; } .ds-row { min-height: 52px; display: flex; align-items: center; padding: 6px 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); transition: background-color 200ms ease, color 200ms ease; } .ds-name { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-tag { margin: 0; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--counter-quiet, #a9b1e0); } .ds-lit { background: #ffc83d; color: #17204a; } .ds-lit .ds-tag { color: #17204a; } .ds-away { background: var(--counter-row-away, #1b2453); color: var(--counter-quiet, #a9b1e0); }"
     },
     {
       "name": "Notice",
       "kind": "custom",
       "refersTo": "notice",
-      "description": "A flat statement on the counter: what happened, then what to do.",
-      "html": "<div class=\"ds-notice\" role=\"alert\"><p><b>Couldn't reach the room.</b> Check your connection, then reload.</p></div>",
-      "css": ".ds-notice { font-family: \"Archivo\", system-ui, sans-serif; padding: 12px 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); font-size: 15px; line-height: 1.45; } .ds-notice p { margin: 0; } .ds-notice b { font-weight: 700; }"
+      "description": "A flat statement on the counter: what happened in bold, then what to do, with at most one quiet button.",
+      "html": "<div class=\"ds-notice\" role=\"alert\"><p><strong>Couldn't reach the room.</strong> Still trying. Reload if it doesn't come back.</p><button class=\"ds-notice-btn\">Reload</button></div>",
+      "css": ".ds-notice { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 4px; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); font-size: 16px; line-height: 1.45; font-weight: 500; max-width: 560px; } .ds-notice p { margin: 0; flex: 1 1 14rem; } .ds-notice strong { font-weight: 700; } .ds-notice-btn { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 54px; padding: 6px 16px; border-radius: 4px; border: 3px solid transparent; font-size: 18px; line-height: 1.1; font-weight: 800; cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; min-height: 48px; padding: 0 20px; border-color: var(--counter-outline-quiet, #4a5596); background: transparent; color: var(--counter-text, #ffffff); } .ds-notice-btn:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-notice-btn:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-notice-btn:active { scale: none; } }"
     },
     {
       "name": "Stub with Cover",
       "kind": "custom",
       "refersTo": "stub",
-      "description": "Signature: your secret on a coral stub, covered until you press and hold.",
-      "html": "<section class=\"ds-stub\"><p class=\"ds-flabel\">Your location</p><div class=\"ds-field\"><div class=\"ds-secret\">Beach</div><button class=\"ds-cover\"><strong>Hold to read</strong></button></div><p class=\"ds-foot\"><span>Priya</span><span class=\"ds-serial\">No 004217</span></p></section>",
-      "css": ".ds-stub { font-family: \"Archivo\", system-ui, sans-serif; position: relative; max-width: 320px; padding: 30px 20px 16px; border-radius: 10px; background: #ff6b4a; color: #17204a; } .ds-stub::before { content: \"\"; position: absolute; left: 22px; right: 22px; top: 9px; height: 12px; background: radial-gradient(circle, var(--counter-ground, #17204a) 4px, transparent 4.5px) left center / 18px 12px; background-repeat: space no-repeat; } .ds-flabel { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1f2a; } .ds-field { position: relative; margin-top: 8px; height: 124px; overflow: hidden; border: 3px solid #17204a; border-radius: 4px; background: #17204a; } .ds-secret { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff; font-size: 58px; font-weight: 850; font-stretch: 66%; line-height: 0.95; } .ds-cover { font-family: \"Archivo\", system-ui, sans-serif; position: absolute; inset: 0; width: 100%; border: 0; display: grid; place-items: center; cursor: grab; color: #17204a; background: repeating-linear-gradient(45deg, #e5543a 0 3px, #ff6b4a 3px 10px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-cover strong { font-size: 26px; font-weight: 850; font-stretch: 75%; } .ds-cover:active { transform: translateY(-104%); transition-duration: 220ms; transition-delay: 90ms; } .ds-cover:focus-visible { outline: 3px solid #17204a; outline-offset: -6px; } @media (prefers-reduced-motion: reduce) { .ds-cover { transition: opacity 120ms ease; } .ds-cover:active { transform: none; opacity: 0; } } .ds-foot { display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 13px; font-weight: 700; color: #3a1f2a; } .ds-serial { font-stretch: 70%; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }"
+      "description": "Signature: your secret on a coral stub, covered by hatching until you press and hold; the name at its foot.",
+      "html": "<section class=\"ds-stub\" aria-label=\"Your secret\"><p class=\"ds-flabel\">Your secret</p><div class=\"ds-field\"><div class=\"ds-secret\" aria-hidden=\"true\">Beach</div><button class=\"ds-cover\"><span class=\"ds-patch\"><strong>Hold to read</strong><small>Let go and it covers again</small></span></button></div><p class=\"ds-foot\">Priya</p></section>",
+      "css": ".ds-stub { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: relative; max-width: 320px; padding: 30px 20px 16px; border-radius: 10px; background: #ff6b4a; color: #17204a; } .ds-stub::before { content: \"\"; position: absolute; left: 20px; right: 20px; top: 9px; height: 12px; background-image: radial-gradient(circle, var(--counter-ground, #17204a) 4px, transparent 4.5px); background-size: 18px 100%; background-repeat: space no-repeat; } .ds-flabel { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1f2a; } .ds-field { position: relative; margin-top: 8px; height: 7.75rem; overflow: hidden; border: 3px solid #17204a; border-radius: 4px; background: #17204a; } .ds-secret { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff; font-size: 56px; line-height: 0.9; font-weight: 850; font-stretch: 66%; } .ds-cover { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: #17204a; background: repeating-linear-gradient(45deg, #e5543a 0 3px, #ff6b4a 3px 10px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-patch { display: block; padding: 8px 12px; border-radius: 4px; background: #ff6b4a; text-align: center; } .ds-patch strong { display: block; font-size: 26px; line-height: 1.05; font-weight: 800; font-stretch: 75%; } .ds-patch small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #3a1f2a; } .ds-cover:active { transform: translateY(-104%); transition-duration: 220ms; transition-delay: 90ms; } .ds-cover:focus-visible { outline: none; } .ds-field:has(.ds-cover:focus-visible) { outline: 3px solid #17204a; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-cover { transition: opacity 120ms ease; } .ds-cover:active { transform: none; opacity: 0; } } .ds-foot { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: #3a1f2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
     },
     {
       "name": "Place Option",
       "kind": "button",
       "refersTo": "place-option",
-      "description": "A location in the Locations sheet; picked by the Spy, it fills coral.",
+      "description": "A location in the Locations list; the place you pick fills coral, whoever you are.",
       "html": "<div class=\"ds-places\"><button class=\"ds-place\" aria-pressed=\"false\">Airport</button><button class=\"ds-place\" aria-pressed=\"true\">Beach</button></div>",
-      "css": ".ds-places { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .ds-place { font-family: \"Archivo\", system-ui, sans-serif; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 4px; text-align: left; font-size: 16px; font-weight: 650; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease; } .ds-place[aria-pressed=\"true\"] { background: #ff6b4a; color: #17204a; font-weight: 800; } .ds-place:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } @media (hover: hover) { .ds-place:not([aria-pressed=\"true\"]):hover { background: var(--counter-row-hover, #2b3670); } } .ds-place:active:not(:focus-visible) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-place:active:not(:focus-visible) { scale: none; } }"
+      "css": ".ds-places { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 360px; } .ds-place { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 4px; text-align: left; font-size: 16px; line-height: 1.15; font-weight: 650; background: var(--counter-row, #222c5e); color: var(--counter-text, #ffffff); cursor: pointer; transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease; } .ds-place[aria-pressed=\"true\"] { background: #ff6b4a; color: #17204a; font-weight: 800; } .ds-place:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-place:not([aria-pressed=\"true\"]):hover { background: var(--counter-row-hover, #2b3670); } } .ds-place:active:not(:focus-visible):not([aria-disabled=\"true\"]) { scale: 0.97; } @media (prefers-reduced-motion: reduce) { .ds-place:active { scale: none; } }"
     },
     {
       "name": "Theme Switch",
       "kind": "custom",
-      "description": "Two printed choices; the current one is filled in the counter's text colour.",
+      "refersTo": "theme-switch",
+      "description": "Two printed choices in a 3px frame; the current one is filled in the counter's text colour. Focus rings the frame and underlines the word.",
       "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Theme\"><button aria-pressed=\"true\">Dark</button><button aria-pressed=\"false\">Light</button></div>",
-      "css": ".ds-theme { display: inline-flex; border: 3px solid var(--counter-outline-quiet, #4a5596); border-radius: 4px; } .ds-theme button { font-family: \"Archivo\", system-ui, sans-serif; height: 38px; padding: 0 12px; border: 0; border-radius: 1px; background: transparent; color: var(--counter-text, #ffffff); font-size: 14px; font-weight: 650; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-theme button[aria-pressed=\"true\"] { background: var(--counter-text, #ffffff); color: var(--counter-ground, #17204a); } .ds-theme button:focus-visible { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; }"
+      "css": ".ds-theme { display: inline-flex; border: 3px solid var(--counter-outline-quiet, #4a5596); border-radius: 4px; } .ds-theme:has(:focus-visible) { outline: 3px solid var(--counter-focus, #ffc83d); outline-offset: 3px; } .ds-theme button { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; height: 38px; padding: 0 12px; border: 0; background: transparent; color: var(--counter-text, #ffffff); font-size: 14px; font-weight: 650; cursor: pointer; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color 150ms ease, color 150ms ease; } .ds-theme button[aria-pressed=\"true\"] { background: var(--counter-text, #ffffff); color: var(--counter-ground, #17204a); } .ds-theme button:focus-visible { outline: none; text-decoration-line: underline; } @media (hover: hover) and (pointer: fine) { .ds-theme button[aria-pressed=\"false\"]:hover { background: var(--counter-row-hover, #2b3670); } }"
     }
   ],
   "narrative": {
     "northStar": "The Night Ticket Counter",
-    "overview": "Placeless is a ticket. Every player holds admission to the same secret place, except the Spy,\nwhose ticket names no place at all. The interface is working stationery on a night-blue\ncounter: coral and yellow ticket stock printed in navy ink, with printed fields, perforations,\nedge notches, serial numbers and a stub you tear along the dotted line. It is a real object\nthat a host hands round a call or a table, not a party-game skin and not a SaaS landing page.\n\nThe world is designed for dim rooms and phones held close: a dark counter, high-contrast\nstock, big condensed numerals for the things people glance at (the timer, the secret, the\nroom code). Secrets are covered until the player presses and holds, so a neighbour's glance\nreads nothing. Your ticket stays in the same place through the whole game: it holds the room\ncode in the lobby, your secret in the round, your vote, and finally the verdict.\n\nThere are two lightings. By night the counter is navy; by day it is the same blue with the\nlights on, for bright rooms and classroom projectors. The game follows the device's light or\ndark setting until the player picks one, and then keeps that pick. The tickets never change\nbetween them: only the counter, the rows on it, and what is printed straight onto it.\n\nThe look is themed; the words are not. Copy speaks the rules page's plain voice and never\nleans on ticket puns.",
+    "overview": "Placeless is a ticket. Every player holds admission to the same secret place, except the Spy, whose ticket names no place at all. The interface is working stationery on a night-blue counter: coral and yellow ticket stock printed in navy ink, with printed fields, perforations, edge notches and a stub you tear along the dotted line. It is a real object that a host hands round a call or a table, not a party-game skin and not a SaaS landing page.\n\nThe world is designed for dim rooms and phones held close: a dark counter, high-contrast stock, big printed figures for the things people glance at (the timer, the secret, the room code). Secrets are covered until the player presses and holds, so a neighbour's glance reads nothing. Your ticket stays in the same place through the whole game: it holds the room code in the lobby, your secret in the round, your vote, and finally the verdict.\n\nThere are two lightings. By night the counter is navy; by day it is the same blue with the lights on, for bright rooms and classroom projectors. The game follows the device's light or dark setting until the player picks one, and then keeps that pick. The tickets never change between them: only the counter, the rows on it, and what is printed straight onto it. A phone's status bar takes the counter's colour in either lighting (`theme-color`).\n\nThe look is themed; the words are not. Copy speaks the rules page's plain voice and never leans on ticket puns.",
     "keyCharacteristics": [
       "One counter and two ticket stocks (coral, yellow), all printed in navy ink.",
       "Two lightings, one set of tickets: the counter changes between night and day, the paper doesn't.",
-      "Colour by job: in the game room, yellow is the vote and coral is you and your secret.",
+      "Colour by job: in the game room, yellow is the vote and coral is you and your secret. After a round, the verdict is coloured by side: coral when the players win, magenta when the Spy does.",
       "Lit means live: what is active now is lit in colour; idle and away things go flat and pale.",
       "No tells: the Spy's screen looks exactly like everyone else's, open or covered.",
       "Perforations and notches divide regions. There are no hairline rules.",
-      "One typeface, Archivo, stretched from 66% width for display to normal width for reading.",
+      "Two voices: Archivo for words, stretched from 66% width for display to normal width for reading; IBM Plex Mono for data only (codes, the timer, totals, points).",
       "Small, square-ish corners (4px) on everything you press or read; 10px on a whole ticket.",
       "One soft shadow, under the ticket. Everything else is flat.",
       "Motion only where something changes: a press, a peek, a sheet, the reveal. Nothing animates in on load, and nothing loops."
@@ -781,7 +839,7 @@
       },
       {
         "name": "The Colour by Job Rule",
-        "body": "In the game room each colour carries one job. Yellow is the vote. Coral is you and your secret. The one exception is the timer, which turns coral in its last 30 seconds.",
+        "body": "In the game room each colour carries one job. Yellow is the vote. Coral is you and your secret. The one exception is the timer, which turns coral in its last 30 seconds. Once a round's verdict prints, colour says who won: coral for the players, magenta for the Spy.",
         "section": "colors"
       },
       {
@@ -791,7 +849,7 @@
       },
       {
         "name": "The No Tell Rule",
-        "body": "Outside the words inside the covered field, nothing on the Spy's screen differs from anyone else's: no colour, no extra button, no label, no layout. The Spy's secret is printed in the same white, at the same size range, as a location; the way to guess is the same Locations button everyone has. A glance at any phone, covered or open, gives no role away.",
+        "body": "Outside the words inside the covered field, nothing on the Spy's screen differs from anyone else's: no colour, no extra button, no label, no layout. The Spy's secret is printed in the same white, at the same size range, as a location; the way to guess is the same Locations list everyone has (behind the same button on a phone or tablet, open beside the players on a laptop). A glance at any screen, covered or open, gives no role away.",
         "section": "colors"
       },
       {
@@ -801,7 +859,7 @@
       },
       {
         "name": "The Printed Ink Rule",
-        "body": "Text on coral, yellow or white is navy ink or ink on stock, never white and never grey.",
+        "body": "Text on coral, yellow, magenta or white is navy ink or ink on stock, never white and never grey.",
         "section": "colors"
       },
       {
@@ -810,8 +868,13 @@
         "section": "typography"
       },
       {
+        "name": "The Data Voice Rule",
+        "body": "Plex Mono prints data and nothing else: codes, the timer, totals, points, ranks and stamps. Names, places, labels and sentences stay in Archivo.",
+        "section": "typography"
+      },
+      {
         "name": "The Tabular Numerals Rule",
-        "body": "Every number that changes or lines up (timer, points, serials, codes, vote counts) uses tabular figures, so nothing shifts as it counts.",
+        "body": "Every number that changes or lines up (timer, points, codes, vote counts) keeps one width per figure, so nothing shifts as it counts. Plex Mono's figures already do; a changing number set in Archivo uses tabular figures.",
         "section": "typography"
       },
       {
@@ -832,18 +895,22 @@
       "**Do** put primary actions on paper as ink buttons; keep the counter to outline buttons.",
       "**Do** divide regions with perforations and notches (radial-gradient holes in the colour behind the paper).",
       "**Do** set facts as printed fields: a 12px uppercase label over a condensed value.",
-      "**Do** use tabular figures for the timer, points, serials, codes and vote counts.",
+      "**Do** print data (codes, the timer, totals, points, ranks) in IBM Plex Mono, and words in Archivo.",
+      "**Do** make every message true for whoever reads it, Spy or not.",
       "**Do** make consequential actions pick-then-confirm.",
       "**Do** use 4px corners on controls and 10px on a whole ticket or sheet.",
-      "**Do** show the focus ring (3px, 3px offset) in yellow on the night counter and in ink on the day counter and on stock.",
+      "**Do** show the focus ring (3px, 3px offset; 2px on rows and places) in yellow on the night counter and in ink on the day counter and on stock.",
       "**Do** say what went wrong and what to do next in words, on a flat notice.",
-      "**Do** keep the tickets identical by night and by day; only the counter changes."
+      "**Do** keep the tickets identical by night and by day; only the counter changes.",
+      "**Do** let a name wrap to a second line where two names could differ only at the end."
     ],
     "donts": [
       "**Don't** use pill buttons, large rounded cards, or any radius above 10px.",
       "**Don't** use purple, gradients, gradient meshes, glass or blur as decoration.",
-      "**Don't** load a second typeface or a monospace; Archivo's width axis covers display, body and numerals.",
-      "**Don't** use springs or bounce on UI, entrance animations on pages or primary actions, looping animations (no pulsing timer), or any animation on a keyboard-triggered action.",
+      "**Don't** load any face but Archivo and IBM Plex Mono, or set words in Plex Mono.",
+      "**Don't** show magenta before a round's verdict prints; it's the Spy's side, on public screens only.",
+      "**Don't** print props that say nothing (serial numbers, a constant stamp); a ticket's marks carry information or go.",
+      "**Don't** use springs or bounce on UI, entrance animations on pages or primary actions, looping animations (no pulsing timer), or any movement on a keyboard-triggered action.",
       "**Don't** draw hairline dividers, coloured halos or hard offset shadows.",
       "**Don't** fill a surface with white except a text input, a code box, or the chosen half of the theme switch by night.",
       "**Don't** print the Spy's secret in its own colour, or show the Spy a button no one else has.",
@@ -851,7 +918,7 @@
       "**Don't** use yellow or coral stock as text or a border on the day counter; use ink, a yellow fill, or deep coral.",
       "**Don't** write ticket puns (\"Admit one\", \"boarding\", \"your ticket to…\"); the look is themed, the words are plain.",
       "**Don't** use emoji or Unicode glyphs as icons, or cartoon illustration.",
-      "**Don't** rotate anything but the homepage ticket."
+      "**Don't** rotate anything; nobody types on a slant."
     ]
   }
 }
