@@ -17,7 +17,7 @@ const REPO = 'https://github.com/SoansSandha/placeless';
  */
 export function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-[1440px] px-[clamp(20px,4.5vw,64px)] pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] font-archivo text-small text-quiet">
+    <footer className="mx-auto w-full max-w-[1440px] px-[clamp(16px,6.5vw,96px)] pt-12 pb-[max(2rem,env(safe-area-inset-bottom))] font-archivo text-small text-quiet">
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
         <p>© {new Date().getFullYear()} Placeless · Inspired by Spyfall</p>
         <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1">

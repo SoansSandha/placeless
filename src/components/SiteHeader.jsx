@@ -21,9 +21,9 @@ export function SiteHeader() {
   };
 
   return (
-    // Under 360px (the smallest phones) everything tightens a little so it still fits on
-    // one line.
-    <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-6 font-archivo text-on-counter min-[360px]:gap-4 min-[360px]:px-[clamp(20px,4.5vw,64px)]">
+    // The page's own edges, so the wordmark lines up with the ticket under it. Under 360px
+    // (the smallest phones) the words shrink a little so they still fit on one line.
+    <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-[clamp(16px,6.5vw,96px)] py-6 font-archivo text-on-counter">
       <Link
         to="/"
         className="flex shrink-0 items-center gap-2 rounded-control text-[22px] leading-none font-extrabold font-stretch-[75%] tracking-[0.01em] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus min-[360px]:text-[26px]"

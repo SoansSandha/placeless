@@ -169,7 +169,7 @@ token, so condensed roles add `font-stretch-[66%]` (or 75%).
 
 Bigger data takes a display token in Plex Mono 700: the timer and the lobby's code
 `font-mono text-headline font-bold` (the timer drops to 48px under 360px and grows to 84px from 760px), code boxes `font-mono text-title font-bold`, vote totals
-`font-mono text-value font-bold`. `text-serial` is gone, with the serial numbers.
+`font-mono text-value font-bold`, points in the standings `font-mono text-body font-bold`. `text-serial` is gone, with the serial numbers.
 
 Archivo and IBM Plex Mono load from Google Fonts in `index.html` (Archivo
 `wdth,wght@62..100,400..900`, Plex Mono `wght@500;700`). They are the only faces: Inter went
@@ -323,6 +323,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Finish Task 5.2** (2026-12-19, `a520002` on `redesign`): the motion reviewer, `/review-animations` and `/break-ui` ran (F12). Their fixes: the vote totals print once each and Next round and the standings no longer print in; colour changes use `ease`; hover only under a fine pointer; no press on a disabled button; long names take a second line instead of being cut short (the vote question, the board from 760px, the verdict's totals and standings), and the verdict ticket's grids hold to its width; "You" decided by id and right-to-left names isolated; a smaller timer under 360px; the stub undocks under 500px tall; the verdict's facts take one line each under 400px; name rules in the forms and in `0010`. Step 2's bare board is kept (F13). The 33 location stamps are Later, with D5
 - [ ] **Test on real devices** (Task 5.4): the full list is in the plan's Where we are (the room, the font stand-ins on an iPhone and an Android phone, the home-screen icon, 15 players, a screen reader and more)
 - [x] **Regenerate DESIGN.md and update the status docs** (Tasks 5.3 and 5.5, 2026-12-19): DESIGN.md refreshed from the shipped code (its North Star, rules and Do's and Don'ts kept), with the token tables here and in CLAUDE.md brought in line; the requirements doc rewritten to the rules the code enforces; README, known issues (BUG-19 to BUG-22), the hosting doc and the Supabase README's win table corrected
+- [x] **Visual polish pass** (2026-12-23, on `redesign`): no new look, colours, fonts or dependencies. The result starts at the left edge with a bigger side stamp, and from 1024px the standings sit beside the ticket; the homepage's 33 locations are one block of display type; the forms on the homepage ticket line up; the room's name is a real heading; the header, footer and room rows share the page's edges; the 404 uses the width on laptops. DESIGN.md records it
 - [ ] **Release** (Task 5.6). The release needs `0009` on production at the same moment as the new client, and a version decision (D10: `npm version minor` would make 1.3.0, the docs say v1.4.0)
 
 ### ⏳ Still open

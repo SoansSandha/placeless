@@ -155,7 +155,7 @@ export function InviteTicket({ code, initialName }) {
             maxLength={nameMaxLength(name)}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? 'invite-name-error' : undefined}
-            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}
+            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:max-w-[340px]`}
           />
           <button type="submit" aria-disabled={loading} className={`${TICKET_BUTTON} min-[600px]:shrink-0`}>
             {joining ? 'Joining…' : 'Join the room'}

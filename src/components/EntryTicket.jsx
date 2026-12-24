@@ -78,7 +78,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
   const typedName = normaliseName(name);
 
   const heading = compact ? (
-    <h2 id={id('home-headline')} className="text-headline font-stretch-[66%] text-balance min-[980px]:text-display">
+    <h2 id={id('home-headline')} className="text-display font-stretch-[66%] text-balance">
       One code gets everyone in.
     </h2>
   ) : (
@@ -93,7 +93,9 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
     <>
       {heading}
       {!compact && <TicketFacts />}
-      <div className={compact ? 'mt-7' : 'mt-9'}>
+      {/* On a wide screen both forms sit at the foot of their half, so the two buttons line
+          up. An error prints in the paper's margin there, so it can't push them down. */}
+      <div className={`relative min-[980px]:mt-auto ${compact ? 'pt-7' : 'pt-9'}`}>
         <label htmlFor={id('your-name')} className={TICKET_LABEL}>
           Your name
         </label>
@@ -111,7 +113,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
             maxLength={nameMaxLength(name)}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? id('name-error') : undefined}
-            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}
+            className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:max-w-[340px]`}
           />
           <button
             id={id('create-room')}
@@ -123,12 +125,14 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
             {creating ? 'Creating…' : 'Create a room'}
           </button>
         </div>
-        {nameError && <TicketError id={id('name-error')}>{nameError}</TicketError>}
-        {createError && (
-          <TicketError id={id('create-error')} alert>
-            {createError}
-          </TicketError>
-        )}
+        <div className="min-[980px]:absolute min-[980px]:inset-x-0 min-[980px]:top-full">
+          {nameError && <TicketError id={id('name-error')}>{nameError}</TicketError>}
+          {createError && (
+            <TicketError id={id('create-error')} alert>
+              {createError}
+            </TicketError>
+          )}
+        </div>
       </div>
     </>
   );
@@ -139,7 +143,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
       <h2 id={id('join-heading')} className={`${compact ? 'text-title' : 'text-headline'} font-stretch-[66%]`}>
         <span className={compact ? '' : 'min-[980px]:block'}>Got a</span> code?
       </h2>
-      <p id={id('join-hint')} className={`${compact ? 'mt-2' : 'mt-3.5'} max-w-[30ch] text-body text-ink-on-stock`}>
+      <p id={id('join-hint')} className={`max-w-[30ch] text-body text-ink-on-stock min-[980px]:mt-auto ${compact ? 'pt-2' : 'pt-3.5'}`}>
         Type the code your host shared: four letters or numbers.
       </p>
       <form onSubmit={handleJoin} noValidate className={`${compact ? 'mt-4' : 'mt-6'} min-[600px]:max-w-[560px]`}>

@@ -8,6 +8,7 @@ import { PlayerMenu } from './PlayerMenu';
 // Points aren't on the board: they only matter once a round is over, and the result
 // prints them as standings.
 
+const ROW = 'flex min-h-[52px] items-center gap-3 rounded-control px-4 py-1.5';
 const ROW_SHAPE =
   'flex min-h-[52px] items-center gap-3 rounded-control px-4 py-1.5 min-[760px]:min-h-[78px] min-[760px]:items-start min-[760px]:px-3.5 min-[760px]:pt-[13px] min-[760px]:pb-3';
 // A roster goes back to rows from 1024px, in the narrow column beside the Locations list.
@@ -17,7 +18,7 @@ const ROSTER_ROW =
 // at value size: the room fills up as people arrive instead of ending halfway down.
 const ROOMY_TILE = 'min-[760px]:min-h-[112px] min-[760px]:px-4 min-[760px]:pt-4 min-[760px]:pb-3.5';
 
-function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeHost, onPick }) {
+function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, rows, onMakeHost, onPick }) {
   const away = player.is_away;
   const tags = [
     isMe && 'You',
@@ -33,7 +34,8 @@ function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeH
   const paper = filled ? 'bg-yellow text-ink' : away ? 'bg-row-away text-quiet' : 'bg-row text-on-counter';
   const quiet = filled ? 'text-ink' : 'text-quiet';
   let shape = ROW_SHAPE;
-  if (roster) shape = `${ROW_SHAPE} ${ROSTER_ROW}`;
+  if (rows) shape = ROW;
+  else if (roster) shape = `${ROW_SHAPE} ${ROSTER_ROW}`;
   else if (roomy) shape = `${ROW_SHAPE} ${ROOMY_TILE}`;
   // From 760px a name may take two lines instead of being cut short: a tile has room for
   // them, and in a vote two names can differ only at the end. A phone's row keeps one.
@@ -43,9 +45,9 @@ function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeH
 
   const content = (
     <div
-      className={`min-w-0 flex-1 min-[760px]:flex min-[760px]:h-full min-[760px]:flex-col min-[760px]:justify-between min-[760px]:gap-1.5 ${
-        roster ? 'min-[1024px]:block min-[1024px]:h-auto' : ''
-      }`}
+      className={`min-w-0 flex-1 ${
+        rows ? '' : 'min-[760px]:flex min-[760px]:h-full min-[760px]:flex-col min-[760px]:justify-between min-[760px]:gap-1.5'
+      } ${roster ? 'min-[1024px]:block min-[1024px]:h-auto' : ''}`}
     >
       <p dir="auto" className={name}>
         {player.username}
@@ -86,7 +88,8 @@ function PlayerRow({ player, isMe, lit, picked, votedFor, roster, roomy, onMakeH
  * run the game, so their row has none. `onPick(playerId, event)` makes every other
  * player's row a button (the vote); `pickedId` is lit as "Your pick" and `votedForId` is
  * tagged "Your vote". `roster` keeps rows instead of tiles from 1024px, for the round's
- * narrow column. `roomy` gives the lobby bigger tiles from 760px.
+ * narrow column. `roomy` gives the lobby bigger tiles from 760px. `rows` keeps a phone's
+ * rows at every width, for the homepage's picture of one.
  */
 export function PlayerBoard({
   players,
@@ -94,6 +97,7 @@ export function PlayerBoard({
   showVoteRequests = false,
   roster = false,
   roomy = false,
+  rows = false,
   onMakeHost = null,
   onPick = null,
   pickedId = null,
@@ -102,16 +106,20 @@ export function PlayerBoard({
   return (
     <div>
       {/* From 760px a perforation, not a hairline, divides the vote bar from the board. */}
-      <span
-        aria-hidden="true"
-        className="hidden h-2 perforation-x [--hole-pitch:14px] [--hole-radius:3px] min-[760px]:block"
-      />
+      {!rows && (
+        <span
+          aria-hidden="true"
+          className="hidden h-2 perforation-x [--hole-pitch:14px] [--hole-radius:3px] min-[760px]:block"
+        />
+      )}
       <ul
         aria-label="Players"
-        className={`grid grid-cols-1 gap-1.5 min-[760px]:mt-4 min-[760px]:gap-2 ${
+        className={`grid grid-cols-1 gap-1.5 ${rows ? '' : 'min-[760px]:mt-4 min-[760px]:gap-2'} ${
           roomy
-            ? 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(208px,1fr))]'
-            : 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(176px,1fr))]'
+            ? 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] min-[1100px]:grid-cols-[repeat(auto-fill,minmax(208px,1fr))]'
+            : rows
+              ? ''
+              : 'min-[760px]:grid-cols-[repeat(auto-fill,minmax(176px,1fr))]'
         } ${roster ? 'min-[1024px]:grid-cols-1 min-[1024px]:gap-1.5' : ''}`}
       >
         {players.map((player) => {
@@ -127,6 +135,7 @@ export function PlayerBoard({
               votedFor={player.id === votedForId}
               roster={roster}
               roomy={roomy}
+              rows={rows}
               onMakeHost={canHandOver ? onMakeHost : null}
               onPick={onPick && !isMe ? onPick : null}
             />

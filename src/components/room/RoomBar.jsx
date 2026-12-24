@@ -55,10 +55,20 @@ export function RoomHead({ game, className = '' }) {
     <div className={className}>
       {/* The timer drops under the room's name only when larger text leaves no room
           beside it. */}
-      <div className="flex flex-wrap items-end justify-between gap-x-4 pt-2 pb-3 min-[760px]:pt-4 min-[760px]:pb-0">
+      <div
+        className={`flex flex-wrap items-end justify-between gap-x-4 pt-2 min-[760px]:pt-4 min-[760px]:pb-0 ${
+          phase === 'lobby' ? 'pb-1.5' : 'pb-3'
+        }`}
+      >
         <div className="min-w-0">
           {/* In the lobby the code is printed once, big, on your stub. */}
-          <h1 className="text-body font-bold whitespace-nowrap uppercase tracking-[0.04em] min-[760px]:text-body-lg">
+          <h1
+            className={`whitespace-nowrap ${
+              phase === 'lobby'
+                ? 'text-title font-stretch-[66%]'
+                : 'text-value font-stretch-[75%] max-[360px]:text-[22px] min-[760px]:text-title min-[760px]:font-stretch-[66%]'
+            }`}
+          >
             {phase === 'lobby' ? 'In the lobby' : `Room ${roomCode}`}
           </h1>
           {/* min-h keeps the head from jumping when the room loads. The lobby has no round,

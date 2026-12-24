@@ -39,8 +39,9 @@ scores the product 7/10 and the design 4/10. The design scores are low for three
 Read this first in a new session. The phase tables further down hold each task's details.
 
 - **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch;
-  the last code change is the fixes for BUG-20 to BUG-28 (2026-12-23, `docs/known-issues.md`),
-  after the 5.2 reviews' fixes (`a520002`) and 5.3's and 5.5's docs. It's 0 behind
+  the last code change is the visual polish pass (2026-12-23, see "The visual polish pass"
+  below), after the fixes for BUG-20 to BUG-28 (`404bd21`, `docs/known-issues.md`), the 5.2
+  reviews' fixes (`a520002`) and 5.3's and 5.5's docs. It's 0 behind
   `origin/dev`, so it merges into `dev` as a fast-forward. Lint and build are clean.
 - **Pushed, with a draft PR.** `redesign` was pushed on 2026-12-15, and draft PR #33
   (`redesign` → `dev`) is open. Keep it a draft until the release (5.6): merging deploys
@@ -64,7 +65,7 @@ Read this first in a new session. The phase tables further down hold each task's
 | 2 Direction and design system | 2.1–2.7 | Nothing |
 | 3 Game room | 3.1–3.8 | The checks on real phones (5.4). The Verify step's motion review and second `/break-ui` ran in 5.2 (F12, 2026-12-19). |
 | 4 Site pages | 4.1–4.8 | The checks on real phones (5.4) |
-| 5 Polish and release | 5.1; 5.2: the re-audit's fixes (`56ddf74`), then its reviews and their fixes (`a520002`); `0010` on both databases; 5.3 and 5.5 (2026-12-19) | 5.4 and 5.6. Optional: a re-score against the 5.2 targets |
+| 5 Polish and release | 5.1; 5.2: the re-audit's fixes (`56ddf74`), then its reviews and their fixes (`a520002`); `0010` on both databases; 5.3 and 5.5 (2026-12-19); a visual polish pass (2026-12-23) | 5.4 and 5.6. Optional: a re-score against the 5.2 targets |
 
 ### Next steps, in order
 
@@ -586,6 +587,25 @@ query; recaptured, the tie reveal prints each total once and nothing prints afte
 but its stamp; every suite passes (counts in Where we are); the worst-case shots were taken
 again and only the intended changes moved. Committed as `a520002`. `0010` ran on
 `placeless-dev` and then production on 2026-12-19.
+
+### The visual polish pass (2026-12-23)
+
+Asked for by the maintainer, who approved the before and after sheets. It stays inside the
+ticket look: no new colours, typefaces, dependencies or motion, and no copy changed.
+
+| Screen | Changed | Why |
+|---|---|---|
+| Result | The ticket starts at the frame's left edge. The side stamp is value size on phones and, from 760px, title size in the ticket's right corner. From 1024px the standings sit beside the ticket. "Standings" is a heading, and points are 16px in the row's text colour | The ticket floated in the middle, the stamp was the size of a label, and the space beside it went unused on a laptop |
+| Homepage | The 33 locations are one wrapping block of display type with punched holes between names. The two forms sit at the foot of their halves. Each step's dotted line runs from its number to the next | The columns of small type were the flattest part of the page; Create a room and Join the room didn't line up |
+| Lobby and round | "In the lobby" and "Room K7RD" are headings in display type. Phone rows, text and buttons share a 20px edge. Lobby tiles are narrower on tablets | The head read as a caption; rows and text started at different edges; tablets left tall empty tiles |
+| Header and footer | They use the page's own edges at every width | The wordmark didn't line up with the ticket |
+| 404 | From 980px the heading is display size, with the code stub beside it | It kept a phone's narrow column on a laptop |
+| Type | Display and headline line-height 0.96 (they were 0.92 and 0.9). The timer and the lobby's code keep 0.9 | Lines nearly touched where one ended in a descender |
+
+**Checked:** lint and build clean; every suite passes with the counts in Where we are; the
+accessibility scan (night and day, 375 and 1280px) has no failures; nothing moves while the
+votes print and the verdict lands, at four widths and with 15 long names; no sideways scroll
+from 320 to 1920px. Not yet seen on a real phone (5.4).
 
 ### Score targets for 5.2 (the audit's scores; the targets are this plan's)
 

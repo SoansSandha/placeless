@@ -46,14 +46,14 @@ typography:
     fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
     fontSize: "clamp(2.875rem, 6.6vw, 6rem)"
     fontWeight: 850
-    lineHeight: 0.92
+    lineHeight: 0.96
     letterSpacing: "-0.01em"
     fontVariation: "'wdth' 66"
   headline:
     fontFamily: "Archivo, Archivo Fallback, Archivo Fallback Roboto, system-ui, sans-serif"
     fontSize: "3.5rem"
     fontWeight: 850
-    lineHeight: 0.9
+    lineHeight: 0.96
     letterSpacing: "0em"
     fontVariation: "'wdth' 66"
   title:
@@ -427,44 +427,50 @@ Droid Sans Mono or Liberation Mono) set to Plex Mono's ascent and descent. syste
 ui-monospace are the last resorts.
 
 ### Hierarchy
-- **Display** (850, 46–96px fluid, line-height 0.92, -0.01em, 66% width): the site ticket's
-  headline ("Everyone knows where you are. Except one of you.", "Join room K7RD"), and the
-  closing ticket's heading from 980px.
-- **Headline** (850, 56px, line-height 0.9, 66% width): the secret ("Beach", "You're the
+- **Display** (850, 46–96px fluid, line-height 0.96, -0.01em, 66% width): the site ticket's
+  headline ("Everyone knows where you are. Except one of you.", "Join room K7RD"), the closing
+  ticket's heading, and the 404's heading from 980px.
+- **Headline** (850, 56px, line-height 0.96, 66% width): the secret ("Beach", "You're the
   Spy"), the stub's "Got a code?", the verdict and on the last round the game's result, the
-  homepage's section headings, the 404 and closed-room headings. The timer and the lobby's room
-  code are this size in Plex Mono 700.
+  homepage's section headings, the closed-room heading, and the 404's under 980px. The timer
+  and the lobby's room code are this size in Plex Mono 700, at line-height 0.9.
 - **Title** (850, 36px, line-height 1, 66% width): the Locations sheet's heading, the "Lock in
   Beach?" and "Vote for Sam?" questions, the name under "You voted for", the place under "Your
   guess", the leader line while votes print, the round's verdict under a last round's result,
-  "Leave this round?", the closing ticket's "Got a code?". The rules page's step headings use it
-  from 30px. Code boxes are this size in Plex Mono 700.
+  "Leave this round?", the closing ticket's "Got a code?", the room head ("In the lobby", and
+  "Room K7RD" from 760px), and from 760px the verdict's side stamp and the homepage's list of
+  the 33 places. The rules page's step headings use it from 30px. Code boxes are this size in
+  Plex Mono 700.
 - **Value** (800, 26px, line-height 1.05, 75% width): printed field values, the cover's "Hold
   to read", a number setting's value, the homepage's step headings, the lobby's tile names from
-  760px. Vote totals are this size in Plex Mono 700. The homepage's list of the 33 places is
-  body large at 700 and 75% width.
+  760px, the "Standings" heading and the winners' names under it. On phones it also sets the
+  room head's "Room K7RD", the verdict's side stamp and the homepage's list of places. Vote
+  totals are this size in Plex Mono 700.
 - **Body large** (650, 18px, line-height 1.3): player names, the vote lines on the verdict
   stub, status lines in the room from 760px, the rules page's text (at 500), inputs on a ticket
   (at 600), the Locations panel's heading (at 800); button labels at 800. The lead under a
   homepage section heading is body large at 500, in quiet text.
 - **Body** (500, 16px, line-height 1.45, measure ≤ 62ch): status lines on phones, notices,
-  paragraphs, place options (at 650, 800 when picked), the room head's "ROOM K7RD" (at 700,
-  uppercase, 0.04em). A form label on a ticket ("Your name") is body at 700.
+  paragraphs, place options (at 650, 800 when picked). A form label on a ticket ("Your name")
+  is body at 700. Points in the standings are this size in Plex Mono 700.
 - **Small** (600, 13px, line-height 1.45): the rule under a control, tags beside a name, hints,
   field errors and stub notes (at 700), the name at a stub's foot (at 700), the terms line, the
   footer.
 - **Label** (700, 12px, 0.14em, uppercase): the label of a printed field ("YOUR SECRET"),
-  "LEFT" under the timer, the settings row, "STANDINGS", the side stamps.
-- **Data** (IBM Plex Mono 500, 13px, line-height 1.2): points and ranks in the standings, the
-  build stamp; the homepage's "Step 1"–"Step 4" stamps at 700. Bigger data (the timer, codes,
-  vote totals) takes a display size in Plex Mono 700.
+  "LEFT" under the timer, the settings row, the outcome board's side stamps, "LAST ROUND" over
+  the verdict's stamp.
+- **Data** (IBM Plex Mono 500, 13px, line-height 1.2): ranks in the standings, the build
+  stamp; the homepage's "Step 1"–"Step 4" stamps at 700. Bigger data (the timer, codes, vote
+  totals, points) takes a larger size in Plex Mono 700.
 
 These nine sizes are the scale. A few named elements keep sizes of their own: the wordmark
 (18px in the room bar; 26px in the site header, 22px under 360px), the header links (14–16px),
 the theme switch (13–14px), the secret in its field (56px, 66px from 760px; a secret longer
 than 12 characters 44px, 50px from 760px), the timer (48px under 360px, 84px from 760px), the
-lobby's code (66px from 760px), and the rules page's own heading sizes (the page title
-44–84px, step numbers 40–72px, "Who wins a round?" 40–64px). Anything else uses the nine.
+lobby's code (66px from 760px), the room head's "Room K7RD" under 360px (22px), the verdict
+from 1240px when it's 30 characters or fewer (68px), and the rules page's own heading sizes
+(the page title 44–84px, step numbers 40–72px, "Who wins a round?" 40–64px). Anything else uses
+the nine.
 
 ### Named Rules
 
@@ -484,17 +490,21 @@ Phone first. One column up to 480px wide; the content runs top to bottom in the 
 happen (status, then the players, then what you can do, then your ticket).
 
 - **Spacing:** an 8px unit. Rows and tiles sit 6–8px apart; groups 16–24px apart; sections
-  32–48px apart. In the game room, page edges are 16–20px on phones, 28px from 760px and 40px
-  from 1100px. The site pages sit in a 1440px frame whose edges grow with the screen
-  (16–96px), around a 1248px column.
-- **Breakpoints:** 360px (under it, the site header tightens to 16px edges and a 22px
-  wordmark, and the timer drops to 48px), 375px (under it, the header's ticket mark goes), 400px (the
+  32–48px apart. In the game room, page edges are 20px on phones, 28px from 760px and 40px
+  from 1100px, so rows, buttons and text share one left edge. The site pages, their header and
+  footer included, sit in a 1440px frame whose edges grow with the screen (16–96px), around a
+  1248px column, so the wordmark lines up with the ticket under it.
+- **Breakpoints:** 360px (under it, the site header's words shrink, the timer drops to 48px and
+  the room's name to 22px), 375px (under it, the header's ticket mark goes), 400px (the
   verdict's facts go to two columns), 600px (the theme switch moves from the footer into the
   header; a form on a ticket goes to one row), 760px (the game room becomes a board beside a
-  side column; sheets and confirms become windows), 980px (the site ticket lies down), 1024px
-  (the round opens the Locations list beside the players), 1100px (the side column widens),
-  1280px (the homepage's sample round widens its first and last steps). Under 500px tall (a
-  phone held sideways, a zoomed laptop), the docked stub scrolls with the page instead.
+  side column; the verdict's stamp moves to the ticket's corner; sheets and confirms become
+  windows), 980px (the site ticket lies down; the 404's stub stands beside its words), 1024px
+  (the round opens the Locations list beside the players; the result sets the standings beside
+  the ticket), 1100px (the side column and the lobby's tiles widen), 1240px (a short verdict
+  grows and the standings widen), 1280px (the homepage's sample round widens its first and last
+  steps). Under 500px tall (a phone held sideways, a zoomed laptop), the docked stub scrolls
+  with the page instead.
 - **Names:** a long name takes a second line rather than being cut short wherever two names
   could be told apart only at the end: the vote question, "You voted for", the board's tiles
   from 760px (two lines at most), the verdict's facts, vote lines and totals, and the
@@ -503,40 +513,45 @@ happen (status, then the players, then what you can do, then your ticket).
   right-to-left name keeps its own order.
 - **Game room frame:** every phase (lobby, round, vote) keeps the same frame: the room bar at
   the top, the room's head, the status line, the players, and your stub. Only what the stub
-  holds changes. The result keeps the room bar and head and gives the column to the verdict
-  ticket.
+  holds changes. The result keeps the room bar and head and gives the rest of the frame to the
+  verdict ticket and the standings.
 - **Game room, phone (< 760px):** one column, max 480px, with the actions and the coral stub
   docked together at the bottom of the screen above the safe area; the players scroll under
   them, divided from the actions by a perforation.
 - **Game room, wide (≥ 760px):** two columns, max 1240px. The players become a board of tiles
   (`repeat(auto-fill, minmax(176px, 1fr))`) under a perforation, beside a sticky side column
   holding your stub (290px; 340px from 1100px). The lobby's tiles are roomier, for a laptop on
-  a call: at least 112px tall, names at value size over up to two lines, `minmax(208px, 1fr)`.
-  The lobby prints the room code once, on your stub; the room head reads "In the lobby".
+  a call: at least 112px tall, names at value size over up to two lines, `minmax(180px, 1fr)`
+  and `minmax(208px, 1fr)` from 1100px. The lobby prints the room code once, on your stub; the
+  room head reads "In the lobby", with the status line close under it.
 - **The round on a laptop (≥ 1024px):** three columns under the room's head, still max 1240px
   (`1fr 1.6fr 290px`, the stub 340px from 1100px). Who on the left: the vote status, Ask for a
   vote (full width) and the players as a column of 52px rows. Where in the middle: the
   Locations list, open, its heading level with the vote status, then a line, the filter and the
   33 places in three columns running down in alphabetical order. You on the right: your stub.
   There is no Locations button at this width. The other phases keep the two-column board.
-- **The result:** the verdict ticket takes the top of the column, above the standings: full
-  width on phones; from 760px, centred, max 900px wide, upright. Its facts are one column under
-  400px, two from 400px and three from 760px; the votes and the totals sit side by side from
-  760px (the totals 260px wide).
+- **The result:** the verdict ticket starts at the frame's left edge, upright, with the
+  standings under it, full width up to 900px. From 1024px the standings are a column beside it
+  instead (280px, 300px from 1240px, 40px apart) and the ticket takes the rest. Its facts are
+  one column under 400px and two from 400px, or three from 760px when the Spy guessed; the
+  votes and the totals sit side by side from 760px (the totals 260px wide).
 - **Homepage:** one ticket, max 1248px, lying flat on the counter with its stub to the right
   (the body and stub at 900 : 348). At ≤ 980px it stands upright with the stub below a
   horizontal perforation. The body creates a room and the stub joins one. One Your name field,
   on the body beside Create a room, serves both: the stub says "You'll join as Priya." (or
   "Fill in "Your name" first."), and Enter in the name joins only once a whole code is typed,
   so it never creates a room by mistake. From 600px each form is at most 560px wide, and
-  Create a room sits beside the name field in one row. Below the ticket, in the same 1248px
+  Create a room sits beside the name field in one row. On its side, both forms sit at the foot
+  of their half, so Create a room and Join the room are level; a field error prints in the
+  paper's bottom margin and moves nothing. Below the ticket, in the same 1248px
   column and 88–152px apart: the terms line in quiet small text; "A round in thirty seconds",
   four steps (one column, two from 760px, four from 1100px), each a stamp, a heading, a line
   and a real game piece in made-up sample data, at most 320px wide (only the first, the stub,
   can be used: hold it to read "Beach"), each under a "Step 1"–"Step 4" stamp in Plex Mono
-  printed in coral on the counter, and from 1100px all four on one row joined by a
-  perforation; the 33 locations in columns (two, then three from 600px, four from 980px, five
-  from 1100px); who wins a round as the outcome board, then the ticket again, compact ("One
+  printed in coral on the counter, and from 1100px all four on one row, a line of punched
+  holes running from each number to the next; the 33 locations as one block of display type
+  that wraps like a paragraph, a punched hole between names and never at the start of a line;
+  who wins a round as the outcome board, then the ticket again, compact ("One
   code gets everyone in.", no printed fields), so a reader at the bottom can start or join
   without scrolling back, and a link to the rules.
 - **Play and Join:** the same ticket on its own, in the homepage's place. Join without a code
@@ -550,7 +565,9 @@ happen (status, then the players, then what you can do, then your ticket).
   instead" is a link under the ticket. Moving between tickets keeps the name already typed.
 - **Not found and a closed room:** the headline and a line on the counter, then a lone yellow
   stub (10px corners, notches left and right) with the code boxes and Go to the room, which
-  opens the room's own address. A closed room reads "Check the code", says rooms close when
+  opens the room's own address. From 980px the 404's stub (440px) stands to the right of the
+  words, where the entry ticket has its stub. A closed room reads "Check the code", says rooms
+  close when
   their last player leaves or after an hour or more with nobody there, and adds Create a
   new room under the stub as a quiet button.
 - **Rules page:** a reference document on the counter, max 1248px. The six steps share one
@@ -606,16 +623,16 @@ halos, no hard offset shadows. A menu or a notice on the counter is flat.
 - **Perforations:** a row of punched holes (radial-gradient circles, 3–4.5px radius at a
   14–22px pitch, spaced to whole holes) in the colour of whatever is behind the paper. They
   divide a ticket from its stub, the vote bar from the board, a sheet's list
-  from its bar, the cover's lower edge, the rules from "Who wins a round?", and the homepage's
-  four steps. Between a ticket and its stub the holes run along the seam, centred between the
-  notches.
+  from its bar, the cover's lower edge, and the rules from "Who wins a round?", and they join
+  the homepage's four steps. Between a ticket and its stub the holes run along the seam,
+  centred between the notches.
 - **Notches:** half-circles cut from the edge of a ticket where a perforation meets it (10–22px
   radius), masked out of the paper so the counter shows through.
 - **Dotted rules:** inside a ticket, a printed field, a line of a list (who's in, the totals),
   the step after the votes, or the "Locked in" field may sit under a 3px dotted ink rule.
 - **Borders:** 3px solid when a border means something (an outline button, an input on stock,
-  the secret's field, a menu's edge, the theme switch's frame, the side stamp). No 1px
-  hairlines.
+  the secret's field, a menu's edge, the theme switch's frame, the verdict's side stamp, which
+  takes 4px at its larger size from 760px). No 1px hairlines.
 - **Tilt:** none. Nothing is rotated: people type on level paper.
 
 **The No Hairline Rule.** Regions are divided by perforations, notches or a change of paper,
@@ -695,11 +712,12 @@ The top of every game-room screen.
 - **First line:** the wordmark left (condensed 75%, 800, 18px; not a link, so a stray tap
   can't drop you out of a round), Leave right (body, 600, quiet, underlined under a fine
   pointer). Leave sits apart from everything else so it isn't pressed by mistake.
-- **Head:** in the lobby "IN THE LOBBY" alone (the code is on your stub, and there's no round
-  yet); in play the room ("ROOM K7RD", 16px, 18px from 760px, 700, uppercase, one line) with
-  the round under it in quiet small text ("Round 2 of 3", "Round 2 of 3 · Voting"); the timer
-  on the right. The head stays on one line; the timer drops under the room only when larger
-  text leaves no room beside it.
+- **Head:** the page's heading, in display type. In the lobby "In the lobby" alone, at title
+  size (the code is on your stub, and there's no round yet); in play the room ("Room K7RD", one
+  line, value size on phones, 22px under 360px, title size from 760px) with the round under it
+  in quiet small text ("Round 2 of 3", "Round 2 of 3 · Voting"); the timer on the right. The
+  head stays on one line; the timer drops under the room only when larger text leaves no room
+  beside it.
 - **Timer:** Plex Mono 700 numerals (56px on phones, 48px under 360px, 84px from 760px), with a
   small uppercase "LEFT" under them. It counts the round, then the vote's 5 minutes. In the
   last 30 seconds the numerals turn coral printed on the counter (200ms colour change). It
@@ -742,8 +760,8 @@ and the theme switch inline (14–16px, 550; underlined under a fine pointer). N
 no pill, no menu button. The current page's link stays underlined. Join a room shows at every
 width, since joining is what most people on a phone came to do; where the ticket is already on
 the page it jumps to the first code box. Under 600px the theme switch moves to the footer to
-make room. Under 375px the mark goes, and under 360px the page edges (16px), the wordmark
-(22px) and the gaps tighten so it all still fits on one line. The footer, in quiet small text,
+make room. Under 375px the mark goes, and under 360px the wordmark (22px) and the links (14px)
+shrink so it all still fits on one line. The footer, in quiet small text,
 holds the Spyfall credit, Source on GitHub and the build stamp (version · commit) in
 Plex Mono; spacing, not a rule, divides it from the page.
 
@@ -751,7 +769,8 @@ Plex Mono; spacing, not a rule, divides it from the page.
 A fact on paper: a label (12px, 700, 0.14em, uppercase, ink on stock) over a value (value
 style, ink), under a 3px dotted ink rule with 10px between rule and label. They sit in a row of
 four on a ticket (two columns under 980px: "LOCATION Secret", "PLAYERS 3–15", "PRICE Free",
-"WHERE On a call or at one table"), and one per line on a stub.
+"WHERE On a call or at one table"), and one per line on a stub. In a row the values stay level,
+even when one label takes two lines.
 
 ### Outcome board
 Who wins a round, on the homepage and the rules page: one row-fill row per outcome (what
@@ -814,12 +833,15 @@ Not yet and the confirm button. Nothing is sent until the confirm.
 
 ### Signature: the verdict ticket
 The result is printed on a ticket, the biggest paper in the game, and its body is coloured by
-side: coral when the players win, magenta when the Spy does. Above the headline the side is
-stamped in ink: "PLAYERS WIN" or "SPY WINS" in a 3px ink box. The headline is the verdict,
+side: coral when the players win, magenta when the Spy does. The side is stamped on it in ink,
+"PLAYERS WIN" or "SPY WINS": on phones above the headline, at value size in a 3px box; from
+760px in the ticket's right corner, at title size on two lines in a 4px box, level with the
+headline. The stamp is never rotated. The headline is the verdict,
 written for the player reading it ("You caught the Spy.", "You got away with it.", "The Spy
 left."), then a line that says why, then printed fields: THE SPY,
 THE LOCATION and, if the Spy guessed, THE GUESS ("Beach · Right"). On the last round "LAST
-ROUND" is printed before the stamp, and the headline is the game's result ("You win the
+ROUND" is printed with the stamp (before it on phones, over it from 760px), and the headline
+is the game's result ("You win the
 game.", "Priya wins the game.", "Priya and Sam share the win."), with the round's verdict under
 it at title size. The perforated yellow stub holds the vote: one line per voter ("Priya voted
 for Sam") and the totals beside them, names in body large and counts in Plex Mono. Under a
@@ -829,9 +851,13 @@ says the game can't go on and offers New game. If 3 or more have a seat but fewe
 here, Next round keeps its place but is disabled, New game follows it as an outlined ink button
 (under it on phones, beside it on wider screens), and a small line says why: "The next round
 needs 3 players: 2 here, 1 away." The foot carries only your name: the room and
-round are in the room bar above. The standings follow under the ticket as player rows (two
-columns from 760px), ranks and points in Plex Mono data, the leaders tagged "Winner" after the
-last round.
+round are in the room bar above.
+
+The standings, headed "Standings" ("Final standings" after the last round) at value size, are
+player rows: under the ticket (two columns from 760px), or in a column beside it from 1024px.
+Ranks are quiet Plex Mono data; points are Plex Mono 700 at 16px in the row's own text colour.
+After the last round the leaders are tagged "Winner" and their names print at value size (body
+large from 1024 to 1240px, where the column is narrow).
 
 **The reveal:** the votes print one at a time, 400ms apart (all of them within 4 seconds in a
 big room), each fading in over 150ms with a 4px rise. Meanwhile the body reads "COUNTING THE

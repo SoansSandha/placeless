@@ -268,14 +268,20 @@ function VerdictTicket({ game, results }) {
   // On the last round the game's winner leads, and the round's verdict steps down a size.
   const side = gameOver ? `Last round · ${sideOf(results)}` : sideOf(results);
   const gameResult = gameOver ? describeGameResult(players, meId) : null;
+  const headline = gameResult ?? verdict.headline;
+  // A short headline prints bigger where the ticket has room. One with long names in it
+  // stays a size down, so a 20-letter name isn't broken in two.
+  const headlineSize = headline.length <= 30 ? 'text-headline min-[1240px]:text-[68px]' : 'text-headline';
 
   let noVote = 'The round ended before a vote.';
   if (results.ended_by === 'vote') noVote = 'Nobody voted.';
 
   return (
-    <>
+    // From 1024px the standings take the column your stub has in the other phases, so the
+    // ticket starts at the frame's left edge and the points show without scrolling.
+    <div className="grid max-w-[900px] grid-cols-1 min-[1024px]:max-w-none min-[1024px]:grid-cols-[minmax(0,1fr)_280px] min-[1024px]:items-start min-[1024px]:gap-x-10 min-[1240px]:grid-cols-[minmax(0,1fr)_300px]">
       {/* The notches clip box-shadow, so the ticket's shadow comes from this wrapper. */}
-      <div className="mx-auto w-full max-w-[900px] font-archivo text-ink drop-shadow-ticket">
+      <div className="font-archivo text-ink drop-shadow-ticket">
         <section
           aria-labelledby={headId}
           className={`rounded-t-ticket px-6 pt-10 pb-9 transition-colors duration-200 notch-x [--notch-at:100%] [--notch-radius:22px] min-[760px]:px-14 min-[760px]:pt-14 min-[760px]:pb-12 ${
@@ -294,33 +300,45 @@ function VerdictTicket({ game, results }) {
                 </p>
               </div>
             )}
-            <div className={`col-start-1 row-start-1 ${verdictClass}`}>
-              {/* The side is stamped in ink on the paper; on the last round it follows
-                  "Last round". */}
-              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-label uppercase text-ink-on-stock">
+            <div
+              className={`col-start-1 row-start-1 min-[760px]:grid min-[760px]:grid-cols-[minmax(0,1fr)_auto] min-[760px]:content-start min-[760px]:gap-x-8 ${verdictClass}`}
+            >
+              {/* The side is stamped in ink on the paper: over the verdict on a phone, in the
+                  ticket's right corner, on two lines, from 760px. On the last round it
+                  follows "Last round". */}
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-label uppercase text-ink-on-stock min-[760px]:col-start-2 min-[760px]:row-start-1 min-[760px]:flex-col min-[760px]:items-end">
                 {/* The space keeps the two apart for screen readers; flex layout ignores it. */}
                 {gameOver && (
                   <>
                     <span>Last round</span>{' '}
                   </>
                 )}
-                <span className={`inline-block rounded-control border-3 border-ink px-2 py-0.5 text-ink ${stampClass}`}>
+                <span
+                  className={`inline-block rounded-control border-3 border-ink px-3 py-1 text-value tracking-[0.02em] text-ink font-stretch-[75%] min-[760px]:w-min min-[760px]:border-4 min-[760px]:px-4 min-[760px]:py-2.5 min-[760px]:text-center min-[760px]:text-title min-[760px]:font-stretch-[66%] ${stampClass}`}
+                >
                   {sideOf(results)}
                 </span>
               </p>
-              <h2 id={headId} className="mt-3 text-headline font-stretch-[66%] text-balance break-words">
-                {gameResult ?? verdict.headline}
-              </h2>
-              {gameResult && (
-                <p className="mt-5 text-title font-stretch-[66%] text-balance break-words">{verdict.headline}</p>
-              )}
-              <p className="mt-3 max-w-[48ch] text-body-lg text-pretty break-words">{verdict.line}</p>
+              <div className="mt-4 min-w-0 min-[760px]:col-start-1 min-[760px]:row-start-1 min-[760px]:mt-0">
+                <h2
+                  id={headId}
+                  className={`${headlineSize} font-stretch-[66%] text-balance break-words`}
+                >
+                  {headline}
+                </h2>
+                {gameResult && (
+                  <p className="mt-5 text-title font-stretch-[66%] text-balance break-words">{verdict.headline}</p>
+                )}
+                <p className="mt-3 max-w-[48ch] text-body-lg text-pretty break-words">{verdict.line}</p>
+              </div>
             </div>
           </div>
           {/* One fact a line on a narrow phone: two columns there break "Medieval Tournament"
               and long names mid-word. */}
           <dl
-            className={`mt-8 grid grid-cols-1 gap-x-7 gap-y-5 min-[400px]:grid-cols-2 min-[760px]:grid-cols-3 ${verdictClass}`}
+            className={`mt-8 grid grid-cols-1 gap-x-7 gap-y-5 min-[400px]:grid-cols-2 ${
+              results.ended_by === 'guess' ? 'min-[760px]:grid-cols-3' : ''
+            } ${verdictClass}`}
           >
             <Field label="The Spy">{meIsSpy ? 'You' : (results.spy_username ?? 'Left the game')}</Field>
             <Field label="The location">{results.location}</Field>
@@ -408,23 +426,23 @@ function VerdictTicket({ game, results }) {
       </p>
 
       <Standings players={players} meId={meId} gameOver={gameOver} className={afterVerdictClass} />
-    </>
+    </div>
   );
 }
 
 // Everyone's points, best first. Equal scores share a rank and the next rank skips
-// ahead: 1, 1, 3.
+// ahead: 1, 1, 3. `relative` keeps them above the ticket's shadow, which would dim them.
 function Standings({ players, meId, gameOver, className }) {
   const headingId = useId();
   const standings = [...players].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const topScore = standings[0]?.score ?? 0;
 
   return (
-    <section aria-labelledby={headingId} className={`mx-auto mt-10 w-full max-w-[900px] font-archivo ${className}`}>
-      <h2 id={headingId} className="text-label uppercase text-quiet">
+    <section aria-labelledby={headingId} className={`relative mt-10 font-archivo min-[1024px]:mt-0 ${className}`}>
+      <h2 id={headingId} className="text-value font-stretch-[75%]">
         {gameOver ? 'Final standings' : 'Standings'}
       </h2>
-      <ol className="mt-3 grid grid-cols-1 gap-1.5 min-[760px]:grid-cols-2 min-[760px]:gap-2">
+      <ol className="mt-3 grid grid-cols-1 gap-1.5 min-[760px]:grid-cols-2 min-[760px]:gap-2 min-[1024px]:grid-cols-1 min-[1024px]:gap-1.5">
         {standings.map((player) => {
           const rank = 1 + standings.filter((other) => (other.score ?? 0) > (player.score ?? 0)).length;
           const winner = gameOver && topScore > 0 && (player.score ?? 0) === topScore;
@@ -440,12 +458,12 @@ function Standings({ players, meId, gameOver, className }) {
             >
               <span className="w-6 shrink-0 font-mono text-data text-quiet">{rank}</span>
               <div className="min-w-0 flex-1">
-                <p dir="auto" className="break-words text-body-lg">
+                <p dir="auto" className={`break-words ${winner ? 'text-value font-stretch-[75%] min-[1024px]:max-[1240px]:text-body-lg min-[1024px]:max-[1240px]:font-stretch-[100%]' : 'text-body-lg'}`}>
                   {player.username}
                 </p>
                 {tags && <p className="text-small text-quiet">{tags}</p>}
               </div>
-              <span className="shrink-0 font-mono text-data text-quiet">{points(player.score)}</span>
+              <span className="shrink-0 font-mono text-body font-bold">{points(player.score)}</span>
             </li>
           );
         })}
@@ -461,7 +479,7 @@ export function Results({ game }) {
 
   return (
     <RoomFrame game={game}>
-      <div className="px-4 pt-2 min-[760px]:px-0 min-[760px]:pt-6">
+      <div className="px-5 pt-2 min-[760px]:px-0 min-[760px]:pt-6">
         {results ? (
           <VerdictTicket key={roundKey} game={game} results={results} />
         ) : (

@@ -573,7 +573,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The site ticket's headline; the closing ticket's heading from 980px."
+        "purpose": "The site ticket's headline; the closing ticket's heading; the 404's heading from 980px."
       },
       "headline": {
         "displayName": "Headline",
@@ -581,11 +581,11 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Sheet headings, the confirm questions, the leader line; in Plex Mono 700, the code boxes."
+        "purpose": "Sheet headings, the confirm questions, the leader line, the room head; from 760px the verdict's side stamp and the homepage's list of places; in Plex Mono 700, the code boxes."
       },
       "value": {
         "displayName": "Value",
-        "purpose": "Printed field values, the cover's \"Hold to read\", a number setting; in Plex Mono 700, vote totals."
+        "purpose": "Printed field values, the cover's \"Hold to read\", a number setting, the Standings heading; on phones the room's name, the side stamp and the list of places; in Plex Mono 700, vote totals."
       },
       "body-lg": {
         "displayName": "Body large",
@@ -593,7 +593,7 @@
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Status lines on phones, notices, paragraphs, place options."
+        "purpose": "Status lines on phones, notices, paragraphs, place options; in Plex Mono 700, points in the standings."
       },
       "small": {
         "displayName": "Small",
@@ -601,11 +601,11 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "The label of a printed field, uppercase at 0.14em; the side stamps."
+        "purpose": "The label of a printed field, uppercase at 0.14em; the outcome board's side stamps."
       },
       "data": {
         "displayName": "Data",
-        "purpose": "IBM Plex Mono: points, ranks, the step and build stamps."
+        "purpose": "IBM Plex Mono: ranks, the step and build stamps."
       }
     },
     "shadows": [
@@ -725,6 +725,10 @@
         "value": "1100px"
       },
       {
+        "name": "result-wider",
+        "value": "1240px"
+      },
+      {
         "name": "sample-round-wide",
         "value": "1280px"
       },
@@ -797,7 +801,7 @@
       "refersTo": "stub",
       "description": "Signature: your secret on a coral stub, covered by hatching until you press and hold; the name at its foot.",
       "html": "<section class=\"ds-stub\" aria-label=\"Your secret\"><p class=\"ds-flabel\">Your secret</p><div class=\"ds-field\"><div class=\"ds-secret\" aria-hidden=\"true\">Beach</div><button class=\"ds-cover\"><span class=\"ds-patch\"><strong>Hold to read</strong><small>Let go and it covers again</small></span></button></div><p class=\"ds-foot\">Priya</p></section>",
-      "css": ".ds-stub { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: relative; max-width: 320px; padding: 30px 20px 16px; border-radius: 10px; background: #ff6b4a; color: #17204a; } .ds-stub::before { content: \"\"; position: absolute; left: 20px; right: 20px; top: 9px; height: 12px; background-image: radial-gradient(circle, var(--counter-ground, #17204a) 4px, transparent 4.5px); background-size: 18px 100%; background-repeat: space no-repeat; } .ds-flabel { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1f2a; } .ds-field { position: relative; margin-top: 8px; height: 7.75rem; overflow: hidden; border: 3px solid #17204a; border-radius: 4px; background: #17204a; } .ds-secret { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff; font-size: 56px; line-height: 0.9; font-weight: 850; font-stretch: 66%; } .ds-cover { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: #17204a; background: repeating-linear-gradient(45deg, #e5543a 0 3px, #ff6b4a 3px 10px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-patch { display: block; padding: 8px 12px; border-radius: 4px; background: #ff6b4a; text-align: center; } .ds-patch strong { display: block; font-size: 26px; line-height: 1.05; font-weight: 800; font-stretch: 75%; } .ds-patch small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #3a1f2a; } .ds-cover:active { transform: translateY(-104%); transition-duration: 220ms; transition-delay: 90ms; } .ds-cover:focus-visible { outline: none; } .ds-field:has(.ds-cover:focus-visible) { outline: 3px solid #17204a; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-cover { transition: opacity 120ms ease; } .ds-cover:active { transform: none; opacity: 0; } } .ds-foot { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: #3a1f2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
+      "css": ".ds-stub { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: relative; max-width: 320px; padding: 30px 20px 16px; border-radius: 10px; background: #ff6b4a; color: #17204a; } .ds-stub::before { content: \"\"; position: absolute; left: 20px; right: 20px; top: 9px; height: 12px; background-image: radial-gradient(circle, var(--counter-ground, #17204a) 4px, transparent 4.5px); background-size: 18px 100%; background-repeat: space no-repeat; } .ds-flabel { margin: 0; font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #3a1f2a; } .ds-field { position: relative; margin-top: 8px; height: 7.75rem; overflow: hidden; border: 3px solid #17204a; border-radius: 4px; background: #17204a; } .ds-secret { position: absolute; inset: 0; display: grid; place-items: center; color: #ffffff; font-size: 56px; line-height: 0.96; font-weight: 850; font-stretch: 66%; } .ds-cover { font-family: \"Archivo\", \"Archivo Fallback\", \"Archivo Fallback Roboto\", system-ui, sans-serif; position: absolute; inset: 0; width: 100%; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: #17204a; background: repeating-linear-gradient(45deg, #e5543a 0 3px, #ff6b4a 3px 10px); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-patch { display: block; padding: 8px 12px; border-radius: 4px; background: #ff6b4a; text-align: center; } .ds-patch strong { display: block; font-size: 26px; line-height: 1.05; font-weight: 800; font-stretch: 75%; } .ds-patch small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #3a1f2a; } .ds-cover:active { transform: translateY(-104%); transition-duration: 220ms; transition-delay: 90ms; } .ds-cover:focus-visible { outline: none; } .ds-field:has(.ds-cover:focus-visible) { outline: 3px solid #17204a; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-cover { transition: opacity 120ms ease; } .ds-cover:active { transform: none; opacity: 0; } } .ds-foot { margin: 12px 0 0; font-size: 13px; font-weight: 700; color: #3a1f2a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }"
     },
     {
       "name": "Place Option",

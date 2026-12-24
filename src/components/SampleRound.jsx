@@ -22,7 +22,7 @@ function SampleBoard() {
         Ana wants a vote · 1 of 2 needed
       </p>
       <p className="mt-1.5 mb-3 text-small text-quiet">A vote starts when half the players here ask: 2 of 4.</p>
-      <PlayerBoard players={PLAYERS} meId={PRIYA.id} showVoteRequests />
+      <PlayerBoard players={PLAYERS} meId={PRIYA.id} showVoteRequests rows />
     </div>
   );
 }
@@ -110,8 +110,8 @@ const STEPS = [
  * pictures of the game, so they're hidden from screen readers and can't be focused,
  * and the step's words carry what they show.
  *
- * On a wide screen the steps read as one strip of paper: a tear line runs through their
- * numbers, and the first and last steps (your secret, the verdict) get the wider columns.
+ * On a wide screen the steps read as one strip of paper: a tear line runs from each number
+ * to the next, and the first and last steps (your secret, the verdict) get the wider columns.
  */
 export function SampleRound({ headingClass, leadClass }) {
   return (
@@ -120,18 +120,21 @@ export function SampleRound({ headingClass, leadClass }) {
         A round in thirty seconds
       </h2>
       <p className={leadClass}>A made-up group of four: Priya, Sam, Ana and Jo. This is what Priya sees.</p>
-      <ol className="relative mt-10 grid gap-x-8 gap-y-14 min-[760px]:grid-cols-2 min-[1100px]:grid-cols-4 min-[1280px]:grid-cols-[1.25fr_0.9fr_0.9fr_1.25fr]">
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[3px] hidden h-2 perforation-x [--hole-pitch:14px] [--hole-radius:3px] min-[1100px]:block"
-        />
+      <ol className="mt-10 grid gap-x-8 gap-y-14 min-[760px]:grid-cols-2 min-[1100px]:grid-cols-4 min-[1280px]:grid-cols-[1.25fr_0.9fr_0.9fr_1.25fr]">
         {STEPS.map((step, index) => (
           <li key={step.title} className="row-span-2 grid grid-rows-subgrid gap-y-6">
             <div>
-              {/* The counter behind the number cuts the tear line, so it reads as printed on it. */}
-              <p className="relative w-fit bg-counter pr-3 font-mono text-data font-bold text-coral-print">
-                Step {index + 1}
-              </p>
+              {/* The line crosses the gap between columns and stops 12px short of the next
+                  number; the last one ends with its column. */}
+              <div className="flex items-center gap-3">
+                <p className="font-mono text-data font-bold text-coral-print">Step {index + 1}</p>
+                <span
+                  aria-hidden="true"
+                  className={`hidden h-2 flex-1 perforation-x [--hole-pitch:14px] [--hole-radius:3px] min-[1100px]:block ${
+                    index < STEPS.length - 1 ? '-mr-5' : ''
+                  }`}
+                />
+              </div>
               <h3 className="mt-3 text-value font-stretch-[75%]">{step.title}</h3>
               <p className="mt-2 max-w-[42ch] text-body text-pretty text-quiet">{step.text}</p>
             </div>

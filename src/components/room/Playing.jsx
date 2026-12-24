@@ -215,7 +215,7 @@ export function Playing({ game }) {
       {/* No host controls mid-round: handing over host is a lobby decision, and a stray
           tap here would move the host mid-game. No points either: they only matter once
           the round is over, on the result. */}
-      <div className="px-4 min-[760px]:px-0">
+      <div className="px-5 min-[760px]:px-0">
         <PlayerBoard players={players} meId={me?.id} showVoteRequests roster />
       </div>
 

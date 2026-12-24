@@ -296,7 +296,8 @@ token, so condensed roles add `font-stretch-[66%]` (or 75%).
 
 Bigger data takes a display token in Plex Mono 700: the timer and the lobby's code
 `font-mono text-headline font-bold` (the timer drops to 48px under 360px and grows to 84px from 760px), code boxes `font-mono text-title font-bold`, vote totals
-`font-mono text-value font-bold`. `text-serial` is gone, with the serial numbers.
+`font-mono text-value font-bold`, points in the standings `font-mono text-body font-bold`.
+`text-serial` is gone, with the serial numbers.
 
 Archivo and IBM Plex Mono load from Google Fonts in `index.html` (Archivo
 `wdth,wght@62..100,400..900`, Plex Mono `wght@500;700`). They are the only faces: Inter went
@@ -376,7 +377,9 @@ In short:
   its fixes were built and committed on 2026-12-15 (`56ddf74`). Its reviews (motion,
   animations, break-ui) and their fixes were done on 2026-12-19 (`a520002`), with name rules
   in the forms and in migration `0010`, now on both databases. 5.3 (DESIGN.md regenerated)
-  and 5.5 (status docs) were done the same day. BUG-20 to BUG-28 were settled on 2026-12-23.
+  and 5.5 (status docs) were done the same day. BUG-20 to BUG-28 were settled on 2026-12-23,
+  and a visual polish pass inside the ticket look was approved and committed the same day (the
+  plan's "The visual polish pass").
   Next: 5.4 real devices, then the release (5.6). The location
   stamps are Later, with D5.
 - `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a

@@ -29,6 +29,8 @@ const THREE_COLUMNS = `min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_290
  */
 export function RoomFrame({ game, status, actions, stub, beside, children }) {
   const docked = Boolean(actions || stub);
+  // The lobby's status line is the second line of its head, so it sits close under it.
+  const statusGap = game.phase === 'lobby' ? 'min-[760px]:pt-2' : 'min-[760px]:pt-6';
   let layout = 'pb-20';
   if (stub) layout = `${WIDE} ${beside ? THREE_COLUMNS : TWO_COLUMNS}`;
 
@@ -55,7 +57,7 @@ export function RoomFrame({ game, status, actions, stub, beside, children }) {
         // From 760px the actions sit between the status and the board; without them the
         // status keeps that gap itself.
         <div
-          className={`px-5 pb-4 min-[760px]:px-0 min-[760px]:pt-6 min-[760px]:[grid-area:status] ${
+          className={`px-5 pb-4 min-[760px]:px-0 min-[760px]:[grid-area:status] ${statusGap} ${
             actions ? 'min-[760px]:pb-0' : 'min-[760px]:pb-6'
           }`}
         >
@@ -73,11 +75,11 @@ export function RoomFrame({ game, status, actions, stub, beside, children }) {
         // cover most of the page, so there it scrolls with it.
         <div className="sticky bottom-0 z-10 mt-auto min-[760px]:contents [@media(max-height:500px)]:static">
           {actions && (
-            <div className="relative bg-counter px-4 pt-5 pb-3 min-[760px]:bg-transparent min-[760px]:px-0 min-[760px]:pt-4 min-[760px]:pb-6 min-[760px]:[grid-area:actions]">
+            <div className="relative bg-counter px-5 pt-5 pb-3 min-[760px]:bg-transparent min-[760px]:px-0 min-[760px]:pt-4 min-[760px]:pb-6 min-[760px]:[grid-area:actions]">
               {/* A perforation, not a hairline, divides the vote bar from the players. */}
               <span
                 aria-hidden="true"
-                className="perforation-x absolute inset-x-4 top-1.5 h-2 [--hole-pitch:14px] [--hole-radius:3px] min-[760px]:hidden"
+                className="perforation-x absolute inset-x-5 top-1.5 h-2 [--hole-pitch:14px] [--hole-radius:3px] min-[760px]:hidden"
               />
               {actions}
             </div>

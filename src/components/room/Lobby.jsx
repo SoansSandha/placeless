@@ -131,7 +131,7 @@ function LobbyStub({ room, players, me, isHost, here, away, startGame }) {
       <p id={labelId} className="text-label uppercase text-ink-on-stock">
         Room code
       </p>
-      <p className="mt-1 font-mono text-headline font-bold tracking-[0.04em] min-[760px]:text-[66px]">
+      <p className="mt-1 font-mono text-headline leading-[0.9] font-bold tracking-[0.04em] min-[760px]:text-[66px]">
         {room.room_code}
       </p>
 
@@ -215,7 +215,7 @@ export function Lobby({ game }) {
         />
       }
     >
-      <div className="px-4 min-[760px]:px-0">
+      <div className="px-5 min-[760px]:px-0">
         <PlayerBoard players={players} meId={me?.id} roomy onMakeHost={isHost ? promoteToHost : null} />
       </div>
     </RoomFrame>

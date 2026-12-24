@@ -242,7 +242,7 @@ export function Voting({ game }) {
         />
       }
     >
-      <div className="px-4 min-[760px]:px-0">
+      <div className="px-5 min-[760px]:px-0">
         <PlayerBoard
           players={players}
           meId={me?.id}

@@ -22,7 +22,7 @@ export default function Home() {
       <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,6.5vw,96px)] pt-4 pb-4">
         <EntryTicket />
 
-        <p className="mx-auto mt-14 max-w-[1248px] text-small text-quiet">
+        <p className="relative mx-auto mt-14 max-w-[1248px] text-small text-quiet">
           <b className="font-[650] text-on-counter">Terms.</b> One Spy per round. Everyone else gets the
           same location. Roles are dealt by the server, and each phone is sent only its own. Free for good, no
           accounts, no ads.
@@ -40,13 +40,20 @@ export default function Home() {
             One is picked at random each round. Everyone can open this list during a round, so reading it gives
             nothing away.
           </p>
-          <ul className="mt-9 columns-2 gap-x-6 min-[600px]:columns-3 min-[980px]:columns-4 min-[1100px]:columns-5">
-            {LOCATIONS.map((place) => (
-              <li key={place} className="break-inside-avoid py-1 text-body-lg font-bold font-stretch-[75%]">
-                {place}
-              </li>
-            ))}
-          </ul>
+          {/* Set as one block of display type, with a punched hole before each name. The list
+              hangs out to the left and is clipped there, so a line never starts with a hole. */}
+          <div className="mt-9 overflow-x-clip">
+            <ul className="-ml-8 flex flex-wrap gap-y-1.5 min-[760px]:-ml-10 min-[760px]:gap-y-2.5">
+              {LOCATIONS.map((place) => (
+                <li
+                  key={place}
+                  className="flex items-center text-value font-stretch-[75%] before:mx-3 before:size-2 before:perforation-x before:[--hole-pitch:8px] before:[--hole-radius:3px] min-[760px]:text-title min-[760px]:font-stretch-[66%] min-[760px]:before:mx-4"
+                >
+                  {place}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section aria-labelledby="wins-heading" className={SECTION}>
