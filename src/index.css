@@ -1,101 +1,753 @@
-@import "tailwindcss";
-
-/* Tailwind scans the whole repo for class names. Keep the vendored agent skills in
-   .claude/ out of that scan, or class names in their docs and scripts add about 2 KB
-   of unused utilities to the bundle. */
-@source not "../.claude";
+/* Tailwind only looks for class names in the app itself. Left to scan the whole repo, it
+   also reads the docs and the vendored agent skills (.claude/, .gemini/), whose class
+   names add kilobytes of unused utilities to the bundle. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../src";
 
 /* Manual (class-based) dark mode: `dark:` applies whenever a `.dark` ancestor is
    present. useTheme + the no-flash script in index.html toggle `.dark` on <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Hover colours are for a fine pointer only, a mouse or a trackpad. Tailwind's own `hover:`
+   checks only (hover: hover), which some touch screens report too, so a row or button
+   could stay lit after a tap. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------------------
+   Archivo's stand-ins while it loads, so nothing moves when it swaps in (Task 4.7). Each
+   face is a font already on the device (Arial on Windows, macOS and iOS; Roboto on
+   Android), scaled so the site's text is as wide as in Archivo at that width and weight,
+   letters and figures each, with Archivo's ascent and descent: lines break in the same
+   places before and after. Nothing is downloaded, so Archivo stays the only web font.
+   Measured in Chrome against the site's own copy. A new width or weight in use needs its
+   own measured face. Archivo: ascent 87.80%, descent 21.00%, line gap 0.00%.
+   ------------------------------------------------------------------------------------ */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  size-adjust: 73.43%; /* 850 at 66% */
+  ascent-override: 119.57%;
+  descent-override: 28.60%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  size-adjust: 76.88%; /* 700 at 75% */
+  ascent-override: 114.20%;
+  descent-override: 27.31%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  size-adjust: 79.87%; /* 800 at 75% */
+  ascent-override: 109.93%;
+  descent-override: 26.29%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  size-adjust: 81.93%; /* 850 at 75% */
+  ascent-override: 107.16%;
+  descent-override: 25.63%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  size-adjust: 99.52%; /* 500 at 100% */
+  ascent-override: 88.23%;
+  descent-override: 21.10%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  size-adjust: 94.59%; /* 600 at 100% */
+  ascent-override: 92.82%;
+  descent-override: 22.20%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  size-adjust: 96.15%; /* 650 at 100% */
+  ascent-override: 91.32%;
+  descent-override: 21.84%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  size-adjust: 97.66%; /* 700 at 100% */
+  ascent-override: 89.90%;
+  descent-override: 21.50%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  size-adjust: 102.26%; /* 800 at 100% */
+  ascent-override: 85.86%;
+  descent-override: 20.54%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 82.17%; /* 850 at 66%, figures */
+  ascent-override: 106.85%;
+  descent-override: 25.56%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 86.67%; /* 700 at 75%, figures */
+  ascent-override: 101.31%;
+  descent-override: 24.23%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  unicode-range: U+0030-0039;
+  size-adjust: 89.36%; /* 800 at 75%, figures */
+  ascent-override: 98.25%;
+  descent-override: 23.50%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 91.16%; /* 850 at 75%, figures */
+  ascent-override: 96.31%;
+  descent-override: 23.04%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  unicode-range: U+0030-0039;
+  size-adjust: 103.03%; /* 500 at 100%, figures */
+  ascent-override: 85.22%;
+  descent-override: 20.38%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  unicode-range: U+0030-0039;
+  size-adjust: 104.11%; /* 600 at 100%, figures */
+  ascent-override: 84.34%;
+  descent-override: 20.17%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  unicode-range: U+0030-0039;
+  size-adjust: 105.91%; /* 650 at 100%, figures */
+  ascent-override: 82.90%;
+  descent-override: 19.83%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 107.52%; /* 700 at 100%, figures */
+  ascent-override: 81.66%;
+  descent-override: 19.53%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 112.74%; /* 800 at 100%, figures */
+  ascent-override: 77.88%;
+  descent-override: 18.63%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  size-adjust: 78.36%; /* 850 at 66% */
+  ascent-override: 112.04%;
+  descent-override: 26.80%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  size-adjust: 82.05%; /* 700 at 75% */
+  ascent-override: 107.01%;
+  descent-override: 25.59%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  size-adjust: 85.24%; /* 800 at 75% */
+  ascent-override: 103.00%;
+  descent-override: 24.64%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  size-adjust: 87.44%; /* 850 at 75% */
+  ascent-override: 100.41%;
+  descent-override: 24.02%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  size-adjust: 100.57%; /* 500 at 100% */
+  ascent-override: 87.30%;
+  descent-override: 20.88%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  size-adjust: 100.95%; /* 600 at 100% */
+  ascent-override: 86.98%;
+  descent-override: 20.80%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  size-adjust: 102.61%; /* 650 at 100% */
+  ascent-override: 85.57%;
+  descent-override: 20.47%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  size-adjust: 104.23%; /* 700 at 100% */
+  ascent-override: 84.24%;
+  descent-override: 20.15%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  size-adjust: 109.13%; /* 800 at 100% */
+  ascent-override: 80.45%;
+  descent-override: 19.24%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 50% 67%;
+  font-weight: 1 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 79.65%; /* 850 at 66%, figures */
+  ascent-override: 110.23%;
+  descent-override: 26.36%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 1 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 84.01%; /* 700 at 75%, figures */
+  ascent-override: 104.51%;
+  descent-override: 25.00%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 750 824;
+  unicode-range: U+0030-0039;
+  size-adjust: 86.63%; /* 800 at 75%, figures */
+  ascent-override: 101.36%;
+  descent-override: 24.24%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 73% 87%;
+  font-weight: 825 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 88.37%; /* 850 at 75%, figures */
+  ascent-override: 99.36%;
+  descent-override: 23.76%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-stretch: 88% 200%;
+  font-weight: 1 549;
+  unicode-range: U+0030-0039;
+  size-adjust: 101.96%; /* 500 at 100%, figures */
+  ascent-override: 86.12%;
+  descent-override: 20.60%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 550 624;
+  unicode-range: U+0030-0039;
+  size-adjust: 100.92%; /* 600 at 100%, figures */
+  ascent-override: 87.00%;
+  descent-override: 20.81%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 625 674;
+  unicode-range: U+0030-0039;
+  size-adjust: 102.66%; /* 650 at 100%, figures */
+  ascent-override: 85.52%;
+  descent-override: 20.46%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 675 749;
+  unicode-range: U+0030-0039;
+  size-adjust: 104.23%; /* 700 at 100%, figures */
+  ascent-override: 84.24%;
+  descent-override: 20.15%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Archivo Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-stretch: 88% 200%;
+  font-weight: 750 1000;
+  unicode-range: U+0030-0039;
+  size-adjust: 109.28%; /* 800 at 100%, figures */
+  ascent-override: 80.34%;
+  descent-override: 19.22%;
+  line-gap-override: 0.00%;
+}
+
+/* IBM Plex Mono's stand-ins while it loads. Plex Mono and Courier New (Menlo on macOS
+   and iOS, Droid Sans Mono on Android) all advance 0.6em a character, so codes, the timer
+   and figures keep their width when Plex arrives; only the ascent and descent are set
+   to Plex Mono's (102.5% and 27.5%), so lines keep their height too. */
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Menlo-Regular"), local("Droid Sans Mono"),
+    local("Liberation Mono");
+  font-weight: 1 599;
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local("Courier New Bold"), local("CourierNewPS-BoldMT"), local("Menlo-Bold"), local("Droid Sans Mono"),
+    local("Liberation Mono Bold");
+  font-weight: 600 1000;
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+/* ------------------------------------------------------------------------------------
+   Tokens. The Ticket stubs tokens follow DESIGN.md; CLAUDE.md lists their class names.
+   ------------------------------------------------------------------------------------ */
 @theme {
-  /* Colors from GEMINI.md */
-  --color-primary: #533afd;
-  --color-primary-deep: #4434d4;
-  --color-primary-press: #2e2b8c;
-  --color-primary-soft: #665efd;
-  --color-primary-bg-subdued-hover: #b9b9f9;
-  --color-brand-dark-900: #1c1e54;
-  --color-ink: #0d253d;
-  --color-ink-secondary: #273951;
-  --color-ink-mute: #64748d;
-  --color-on-primary: #ffffff;
-  --color-canvas: #ffffff;
-  --color-canvas-soft: #f6f9fc;
-  --color-canvas-cream: #f5e9d4;
-  --color-hairline: #e3e8ee;
-  --color-hairline-input: #a8c3de;
-  --color-ruby: #ea2261;
+  /* Clear Tailwind's palette so a colour class can only mean a Placeless colour:
+     `bg-yellow` is the ticket yellow, and `bg-red-500` doesn't exist. `white` stays.
+     `transparent` and `current` are built into Tailwind and don't need the palette. */
+  --color-*: initial;
+  --color-white: #ffffff;
 
-  /* Border Radius from GEMINI.md */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-pill: 9999px;
+  /* Paper. The tickets are the same by night and by day; only the counter changes. */
+  --color-coral: #ff6b4a;
+  --color-yellow: #ffc83d;
+  /* The Spy's stock: only on screens everyone sees after a round, never during one. */
+  --color-magenta: #f96bee;
+  --color-ink: #17204a;
+  --color-ink-hover: #26306a;
+  --color-ink-on-stock: #3a1f2a;
+  --color-quiet-on-ink: #a9b1e0;
+  --color-placeholder: #5b6488;
 
-  /* Spacing from GEMINI.md (1 unit = 4px) */
-  --spacing-xxs: 0.125rem; /* 2px */
-  --spacing-xs: 0.25rem;   /* 4px */
-  --spacing-sm: 0.5rem;    /* 8px */
-  --spacing-md: 0.75rem;   /* 12px */
-  --spacing-lg: 1rem;       /* 16px */
-  --spacing-xl: 1.5rem;    /* 24px */
-  --spacing-xxl: 2rem;     /* 32px */
-  --spacing-huge: 4rem;    /* 64px */
+  /* Shape. 4px on everything you press or read, 10px on the outside of a whole ticket,
+     stub or sheet. rounded-full is for true circles only. */
+  --radius-control: 4px;
+  --radius-ticket: 10px;
 
-  /* Typography Base */
-  --font-inter: "Inter", system-ui, sans-serif;
+  /* Motion. `ease-out` replaces Tailwind's weak default with a strong curve, for presses,
+     the peek and windows. `ease-drawer` is for a sheet rising on a phone. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Colour changes (transition-colors) use plain `ease`, as `press` does, instead of
+     Tailwind's default curve. Movement always names its curve. */
+  --default-transition-timing-function: ease;
 
-  /* Display + heading type tokens (playful scale from GEMINI.md) */
-  --text-display-xxl: 3.5rem;   /* 56px */
-  --text-display-xxl--line-height: 1.05;
-  --text-display-xxl--letter-spacing: -0.0875rem; /* -1.4px */
-  --text-display-xxl--font-weight: 400;
+  /* Windows and sheets opening. Pair each with its reduced-motion version:
+     `animate-window-in motion-reduce:animate-fade-in`. Nothing animates out: a closed
+     dialog goes at once. */
+  --animate-window-in: window-in 200ms var(--ease-out);
+  --animate-sheet-in: sheet-in 320ms var(--ease-drawer);
+  --animate-fade-in: fade-in 150ms ease;
+  /* The result's reveal: each vote, then the verdict, prints in with a 4px rise. Under
+     reduced motion it all appears at once, with no animation (motion-reduce:animate-none). */
+  --animate-print-in: print-in 150ms var(--ease-out) both;
+  /* The one stamp: the verdict's side lands on the ticket a beat after the verdict prints,
+     from a little above the paper. No rotation and no overshoot. Used nowhere else; under
+     reduced motion the stamp simply appears (motion-reduce:animate-none). */
+  --animate-stamp-in: stamp-in 180ms var(--ease-out) 120ms both;
 
-  --text-display-xl: 3rem;      /* 48px */
-  --text-display-xl--line-height: 1.1;
-  --text-display-xl--letter-spacing: -0.06rem;    /* -0.96px */
-  --text-display-xl--font-weight: 400;
+  @keyframes stamp-in {
+    from {
+      opacity: 0;
+      scale: 1.18;
+    }
+  }
+  @keyframes print-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes window-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 
-  --text-display-lg: 2rem;      /* 32px */
-  --text-display-lg--line-height: 1.15;
-  --text-display-lg--letter-spacing: -0.04rem;    /* -0.64px */
-  --text-display-lg--font-weight: 400;
+  /* Type. Archivo sets the words; its width axis does display and body. Width isn't part
+     of a text token: condensed roles add font-stretch-[66%] (or 75%). IBM Plex Mono
+     sets data only: room codes, the timer, vote totals, points and the build stamp. */
+  --font-archivo: "Archivo", "Archivo Fallback", "Archivo Fallback Roboto", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
 
-  --text-display-md: 1.625rem;  /* 26px */
-  --text-display-md--line-height: 1.2;
-  --text-display-md--letter-spacing: -0.02rem;
-  --text-display-md--font-weight: 400;
+  --text-display: clamp(2.875rem, 6.6vw, 6rem); /* 46–96px */
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 850;
 
-  --text-heading-md: 1.25rem;   /* 20px */
-  --text-heading-md--line-height: 1.4;
-  --text-heading-md--letter-spacing: -0.0125rem;  /* -0.2px */
-  --text-heading-md--font-weight: 500;
+  --text-headline: 3.5rem; /* 56px */
+  --text-headline--line-height: 0.96;
+  --text-headline--font-weight: 850;
+
+  --text-title: 2.25rem; /* 36px */
+  --text-title--line-height: 1;
+  --text-title--font-weight: 850;
+
+  --text-value: 1.625rem; /* 26px */
+  --text-value--line-height: 1.05;
+  --text-value--font-weight: 800;
+
+  --text-body-lg: 1.125rem; /* 18px; buttons set 800 */
+  --text-body-lg--line-height: 1.3;
+  --text-body-lg--font-weight: 650;
+
+  --text-body: 1rem; /* 16px */
+  --text-body--line-height: 1.45;
+  --text-body--font-weight: 500;
+
+  --text-small: 0.8125rem; /* 13px */
+  --text-small--line-height: 1.45;
+  --text-small--font-weight: 600;
+
+  --text-label: 0.75rem; /* 12px, used with `uppercase` */
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 700;
+
+  --text-data: 0.8125rem; /* 13px, in font-mono: points, ranks, stamps */
+  --text-data--line-height: 1.2;
+  --text-data--font-weight: 500;
+}
+
+/* Counter colours: the ground and everything printed straight on it. They switch between
+   night and day, so each reads a variable the theme sets (see the base layer below).
+   `inline` puts the var() into the utility, so it follows `.dark` wherever it is used. */
+@theme inline {
+  --color-counter: var(--counter-ground);
+  --color-on-counter: var(--counter-text);
+  --color-row: var(--counter-row);
+  --color-row-hover: var(--counter-row-hover);
+  --color-row-away: var(--counter-row-away);
+  --color-quiet: var(--counter-quiet);
+  --color-outline-quiet: var(--counter-outline-quiet);
+  --color-vote-print: var(--counter-vote-print);
+  --color-coral-print: var(--counter-coral-print);
+  --color-focus: var(--counter-focus);
+  --color-input-edge: var(--counter-input-edge);
+
+  /* A disabled button's fill and label differ, so `disabled` has one value for bg-*
+     and another for text-*. Tailwind reads these namespaces before --color-*. */
+  --background-color-disabled: var(--counter-disabled-fill);
+  --text-color-disabled: var(--counter-disabled-text);
+
+  /* Only paper casts a shadow, and only one. By day the shadows take the ink's hue at
+     lower strength. drop-shadow follows a ticket's notches; box-shadow would not. */
+  --drop-shadow-ticket: var(--counter-shadow-ticket);
+  --drop-shadow-stub: var(--counter-shadow-stub);
+  --shadow-docked: var(--counter-shadow-docked);
+  --color-backdrop: var(--counter-backdrop);
 }
 
 @layer base {
+  /* Every page stands on the counter, in Archivo. */
   body {
-    @apply font-inter text-ink bg-canvas;
-    font-feature-settings: "ss01";
+    @apply bg-counter font-archivo text-on-counter;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Dark theme base. The `.dark` class is set on <html> (see index.html +
-     useTheme); `color-scheme` keeps native UI — scrollbars, form controls — in
-     sync. Page background mirrors the dark canvas so nothing flashes white. */
+  /* The night theme. The `.dark` class is set on <html> (see index.html and useTheme);
+     `color-scheme` keeps native UI (scrollbars, form controls) in step with it. */
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
-  .dark body {
-    background-color: #0b0d22;
-    color: #eef1fb;
+
+  /* The counter by day: the same blue with the lights on. Until the player picks a
+     theme, the device's setting decides which of these two applies. */
+  :root {
+    --counter-ground: #d7ddf3;
+    --counter-text: #17204a;
+    --counter-row: #f2f4fc;
+    --counter-row-hover: #e8ecfa;
+    --counter-row-away: #e4e8f7;
+    --counter-perforation: #a9b3dc;
+    --counter-quiet: #47528c;
+    --counter-outline-quiet: #66719f;
+    --counter-vote-print: #17204a; /* by day the vote is a yellow fill with ink on it */
+    --counter-coral-print: #a82f17; /* coral printed on a light counter fails contrast */
+    --counter-focus: #17204a;
+    --counter-input-edge: #17204a;
+    --counter-disabled-fill: #c9d0ec;
+    --counter-disabled-text: #5f6896; /* 3.5:1 on the disabled fill */
+    --counter-shadow-ticket: 0 22px 34px rgba(23, 32, 74, 0.26);
+    --counter-shadow-stub: 0 18px 28px rgba(23, 32, 74, 0.22);
+    --counter-shadow-docked: 0 -10px 24px rgba(23, 32, 74, 0.16);
+    --counter-backdrop: rgba(23, 32, 74, 0.45);
   }
 
-  /* Numeric/Timer content fallback */
-  .tnum {
-    font-feature-settings: "tnum";
+  /* The counter by night */
+  .dark {
+    --counter-ground: #17204a;
+    --counter-text: #ffffff;
+    --counter-row: #222c5e;
+    --counter-row-hover: #2b3670;
+    --counter-row-away: #1b2453;
+    --counter-perforation: #2e3a75;
+    --counter-quiet: #a9b1e0;
+    --counter-outline-quiet: #4a5596;
+    --counter-vote-print: #ffc83d;
+    --counter-coral-print: #ff6b4a;
+    --counter-focus: #ffc83d;
+    --counter-input-edge: transparent;
+    --counter-disabled-fill: #222c5e;
+    --counter-disabled-text: #7a83b8; /* 3.6:1 on the disabled fill */
+    --counter-shadow-ticket: 0 22px 34px rgba(4, 8, 30, 0.5);
+    --counter-shadow-stub: 0 18px 28px rgba(4, 8, 30, 0.45);
+    --counter-shadow-docked: 0 -10px 24px rgba(4, 8, 30, 0.35);
+    --counter-backdrop: rgba(6, 10, 30, 0.72);
+  }
+
+  /* What makes a page feel like an app on a phone, not a website. No grey flash over
+     a tapped control, and no font inflation in landscape. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* viewport-fit=cover lets the page run under the notch in landscape; the side insets
+     keep content clear of it. They are 0 in portrait and on every other device. */
+  body {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+
+  /* Controls answer at once: no wait to rule out a double-tap zoom. */
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  /* A long press on a control doesn't select its label. Text you read stays selectable. */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* ------------------------------------------------------------------------------------
+   Paper utilities: shapes a class can't express, defined once here.
+   ------------------------------------------------------------------------------------ */
+
+/* A line of punched holes along a strip; size the element as the strip (for example
+   `h-3 w-full`). perforation-x runs across, perforation-y runs down. `space` keeps whole
+   holes at both ends. A hole shows what is behind the paper: by default the perforation
+   colour drawn on the counter; holes-counter or holes-ink when it cuts through a stub or
+   the cover. Adjust with [--hole-radius:3px] (3–4.5px) and [--hole-pitch:14px] (14–22px). */
+@utility perforation-x {
+  background-image: radial-gradient(
+    circle,
+    var(--hole-color, var(--counter-perforation)) var(--hole-radius, 4px),
+    transparent calc(var(--hole-radius, 4px) + 0.5px)
+  );
+  background-size: var(--hole-pitch, 16px) 100%;
+  background-position: left center;
+  background-repeat: space no-repeat;
+}
+
+@utility perforation-y {
+  background-image: radial-gradient(
+    circle,
+    var(--hole-color, var(--counter-perforation)) var(--hole-radius, 4px),
+    transparent calc(var(--hole-radius, 4px) + 0.5px)
+  );
+  background-size: 100% var(--hole-pitch, 16px);
+  background-position: center top;
+  background-repeat: no-repeat space;
+}
+
+/* The colour seen through the holes: holes-counter, holes-ink, … */
+@utility holes-* {
+  --hole-color: --value(--color-*, [color]);
+}
+
+/* Half-circles cut from a ticket's edges where a perforation meets them. notch-x cuts the
+   left and right edges, [--notch-at] from the top (default 50%); notch-y cuts the top and
+   bottom edges, [--notch-at] from the left. [--notch-radius] is 10px by default (10–22px).
+   The cut is a mask, so the counter shows through in either theme. A mask clips
+   box-shadow too: cast a ticket's shadow with drop-shadow on its parent. */
+@utility notch-x {
+  mask-image:
+    radial-gradient(circle var(--notch-radius, 10px) at 0 var(--notch-at, 50%), transparent 98%, black),
+    radial-gradient(circle var(--notch-radius, 10px) at 100% var(--notch-at, 50%), transparent 98%, black);
+  mask-composite: intersect;
+}
+
+@utility notch-y {
+  mask-image:
+    radial-gradient(circle var(--notch-radius, 10px) at var(--notch-at, 50%) 0, transparent 98%, black),
+    radial-gradient(circle var(--notch-radius, 10px) at var(--notch-at, 50%) 100%, transparent 98%, black);
+  mask-composite: intersect;
+}
+
+/* The cover's diagonal hatching, which hides a secret until the player holds it open.
+   #e5543a is {colors.coral-hatch}; it has no class because this is its only job. */
+@utility hatch {
+  background-image: repeating-linear-gradient(45deg, #e5543a 0 3px, --theme(--color-coral) 3px 10px);
+}
+
+/* Press feedback for anything you press: it shrinks a little under a finger or pointer
+   (140ms, ease-out) and changes colour with `ease`. Keyboard presses don't move it, nor
+   does a button that's busy (aria-disabled), since pressing it does nothing. Reduced
+   motion keeps the colour change but drops the shrink. */
+@utility press {
+  transition-property: scale, background-color, border-color, color;
+  transition-duration: 140ms, 150ms, 150ms, 150ms;
+  transition-timing-function: --theme(--ease-out), ease, ease, ease;
+
+  &:active:not(:focus-visible, [aria-disabled="true"]) {
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:focus-visible, [aria-disabled="true"]) {
+      scale: none;
+    }
   }
 }

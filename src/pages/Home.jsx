@@ -1,95 +1,82 @@
-import { Navbar } from '../components/Navbar';
-import { Footer } from '../components/Footer';
-import { ButtonLink } from '../components/Button';
-import { FeatureCard } from '../components/FeatureCard';
+import { Link } from 'react-router-dom';
+import { SitePage } from '../components/SitePage';
+import { EntryTicket } from '../components/EntryTicket';
+import { SampleRound } from '../components/SampleRound';
+import { OutcomeBoard } from '../components/OutcomeBoard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { LOCATIONS } from '../data/locations';
 
-const STATS = [
-  { value: '3–15', label: 'Players' },
-  { value: '3–15', label: 'Minute rounds' },
-  { value: String(LOCATIONS.length), label: 'Locations' },
-];
+const SECTION = 'mx-auto max-w-[1248px] pt-[clamp(88px,11vw,152px)]';
+const HEADING = 'text-headline font-stretch-[66%] text-balance';
+const LEAD = 'mt-4 max-w-[60ch] text-body-lg font-medium text-quiet';
+// A standalone link: its ::after reaches 8px above and below, so a thumb can hit it
+// without the text growing.
+const LINK =
+  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus relative after:absolute after:-inset-y-2 after:inset-x-0';
 
 export default function Home() {
-  useDocumentTitle('Placeless — Social Deduction Game');
+  useDocumentTitle('Placeless: a free spy game for friends');
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0b0d22] selection:bg-[#b9b9f9] selection:text-[#533afd] overflow-x-hidden">
-      <Navbar />
+    <SitePage>
+      <div className="mx-auto w-full max-w-[1440px] px-[clamp(16px,6.5vw,96px)] pt-4 pb-4">
+        <EntryTicket />
 
-      <main>
-        {/* Hero Section: rendered on first paint, so the main actions are never held back */}
-        <section className="pt-[240px] pb-[180px] px-6 flex flex-col items-center text-center">
-          <div className="max-w-[1000px]">
-            <h1 className="text-[56px] md:text-[92px] font-black tracking-[-4px] text-[#0d253d] dark:text-[#eef1fb] leading-[0.95] mb-10">
-              Play Placeless, <br />
-              <span className="text-[#533afd]">anywhere.</span>
-            </h1>
+        <p className="relative mx-auto mt-14 max-w-[1248px] text-small text-quiet">
+          <b className="font-[650] text-on-counter">Terms.</b> One Spy per round. Everyone else gets the
+          same location. Roles are dealt by the server, and each phone is sent only its own. Free for good, no
+          accounts, no ads.
+        </p>
 
-            <p className="text-[22px] md:text-[32px] font-medium tracking-[-0.5px] text-[#273951] dark:text-[#c3cbe2] mb-16 max-w-[750px] mx-auto leading-tight">
-              A free browser-based social deduction game. No accounts, no installs, just pure deception.
-            </p>
+        <div className={SECTION}>
+          <SampleRound headingClass={HEADING} leadClass={LEAD} />
+        </div>
 
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <ButtonLink to="/play" variant="primary" className="w-full sm:w-auto px-12 py-5 text-xl shadow-2xl shadow-[#533afd]/30">
-                Create Room
-              </ButtonLink>
-              <ButtonLink to="/play/join" variant="secondary" className="w-full sm:w-auto px-12 py-5 text-xl shadow-xl">
-                Join Room
-              </ButtonLink>
-            </div>
-          </div>
-
-          {/* Features Strip */}
-          <div className="mt-[120px] flex flex-wrap justify-center gap-x-12 gap-y-8">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-[#f6f9fc] dark:bg-[#1c1e54] px-8 py-4 rounded-2xl border border-[#e3e8ee] dark:border-[#2a2d5c] flex flex-col items-center gap-1 shadow-sm"
-              >
-                <span className="text-[24px] font-bold text-[#533afd]">{stat.value}</span>
-                <span className="text-[12px] uppercase tracking-widest font-bold text-[#64748d] dark:text-[#8b95b8]">{stat.label}</span>
-              </div>
-            ))}
+        <section aria-labelledby="places-heading" className={SECTION}>
+          <h2 id="places-heading" className={HEADING}>
+            The {LOCATIONS.length} locations
+          </h2>
+          <p className={LEAD}>
+            One is picked at random each round. Everyone can open this list during a round, so reading it gives
+            nothing away.
+          </p>
+          {/* Set as one block of display type, with a punched hole before each name. The list
+              hangs out to the left and is clipped there, so a line never starts with a hole. */}
+          <div className="mt-9 overflow-x-clip">
+            <ul className="-ml-8 flex flex-wrap gap-y-1.5 min-[760px]:-ml-10 min-[760px]:gap-y-2.5">
+              {LOCATIONS.map((place) => (
+                <li
+                  key={place}
+                  className="flex items-center text-value font-stretch-[75%] before:mx-3 before:size-2 before:perforation-x before:[--hole-pitch:8px] before:[--hole-radius:3px] min-[760px]:text-title min-[760px]:font-stretch-[66%] min-[760px]:before:mx-4"
+                >
+                  {place}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* How to Play Section */}
-        <section className="bg-[#f6f9fc] dark:bg-[#1c1e54] py-40 px-6 relative border-y border-[#e3e8ee] dark:border-[#2a2d5c]">
-          <div className="max-w-[1300px] mx-auto">
-            <div className="text-center mb-20">
-              <h2 className="text-[48px] md:text-[64px] font-black tracking-[-2px] text-[#0d253d] dark:text-[#eef1fb] mb-6">How to Play</h2>
-              <p className="text-[20px] text-[#64748d] dark:text-[#8b95b8] max-w-[600px] mx-auto font-medium">Master the art of deception and deduction in four simple steps.</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <FeatureCard
-                step="1"
-                title="Start"
-                description="Create or enter a room code to get everyone into the lobby instantly."
-              />
-              <FeatureCard
-                step="2"
-                title="Identify"
-                description="Everyone is shown the same secret location, except one player: the Spy, who only learns they're the Spy."
-              />
-              <FeatureCard
-                step="3"
-                title="Deceive"
-                description="Ask pointed questions to expose the Spy or hide the secret location."
-              />
-              <FeatureCard
-                step="4"
-                title="Win"
-                description="Vote correctly to catch the Spy, or guess the location if you are the Spy!"
-              />
-            </div>
-          </div>
+        <section aria-labelledby="wins-heading" className={SECTION}>
+          <h2 id="wins-heading" className={HEADING}>
+            Who wins a round?
+          </h2>
+          <OutcomeBoard className="mt-9" />
+          <p className={LEAD}>
+            Points carry over from round to round. After the last round, the player with the most points wins, and
+            tied players share the win.
+          </p>
+          <p className="mt-6">
+            <Link to="/play/how-to-play" className={`${LINK} text-body-lg`}>
+              Read the full rules
+            </Link>
+          </p>
         </section>
-      </main>
 
-      <Footer />
-    </div>
+        {/* The page closes on a second, shorter ticket, so nobody scrolls back up to start. */}
+        <div className={SECTION}>
+          <EntryTicket compact idPrefix="close-" />
+        </div>
+      </div>
+    </SitePage>
   );
 }

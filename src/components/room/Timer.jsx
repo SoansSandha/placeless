@@ -37,15 +37,24 @@ export function Timer({ startedAt, durationMinutes, onExpire, paused = false, of
   }, [startedAt, durationMinutes, paused, onExpire, offsetMs]);
 
   const safe = remaining == null ? 0 : remaining;
-  const minutes = String(Math.floor(safe / 60)).padStart(2, '0');
+  const minutes = Math.floor(safe / 60);
   const seconds = String(safe % 60).padStart(2, '0');
+  // The final call: the numerals turn coral and stay that way. No pulse, no shake.
   const low = safe <= 30;
 
   return (
-    <div
-      className={`tnum text-[56px] leading-none font-black tracking-[-2px] ${low ? 'text-[#ea2261]' : 'text-[#0d253d] dark:text-[#eef1fb]'}`}
-    >
-      {minutes}:{seconds}
+    <div className="ml-auto shrink-0 text-right">
+      <p role="timer">
+        <span
+          className={`block font-mono text-headline leading-[0.9] font-bold tracking-[-0.03em] transition-colors duration-200 max-[359px]:text-[48px] min-[760px]:text-[84px] ${low ? 'text-coral-print' : 'text-on-counter'}`}
+        >
+          {minutes}:{seconds}
+        </span>{' '}
+        <span className="mt-1 block text-label uppercase text-quiet">left</span>
+      </p>
+      {/* A timer isn't read aloud as it ticks, so the final call is announced once:
+          the text appears when time crosses 30 seconds and then never changes. */}
+      <p className="sr-only" aria-live="polite">{low ? '30 seconds left' : ''}</p>
     </div>
   );
 }

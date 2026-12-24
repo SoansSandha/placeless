@@ -12,6 +12,10 @@ alter table public.players enable row level security;
 alter table public.votes   enable row level security;
 alter table public.events  enable row level security;
 
+-- player_presence is private: only the functions in 0003 touch it. No policy, no grants.
+alter table public.player_presence enable row level security;
+revoke all on public.player_presence from public, anon, authenticated;
+
 -- Row-level read policies (column secrecy handled by GRANTs below) -------------
 drop policy if exists rooms_select   on public.rooms;
 drop policy if exists players_select on public.players;
@@ -40,6 +44,25 @@ grant  select (id, room_code, status, timer_duration, round_count, current_round
 grant select on public.votes  to anon, authenticated;
 grant select on public.events to anon, authenticated;
 
+-- Away = no heartbeat for more than 90 seconds ---------------------------------
+-- 90 seconds sits well above the ~60 second timer throttling browsers apply to background
+-- tabs, so someone who only switched tabs isn't away. A player with no heartbeat on record
+-- counts as here: they've only just joined.
+-- It lives here, not in 0003, because the players_public view below needs it. SECURITY
+-- DEFINER so that view (which runs as the caller) can read the private player_presence table
+-- without the browser ever being able to.
+create or replace function public.player_is_away(p_player_id uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.player_presence
+     where player_id = p_player_id
+       and last_seen_at < now() - interval '90 seconds');
+$$;
+
+-- The view calls it as the browser's role, so the browser needs EXECUTE on it. It only ever
+-- returns true or false.
+grant execute on function public.player_is_away(uuid) to anon, authenticated;
+
 -- Convenience views for the client roster (no secret columns) -----------------
 -- Drop first: CREATE OR REPLACE can't change a view's column set, and an existing
 -- players_public / rooms_public (e.g. from the original dashboard setup) may have a
@@ -48,7 +71,8 @@ drop view if exists public.players_public;
 drop view if exists public.rooms_public;
 
 create view public.players_public as
-  select id, room_code, username, is_host, is_ready, score, wants_vote, joined_at
+  select id, room_code, username, is_host, is_ready, score, wants_vote, joined_at,
+         public.player_is_away(id) as is_away
   from public.players;
 
 create view public.rooms_public as

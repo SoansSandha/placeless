@@ -1,74 +1,45 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Navbar } from '../components/Navbar';
-import { Footer } from '../components/Footer';
-import { Button, ButtonLink } from '../components/Button';
-import { TextField } from '../components/TextField';
-import { codeError } from '../hooks/useRoom';
+import { Link } from 'react-router-dom';
+import { SitePage } from '../components/SitePage';
+import { CodeStub } from '../components/CodeStub';
+import { TICKET_PAGE } from '../components/ticketStyles';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
-// Most people who land on a wrong URL were trying to reach a room, so the page
-// offers the code field straight away instead of only a link home.
+// A standalone link: its ::after reaches 8px above and below, so a thumb can hit it
+// without the text growing.
+const LINK =
+  'rounded-control underline underline-offset-[5px] hover:decoration-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus relative after:absolute after:-inset-y-2 after:inset-x-0';
+
+// Most people who land on a wrong URL were trying to reach a room, so the page offers
+// the code boxes straight away instead of only a link home.
 export default function NotFound() {
   useDocumentTitle('Page not found · Placeless');
-  const navigate = useNavigate();
-  const [roomCode, setRoomCode] = useState('');
-  const [error, setError] = useState(null);
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const badCode = codeError(roomCode);
-    if (badCode) {
-      setError(badCode);
-      return;
-    }
-    navigate(`/play/join?code=${roomCode.trim().toUpperCase()}`);
-  };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0b0d22] overflow-x-hidden flex flex-col">
-      <Navbar />
-
-      <main className="flex-grow pt-[160px] pb-[100px] px-6 flex flex-col items-center justify-center">
-        <div className="max-w-[500px] w-full">
-          <h1 className="text-[40px] md:text-[48px] font-black tracking-[-1.5px] text-[#0d253d] dark:text-[#eef1fb] mb-4 text-center">
-            This page doesn't exist
-          </h1>
-          <p className="text-[#64748d] dark:text-[#8b95b8] font-medium mb-10 text-center">
-            Looking for a game? Enter the room code your friends shared.
-          </p>
-
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
-            <TextField
-              id="code"
-              label="Room code"
-              placeholder="XKQT"
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              maxLength={4}
-              value={roomCode}
-              onChange={(event) => {
-                setRoomCode(event.target.value.toUpperCase());
-                setError(null);
-              }}
-              error={error}
-              className="tracking-[4px] uppercase"
-            />
-            <Button type="submit" variant="primary" className="w-full py-5 text-xl">
-              Join Room
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center">
-            <ButtonLink to="/" variant="ghost" className="px-6 py-3 text-sm">
-              Back to home
-            </ButtonLink>
+    <SitePage>
+      <div className={TICKET_PAGE}>
+        {/* From 980px the stub stands beside the words, where the entry ticket has its stub. */}
+        <div className="mx-auto grid max-w-[1248px] grid-cols-[minmax(0,440px)] pt-[clamp(24px,5vw,64px)] min-[980px]:grid-cols-[minmax(0,1fr)_440px] min-[980px]:grid-rows-[auto_1fr] min-[980px]:gap-x-16">
+          <div>
+            <h1 className="text-headline font-stretch-[66%] text-balance min-[980px]:text-display">
+              This page doesn’t exist
+            </h1>
+            <p className="mt-4 text-body-lg font-medium text-pretty text-quiet min-[980px]:mt-6">
+              Looking for a room? Type the code your host shared.
+            </p>
           </div>
-        </div>
-      </main>
 
-      <Footer />
-    </div>
+          <CodeStub
+            idPrefix="lost-code"
+            className="mt-10 min-[980px]:col-start-2 min-[980px]:row-span-2 min-[980px]:row-start-1 min-[980px]:mt-0"
+          />
+
+          <p className="mt-10 text-body min-[980px]:mt-8">
+            <Link to="/" className={LINK}>
+              Back to home
+            </Link>
+          </p>
+        </div>
+      </div>
+    </SitePage>
   );
 }

@@ -1,6 +1,6 @@
 -- Placeless — canonical schema (idempotent).
--- The live Supabase project already has the four base tables; this file documents
--- them and adds the columns the game logic needs. Safe to re-run.
+-- The production project's four base tables were made in the dashboard; this file documents
+-- them, adds the columns the game logic needs, and adds player_presence. Safe to re-run.
 
 create extension if not exists pgcrypto; -- gen_random_uuid()
 
@@ -26,8 +26,6 @@ alter table public.rooms add column if not exists current_round int not null def
 alter table public.rooms add column if not exists winner text;
 alter table public.rooms add column if not exists voting_started_at timestamptz;
 alter table public.rooms add column if not exists round_count int not null default 5;
-alter table public.players add column if not exists score int not null default 0;
-alter table public.players add column if not exists wants_vote boolean not null default false;
 
 -- players ---------------------------------------------------------------------
 create table if not exists public.players (
@@ -43,6 +41,12 @@ create table if not exists public.players (
   joined_at   timestamptz not null default now(),
   unique (player_uuid, room_code)              -- one row per human per room
 );
+
+-- columns added for game logic (no-ops if they already exist). They must come after
+-- the create table above: on a fresh database, altering players before it exists
+-- fails with "relation public.players does not exist".
+alter table public.players add column if not exists score int not null default 0;
+alter table public.players add column if not exists wants_vote boolean not null default false;
 
 -- no two players share a display name within the same room (case-insensitive)
 create unique index if not exists players_room_username_uidx
@@ -62,6 +66,15 @@ create table if not exists public.votes (
 );
 
 create index if not exists votes_room_round_idx on public.votes (room_code, round);
+
+-- player_presence --------------------------------------------------------------
+-- When each player's browser last sent a heartbeat (see heartbeat in 0003). Private: the
+-- browser can't read it (0002), and it stays out of the realtime feed (0004), so heartbeats
+-- never make every player refetch.
+create table if not exists public.player_presence (
+  player_id    uuid primary key references public.players(id) on delete cascade,
+  last_seen_at timestamptz not null default now()
+);
 
 -- events (debug / replay) -----------------------------------------------------
 create table if not exists public.events (

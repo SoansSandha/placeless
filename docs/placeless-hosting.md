@@ -117,14 +117,18 @@ The anon key is safe to expose in the browser — it has no special privileges. 
 
 **Setting them on Vercel:**
 1. Vercel dashboard → your project → Settings → Environment Variables
-2. Add both variables for Production, Preview, and Development environments
-3. Redeploy — they take effect immediately
+2. Add both variables for Production, Preview, and Development environments. Preview can
+   point at a different Supabase project, for every branch or just one. Placeless uses this
+   when a branch needs a migration production doesn't have yet: the `redesign` branch needs
+   `0013`, so its preview has to point at `placeless-dev` for its rooms to work.
+3. Redeploy. Vite builds both values into the site, so a change takes effect on the next
+   deployment, not on the one already live
 
 ---
 
 ## Local Development Setup
 
-When developing locally, your React app still points to your real Supabase project (or you can spin up a local Supabase instance using their CLI if you prefer full isolation).
+When developing locally, your React app points at whichever Supabase project your local `.env` names. Placeless has a second project, `placeless-dev`, for this, so local testing never creates rooms in the live database. (You could also run a local Supabase instance with their CLI.)
 
 ```
 project/
