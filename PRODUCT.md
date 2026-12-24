@@ -60,7 +60,7 @@ seeing their secret, calling or casting a vote, and the result.
 
 ## Capabilities and Constraints
 
-What the live game enforces (`supabase/migrations/0001`–`0008`; the rules page mirrors it):
+What the live game enforces (`supabase/migrations/`; the rules page mirrors it):
 
 - 3 to 15 players per room; at least 3 players who aren't away to start or continue.
 - The host sets round length (3 to 15 minutes) and number of rounds (1 to 10).

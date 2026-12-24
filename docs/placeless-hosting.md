@@ -120,7 +120,7 @@ The anon key is safe to expose in the browser — it has no special privileges. 
 2. Add both variables for Production, Preview, and Development environments. Preview can
    point at a different Supabase project, for every branch or just one. Placeless uses this
    when a branch needs a migration production doesn't have yet: the `redesign` branch needs
-   `0009`, so its preview has to point at `placeless-dev` for its rooms to work.
+   `0013`, so its preview has to point at `placeless-dev` for its rooms to work.
 3. Redeploy. Vite builds both values into the site, so a change takes effect on the next
    deployment, not on the one already live
 

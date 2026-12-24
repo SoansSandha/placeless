@@ -89,7 +89,7 @@ cp .env.example .env
 
 # 3. Apply the database migrations
 #    First enable pg_cron (Database → Extensions). Then, in the Supabase SQL Editor,
-#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0012
+#    run the files in supabase/migrations in order: 0001 → 0002 → 0003 → 0004 → 0013
 
 # 4. Run it
 npm run dev

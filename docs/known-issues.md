@@ -1,7 +1,7 @@
 # Placeless — Known Issues
 
-_Statuses last updated: 2026-12-23, for the redesign release (the `redesign` branch with
-migrations `0001`–`0012`). The full review below was done on 2026-12-12, against `main` @
+_Statuses last updated: 2026-12-24, for the redesign release (the `redesign` branch with
+migrations `0001`–`0004` and `0013`). The full review below was done on 2026-12-12, against `main` @
 `0fc84f0`, the code then running in production._
 
 **How this was reviewed.** Every file was read and every game flow traced through the
@@ -17,6 +17,10 @@ and `Results.jsx` were rewritten), so treat them as history.
 
 > ⚠️ **This repo is public.** BUG-16 (open lobbies, no rate limits) is still open. Think
 > before publishing its details. BUG-02's fix has been live since 2026-12-12.
+
+**Migration numbers.** `0005` to `0012` below are the files as they were numbered at the time.
+On 2026-12-24 they were folded into `0001`–`0004` and `0013`: the old `0009`, `0011` and `0012`
+are now `0013_redesign_release.sql`. `supabase/README.md` → The old numbers has the full list.
 
 ## Summary
 
@@ -42,13 +46,13 @@ and `Results.jsx` were rewritten), so treat them as history.
 | [BUG-18](#bug-18) | Low | Empty `.env.example`; out-of-date comment | Repo | Fixed, shipped in v1.2.1 (PR #27, released in #29) |
 | [BUG-19](#bug-19) | Low | Names can print as nothing, look like another player's, or be "You" | SQL + client | **Fixed**: 0010 live on production (2026-12-19); the forms' matching check ships with the redesign |
 | [BUG-20](#bug-20) | Low | The host is offered Next round when fewer than 3 players are present | Client | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
-| [BUG-21](#bug-21) | Low | Leaving hands over host with a read-then-write | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
-| [BUG-22](#bug-22) | Low | New game resets roles and scores even when the room isn't at the end of a game | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-21](#bug-21) | Low | Leaving hands over host with a read-then-write | SQL | **Fixed** in `0013`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-22](#bug-22) | Low | New game resets roles and scores even when the room isn't at the end of a game | SQL | **Fixed** in `0013`, on `placeless-dev` since 2026-12-23; production gets it at the release |
 | [BUG-23](#bug-23) | Low | The lobby's − and + buttons are text characters used as icons | UI | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
 | [BUG-24](#bug-24) | Low | The Leave dialog says you can't rejoin "this round"; it's until a new game | Copy | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
-| [BUG-25](#bug-25) | Low | The server allows a guess during the vote and Make host outside the lobby; the game offers neither | SQL + client | **Settled** (2026-12-23): the guess is blocked in `0011`, on `placeless-dev`, with production at the release; Make host stays as it is |
+| [BUG-25](#bug-25) | Low | The server allows a guess during the vote and Make host outside the lobby; the game offers neither | SQL + client | **Settled** (2026-12-23): the guess is blocked in `0013`, on `placeless-dev`, with production at the release; Make host stays as it is |
 | [BUG-26](#bug-26) | Low | The name fields and the server count a name's length and letters differently | Client | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
-| [BUG-27](#bug-27) | Low | A lobby where nobody acts for an hour is deleted with players still in it | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-27](#bug-27) | Low | A lobby where nobody acts for an hour is deleted with players still in it | SQL | **Fixed** in `0013`, on `placeless-dev` since 2026-12-23; production gets it at the release |
 | [BUG-28](#bug-28) | Low | Unused CSS and a stale design brief left over from the redesign | Repo | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
 
 The fix plan for the High issues is in
@@ -405,7 +409,7 @@ number also differed from the server's (`[[:alnum:]]`) on rare characters such a
 **Fixed** in `useRoom.js` (`nameMaxLength`, `nameError`): the fields stop at 20 characters
 however many units each takes, and the letter test uses the classes the server's does
 (`\p{L}` and `\p{Nd}`), so "½", "Ⓐ" and "Ⅷ" alone aren't enough for either. Checked against
-`placeless-dev` on 2026-12-23 (`supabase/README.md` → Checking `0011`, last row), and for every
+`placeless-dev` on 2026-12-23 (`supabase/README.md` → Checking `0013`, last row), and for every
 character on a local Postgres with the same rules: only letters newer than that Postgres differ.
 
 <a id="bug-27"></a>**BUG-27 · A lobby where nobody acts for an hour is deleted with players still in it.**
@@ -428,15 +432,14 @@ tilt or a second name field.
 ## Still to verify
 - **The `anon` select checks on production** (`supabase/README.md` → Verify): the
   realtime half of the secrecy check passed in a live game on 2026-12-13, but the direct
-  reads haven't been run. After `0009` runs at the release, `select * from votes` as `anon`
+  reads haven't been run. After `0013` runs at the release, `select * from votes` as `anon`
   must fail too.
 - **A live playtest of the untested paths:** two games in a row in one room (BUG-01's fix),
   a player who backgrounds the app mid-round (BUG-04) and a refresh mid-game. These are on
   the redesign's real-device list (Task 5.4).
-- Migrations `0001`–`0008` and `0010` are on production; `0009` (secret votes) goes live
-  with the redesign's client, and `0011` then `0012` (the shorter list of locations) straight
-  after it (Task 5.6 of the redesign plan). `0011` ran on `placeless-dev` on 2026-12-23;
-  `0012` still has to.
+- Production runs what `0001`–`0004` create; `0013` (secret votes, the fixes for BUG-21, 22, 25 and
+  27, and the shorter list of locations) goes live with the redesign's client (Task 5.6 of the
+  redesign plan). It still has to run once on `placeless-dev`.
 
 ## Checked and working
 
@@ -447,14 +450,14 @@ tilt or a second name field.
 - **Realtime publication on production** (checked 2026-12-12): `rooms`, `players`, `votes` and
   `events`. `player_presence` is correctly absent. `events` isn't added by any migration (it was
   added in the dashboard), but no event payload holds a secret and the app never subscribes to it.
-  `0009` takes `votes` out of the publication when it runs: votes become secret, so during
+  `0013` takes `votes` out of the publication when it runs: votes become secret, so during
   a round the browser sees only how many are in (`rooms_public.votes_cast`) and its own
   (`get_my_vote`), and `get_results` reveals every vote once the round ends.
 - `npm run lint` is clean and `npm run build` passes with no size warning (2026-12-19, on
   `redesign`): the main file is 292 kB (91 kB gzipped), with the game room and the Supabase
   client split into files of their own (Task 4.8).
 - The client's location list and the database's match exactly: 33 each on v1.2.1, and 28 each on
-  `redesign` with `0012` (checked on a local Postgres, 2026-12-23).
+  `redesign` with `0013` (checked on a local Postgres, 2026-12-23).
 - Every page and room state fits a 320px screen with no sideways scroll, in both themes (the
   redesign's Tasks 5.1 and 5.2, 2026-12-14 and 2026-12-19).
 - Timer expiry is gated by the server clock with a 2-second grace period. The client

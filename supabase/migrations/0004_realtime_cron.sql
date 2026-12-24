@@ -2,6 +2,7 @@
 
 -- Realtime: the client subscribes to row changes on these tables as a *signal* to
 -- refetch through the safe views/RPCs. Adding a table twice errors, so guard it.
+-- player_presence stays out on purpose: heartbeats would make every player refetch.
 do $$
 begin
   if not exists (

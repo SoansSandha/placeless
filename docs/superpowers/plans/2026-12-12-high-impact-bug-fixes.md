@@ -6,6 +6,8 @@ through `0006`, BUG-03 through `0007` and the heartbeat, and BUG-04 in the clien
 Still to test in a live game: two games in a row in one room (BUG-01) and a player who
 backgrounds the app (BUG-04); both are on the redesign's real-device list (Task 5.4 of
 `2026-12-13-design-audit-redesign.md`). The rest of this file is the plan as it was written.
+The migrations it names, `0005` to `0007`, were folded into `0001`–`0003` on 2026-12-24
+(`supabase/README.md` → The old numbers).
 
 **Goal:** Fix the four High issues in [`docs/known-issues.md`](../../known-issues.md):
 - BUG-01: old votes break the next game

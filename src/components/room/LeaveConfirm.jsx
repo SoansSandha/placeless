@@ -9,7 +9,7 @@ const LEAVE_BUTTON =
 
 /**
  * Asks before a player leaves mid-round. Leaving can't be undone, and a Spy who
- * leaves ends the round for everyone (leave_room, migration 0008). Every player
+ * leaves ends the round for everyone (leave_room, migration 0013). Every player
  * sees the same text, so the dialog never hints at who the Spy is.
  *
  * It's open while it's mounted. On a phone it rises from the bottom as a sheet; from

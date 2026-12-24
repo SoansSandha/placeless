@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { RoomFrame } from './RoomFrame';
 import { DISABLED, INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
-// The server needs 3 players who aren't away to start a round (next_round, 0008); nobody
+// The server needs 3 players who aren't away to start a round (next_round, 0003); nobody
 // can join mid-game.
 const MIN_PLAYERS = 3;
 // The reveal (DESIGN.md → "Signature: the verdict ticket"): the votes print one at a

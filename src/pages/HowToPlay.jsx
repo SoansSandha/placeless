@@ -20,7 +20,7 @@ function Note({ label, children }) {
 }
 
 // Every rule on this page mirrors what the game enforces in the database functions
-// (supabase/migrations/, mainly 0003 and 0008). Change both together.
+// (supabase/migrations/, mainly 0003 and 0013). Change both together.
 const STEPS = [
   {
     title: 'Set up the game',

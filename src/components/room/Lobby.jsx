@@ -5,7 +5,7 @@ import { Stub } from './Stub';
 import { NumberSetting } from './NumberSetting';
 import { DISABLED, INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
-// The server needs 3 players who aren't away to start (start_game, 0008); a room
+// The server needs 3 players who aren't away to start (start_game, 0003); a room
 // holds up to 15.
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 15;

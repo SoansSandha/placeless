@@ -5,7 +5,7 @@ import { PlayerBoard } from './PlayerBoard';
 import { Stub } from './Stub';
 import { DISABLED, INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
-// Same rule as the server (0008): for the first 30 seconds of a vote, players who
+// Same rule as the server (0003): for the first 30 seconds of a vote, players who
 // are away are still waited for. After that, only players who are here count.
 const AWAY_GRACE_MS = 30 * 1000;
 
@@ -179,7 +179,7 @@ export function Voting({ game }) {
     ? (players.find((player) => player.id === votedId)?.username ?? 'a player who left')
     : null;
 
-  // Only the count is readable while the vote is open (0009), not who voted. The vote
+  // Only the count is readable while the vote is open (0013), not who voted. The vote
   // waits for everyone, minus away players once the grace period is over; the server
   // also counts an away player who already voted, so it waits for at least votesCast.
   const votesCast = room.votes_cast ?? 0;

@@ -36,7 +36,7 @@ export function useGameRoom(code) {
   const [players, setPlayers] = useState([]);
   const [me, setMe] = useState(null); // { id, username, is_host, is_ready, is_spy, location }
   // Who you voted for this round, or null. Nobody else's vote is readable while a
-  // vote is open (0009); the room carries only the count, as rooms_public.votes_cast.
+  // vote is open (0013); the room carries only the count, as rooms_public.votes_cast.
   const [myVote, setMyVote] = useState(null);
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -145,7 +145,7 @@ export function useGameRoom(code) {
   }, []);
 
   // --- realtime: any change to this room is a signal to re-sync ---------------
-  // Not the votes table: players can't read it (0009), and a binding to a table
+  // Not the votes table: players can't read it (0013), and a binding to a table
   // you can't read leaves the whole channel joined but silent. A vote still
   // arrives: cast_vote touches the room row, and rooms_public carries the count.
   useEffect(() => {
@@ -237,7 +237,7 @@ export function useGameRoom(code) {
   // hand host to the next player if the host vanishes without pressing Leave (the
   // server waits 90s). Beating every 20s stays inside that even when a background
   // tab's timers are throttled to about once a minute. The same 90s limit marks a
-  // player as away (0008): away players are left out of the vote counts.
+  // player as away (0002): away players are left out of the vote counts.
   const meId = me?.id;
   useEffect(() => {
     if (!meId) return; // only seated players heartbeat

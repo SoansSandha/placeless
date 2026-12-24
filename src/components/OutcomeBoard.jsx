@@ -1,5 +1,5 @@
 // Every way a round can end, in the rules page's words. They mirror what the database
-// functions score (supabase/migrations/, mainly 0003 and 0008): change both together.
+// functions score (supabase/migrations/, mainly 0003 and 0013): change both together.
 const OUTCOMES = [
   { when: 'The Spy gets the most votes, with no tie', points: 'Everyone who voted for the Spy scores 1 point', winner: 'Players win' },
   { when: 'Someone else gets the most votes, the top spot is tied, or nobody votes', points: 'The Spy scores 1 point', winner: 'Spy wins' },

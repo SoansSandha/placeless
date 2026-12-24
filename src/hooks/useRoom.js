@@ -7,7 +7,7 @@ import { getPlayerId, saveName } from '../lib/player';
 // Characters a name never needs. The invisible ones (soft hyphen, zero-width space,
 // word joiner, byte-order mark, and the Hangul fillers, which Unicode counts as
 // letters but print as nothing) let two names look alike; the direction controls
-// can flip the text around a name. _clean_name (migration 0010) drops the same set.
+// can flip the text around a name. _clean_name (migration 0003) drops the same set.
 const DROPPED = /[\u00AD\u200B\u2060\uFEFF\u115F\u1160\u3164\uFFA0\u202A-\u202E\u2066-\u2069]/g;
 
 // The game calls each player "You" ("You voted for Sam"), so a player named You
@@ -57,7 +57,7 @@ export function codeError(code) {
 
 // What a database error tells the player, and the form field it's about, so it can
 // be shown beside that field. The keys are the RAISE EXCEPTION messages in
-// create_room / join_room and _clean_name (migrations 0008 and 0010); keep them in
+// create_room / join_room and _clean_name (migration 0003); keep them in
 // step. The words match what the database enforces: join_room only admits players
 // while the room is in its lobby, which is when it's new and after the host starts a
 // new game. Any other error is shown under the button as it comes.
