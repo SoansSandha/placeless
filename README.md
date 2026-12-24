@@ -21,7 +21,7 @@ a call or around one table, with everyone on their own phone or laptop.
 
 - **3–15 players** per room
 - **1–10 rounds** per game; points carry over from round to round, and the most points wins
-- **33 locations**; every player, the Spy included, can see the full list during a round
+- **28 locations**; every player, the Spy included, can see the full list during a round
 - **Round timer** (3–15 min); when it runs out, the vote starts
 - **Anyone can ask for a vote**: it starts once at least half the players have asked.
   Players who have been away for over 90 seconds aren't counted
@@ -89,7 +89,7 @@ cp .env.example .env
 
 # 3. Apply the database migrations
 #    First enable pg_cron (Database → Extensions). Then, in the Supabase SQL Editor,
-#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0010
+#    run every file in supabase/migrations in order: 0001 → 0002 → … → 0012
 
 # 4. Run it
 npm run dev

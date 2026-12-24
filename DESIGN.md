@@ -439,7 +439,7 @@ ui-monospace are the last resorts.
   guess", the leader line while votes print, the round's verdict under a last round's result,
   "Leave this round?", the closing ticket's "Got a code?", the room head ("In the lobby", and
   "Room K7RD" from 760px), and from 760px the verdict's side stamp and the homepage's list of
-  the 33 places. The rules page's step headings use it from 30px. Code boxes are this size in
+  places. The rules page's step headings use it from 30px. Code boxes are this size in
   Plex Mono 700.
 - **Value** (800, 26px, line-height 1.05, 75% width): printed field values, the cover's "Hold
   to read", a number setting's value, the homepage's step headings, the lobby's tile names from
@@ -528,7 +528,7 @@ happen (status, then the players, then what you can do, then your ticket).
   (`1fr 1.6fr 290px`, the stub 340px from 1100px). Who on the left: the vote status, Ask for a
   vote (full width) and the players as a column of 52px rows. Where in the middle: the
   Locations list, open, its heading level with the vote status, then a line, the filter and the
-  33 places in three columns running down in alphabetical order. You on the right: your stub.
+  places in three columns running down in alphabetical order. You on the right: your stub.
   There is no Locations button at this width. The other phases keep the two-column board.
 - **The result:** the verdict ticket starts at the frame's left edge, upright, with the
   standings under it, full width up to 900px. From 1024px the standings are a column beside it
@@ -549,7 +549,7 @@ happen (status, then the players, then what you can do, then your ticket).
   and a real game piece in made-up sample data, at most 320px wide (only the first, the stub,
   can be used: hold it to read "Beach"), each under a "Step 1"–"Step 4" stamp in Plex Mono
   printed in coral on the counter, and from 1100px all four on one row, a line of punched
-  holes running from each number to the next; the 33 locations as one block of display type
+  holes running from each number to the next; the locations as one block of display type
   that wraps like a paragraph, a punched hole between names and never at the start of a line;
   who wins a round as the outcome board, then the ticket again, compact ("One
   code gets everyone in.", no printed fields), so a reader at the bottom can start or join

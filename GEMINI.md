@@ -272,7 +272,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] `src/lib/supabase.js` initialized (anon key only)
 - [x] Tailwind v4 configured in `vite.config.js` + `index.css`; Inter loaded (300/400); `ss01` global; `--text-display-*` / `--text-heading-md` type tokens added (all replaced in the redesign: Archivo and IBM Plex Mono, and the ticket tokens in **Design Token → Tailwind Translation**)
 - [x] React Router configured in `App.jsx` (all 5 routes)
-- [x] `src/data/locations.js` populated (33 locations)
+- [x] `src/data/locations.js` populated (28 locations since 2026-12-23, 33 before; `0012` is the server's half)
 - [x] Homepage (`/`) built
 - [x] Play Hub (`/play`) built
 - [x] Join page (`/play/join`) built
@@ -306,6 +306,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Applied `0010_name_rules.sql` to the live project** (2026-12-19, after `placeless-dev` the same day): names are cleaned (invisible characters and direction controls dropped, spaces collapsed) and need 2 to 20 characters, a letter or number, and not "You". It works with both clients, so it went ahead of the release
 - [ ] **`0009_secret_votes.sql` on production**, at the release (Task 5.6): the redesign's client needs it, and the v1.2.1 client stops updating live once it runs, so the two go out together. It has run on `placeless-dev` since 2026-12-13
 - [ ] **`0011_host_handover_and_stale_actions.sql` on production**, straight after `0009` at the release. Written, tested on a local Postgres and run on `placeless-dev` on 2026-12-23. It fixes the host seat left empty when a group leaves together, a stale New game press clearing a live round, a guess during the vote, and quiet lobbies deleted with players in them. No client depends on it; the check to run after it is in `supabase/README.md`
+- [ ] **`0012_locations.sql` on `placeless-dev`, then on production** after `0011` at the release: 28 locations instead of 33, matching the `redesign` client's list. Written and tested on a local Postgres on 2026-12-23. The check to run after it is in `supabase/README.md`
 - New migrations: the maintainer runs them in the Supabase SQL editor. A migration that a new client depends on must be live before that client ships
 
 ### 🎨 Redesign prep
@@ -323,7 +324,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Finish Task 5.2** (2026-12-19, `a520002` on `redesign`): the motion reviewer, `/review-animations` and `/break-ui` ran (F12). Their fixes: the vote totals print once each and Next round and the standings no longer print in; colour changes use `ease`; hover only under a fine pointer; no press on a disabled button; long names take a second line instead of being cut short (the vote question, the board from 760px, the verdict's totals and standings), and the verdict ticket's grids hold to its width; "You" decided by id and right-to-left names isolated; a smaller timer under 360px; the stub undocks under 500px tall; the verdict's facts take one line each under 400px; name rules in the forms and in `0010`. Step 2's bare board is kept (F13). The 33 location stamps are Later, with D5
 - [ ] **Test on real devices** (Task 5.4): the full list is in the plan's Where we are (the room, the font stand-ins on an iPhone and an Android phone, the home-screen icon, 15 players, a screen reader and more)
 - [x] **Regenerate DESIGN.md and update the status docs** (Tasks 5.3 and 5.5, 2026-12-19): DESIGN.md refreshed from the shipped code (its North Star, rules and Do's and Don'ts kept), with the token tables here and in CLAUDE.md brought in line; the requirements doc rewritten to the rules the code enforces; README, known issues (BUG-19 to BUG-22), the hosting doc and the Supabase README's win table corrected
-- [x] **Visual polish pass** (2026-12-23, on `redesign`): no new look, colours, fonts or dependencies. The result starts at the left edge with a bigger side stamp, and from 1024px the standings sit beside the ticket; the homepage's 33 locations are one block of display type; the forms on the homepage ticket line up; the room's name is a real heading; the header, footer and room rows share the page's edges; the 404 uses the width on laptops. DESIGN.md records it
+- [x] **Visual polish pass** (2026-12-23, on `redesign`): no new look, colours, fonts or dependencies. The result starts at the left edge with a bigger side stamp, and from 1024px the standings sit beside the ticket; the homepage's locations are one block of display type; the forms on the homepage ticket line up; the room's name is a real heading; the header, footer and room rows share the page's edges; the 404 uses the width on laptops. DESIGN.md records it
 - [ ] **Release** (Task 5.6). The release needs `0009` on production at the same moment as the new client, and a version decision (D10: `npm version minor` would make 1.3.0, the docs say v1.4.0)
 
 ### ⏳ Still open

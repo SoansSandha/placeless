@@ -1,6 +1,6 @@
 # Placeless — App Requirements Document
 
-Last updated 2026-12-23 to match the rules the game enforces: the client on the `redesign` branch and migrations `0001`–`0011`.
+Last updated 2026-12-23 to match the rules the game enforces: the client on the `redesign` branch and migrations `0001`–`0012`.
 
 ---
 
@@ -77,7 +77,7 @@ While a room is open, the client:
 
 | Route | Page | Description |
 |---|---|---|
-| `/` | Homepage | The entry ticket (create a room, or join one with a room code), a sample round, the 33 locations, who wins |
+| `/` | Homepage | The entry ticket (create a room, or join one with a room code), a sample round, the 28 locations, who wins |
 | `/play` | Play | The entry ticket on its own |
 | `/play/join` | Join Room | Join with a room code. With `?code=XXXX` it shows that room's invite ticket |
 | `/play/how-to-play` | Rules Page | The rules, step by step, with who wins and the edge cases |
@@ -138,7 +138,7 @@ If the room's game is under way, the invite ticket says so: "A game is on in thi
 - The round clock counts down for everyone (server-anchored, section 6). It turns coral in its last 30 seconds
 - Players ask each other questions out loud, at the table or on a call. There is no chat in the app
 - **Ask for a vote:** any player can ask, and press again to cancel. A vote starts once at least half the players who are here have asked (and at least one has). The status line shows who has asked and how many are needed. Away players don't count either way
-- **Locations:** every player, the Spy included, can open the list of all 33 locations, with a filter. It is a sheet on phones and sits beside the players from 1024px wide
+- **Locations:** every player, the Spy included, can open the list of all 28 locations, with a filter. It is a sheet on phones and sits beside the players from 1024px wide
 - **Guessing:** any player can pick a location and confirm it ("Lock in X?", "Lock it in"). Everyone sees the same "Locked in." for 4 seconds, so nobody's screen gives their role away. Only the Spy's confirm is sent. It ends the round at once, right or wrong
 - When the round clock runs out, the vote starts. Running out of time doesn't end the round by itself
 - The host has no extra controls during play
@@ -185,15 +185,15 @@ If the room's game is under way, the invite ticket says so: "A game is on in thi
 - `is_spy` can never be read by the browser. Each player learns only their own role, through `get_my_player`
 
 ### Locations
-- 33 locations. The server picks one at random for each round (`_random_location`, `0003`). Each pick is independent, so a location can come up again in a later round
-- The client keeps the same 33 in `src/data/locations.js` for the list players see. The two lists must stay identical
+- 28 locations (33 until `0012`). The server picks one at random for each round (`_random_location`, latest in `0012`). Each pick is independent, so a location can come up again in a later round
+- The client keeps the same 28 in `src/data/locations.js` for the list players see. The two lists must stay identical
 - **Every player, the Spy included, can open the full list during a round** (decision D4, as in Spyfall), so the Spy can study it without it being a tell
 - The location is sent only to players who aren't the Spy, from the start of the round. The Spy sees it on the results
 - The Spy's guess is compared with the location ignoring case and spaces at the ends
 
 **Included locations:**
 
-Airport, Bank, Beach, Casino, Cathedral, Circus, Coal Mine, Corporate Party, Cruise Ship, Embassy, Hospital, Hotel, Jail, Medieval Tournament, Military Base, Movie Studio, Museum, Ocean Liner, Passenger Train, Pirate Ship, Police Station, Polar Station, Restaurant, School, Service Station, Space Station, Spa, Sports Stadium, Submarine, Supermarket, Theater, University, Vineyard
+Airport, Bank, Beach, Casino, Cathedral, Circus, Coal Mine, Corporate Party, Cruise Ship, Gas Station, Hospital, Hotel, Jail, Military Base, Movie Theater, Museum, Passenger Train, Pirate Ship, Police Station, Restaurant, School, Space Station, Spa, Sports Stadium, Submarine, Supermarket, University, Vineyard
 
 ### Timer
 - The host sets the round length in the lobby: **3 to 15 minutes** in 1-minute steps (default 8)
@@ -491,7 +491,7 @@ The host sets up the game, starts each round and can close a vote. A room needs 
 - The entry ticket: name and **Create a room**; a stub, "Got a code?", with 4 code boxes, "You'll join as <name>." and **Join the room**
 - "Roles are dealt by the server, and each phone is sent only its own. Free for good, no accounts, no ads."
 - "A round in thirty seconds": 4 steps, with a sample role card to press and hold
-- "The 33 locations": the full list ("Everyone can open this list during a round")
+- "The 28 locations": the full list ("Everyone can open this list during a round")
 - "Who wins a round?": the outcomes board (section 6, Win Conditions), points carrying over, ties sharing the win, and Read the full rules
 - A compact entry ticket at the end
 
@@ -541,7 +541,7 @@ Other room screens:
 | Next round | Host only, after a round, with a round left, at least 3 players here |
 | Ask for a vote | During play only. Pressing again cancels |
 | Vote | During a vote only. One per player per round, can't be changed, not for yourself, for a player in the room |
-| Spy guess | The Spy only, during play, until a vote starts. The client offers only the 33 locations. Compared ignoring case |
+| Spy guess | The Spy only, during play, until a vote starts. The client offers only the 28 locations. Compared ignoring case |
 | Close the vote | Host only |
 | Make host | Host only. The client offers it in the lobby, for a player who isn't away |
 

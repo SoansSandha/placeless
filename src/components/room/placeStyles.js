@@ -17,7 +17,7 @@ export function placeButton(picked) {
 // What confirming a place says, on the sheet and on the stub alike. Every player reads
 // the same words, so they must be true for every player: only the Spy's confirm sends a
 // guess (the No Tell Rule). The confirm button doesn't repeat the place, so a long name
-// ("Medieval Tournament") never wraps it onto two lines.
+// ("Passenger Train") never wraps it onto two lines.
 export const guessQuestion = (place) => `Lock in ${place}?`;
 export const GUESS_HINT = 'If you’re the Spy, this ends the round, right or wrong.';
 export const GUESS_CONFIRM = 'Lock it in';

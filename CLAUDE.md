@@ -381,7 +381,9 @@ In short:
   and a visual polish pass inside the ticket look was approved and committed the same day (the
   plan's "The visual polish pass").
   Next: 5.4 real devices, then the release (5.6). The location
-  stamps are Later, with D5.
+  stamps are Later.
+- The list went from 33 locations to 28 on 2026-12-23 (`src/data/locations.js` and `0012`; the
+  two must match). `0012` still has to run on `placeless-dev`.
 - `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
   draft until then.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
@@ -405,6 +407,9 @@ together (the plan's Task 5.6 gives the order). `0010` (name rules, 2026-12-19) 
 have to wait for the release.
 `0011` (the server half of BUG-20 to BUG-28) ran on `placeless-dev` on 2026-12-23. It needs
 `0009`, so production gets it straight after `0009` at the release. No client depends on it.
+`0012` (28 locations, matching `redesign`'s list) was tested on a local Postgres on 2026-12-23.
+It still has to run on `placeless-dev`; production gets it after `0011` at the release, not
+before, because the v1.2.1 client doesn't list Movie Theater or Gas Station.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live
@@ -461,6 +466,8 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
    (`docs/known-issues.md`); the client half is on `redesign`. It ran on `placeless-dev`
    the same day; production gets it straight after `0009` at the release. The check to run after it is in
    `supabase/README.md`.
+5. **Run `0012`** (`supabase/migrations/0012_locations.sql`) on `placeless-dev` now, and on
+   production after `0011` at the release. The check to run after it is in `supabase/README.md`.
 
 **Backlog (optional):**
 

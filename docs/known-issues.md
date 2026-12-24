@@ -1,7 +1,7 @@
 # Placeless — Known Issues
 
 _Statuses last updated: 2026-12-23, for the redesign release (the `redesign` branch with
-migrations `0001`–`0011`). The full review below was done on 2026-12-12, against `main` @
+migrations `0001`–`0012`). The full review below was done on 2026-12-12, against `main` @
 `0fc84f0`, the code then running in production._
 
 **How this was reviewed.** Every file was read and every game flow traced through the
@@ -434,8 +434,9 @@ tilt or a second name field.
   a player who backgrounds the app mid-round (BUG-04) and a refresh mid-game. These are on
   the redesign's real-device list (Task 5.4).
 - Migrations `0001`–`0008` and `0010` are on production; `0009` (secret votes) goes live
-  with the redesign's client, and `0011` straight after it (Task 5.6 of the redesign plan).
-  `0011` ran on `placeless-dev` on 2026-12-23.
+  with the redesign's client, and `0011` then `0012` (the shorter list of locations) straight
+  after it (Task 5.6 of the redesign plan). `0011` ran on `placeless-dev` on 2026-12-23;
+  `0012` still has to.
 
 ## Checked and working
 
@@ -452,7 +453,8 @@ tilt or a second name field.
 - `npm run lint` is clean and `npm run build` passes with no size warning (2026-12-19, on
   `redesign`): the main file is 292 kB (91 kB gzipped), with the game room and the Supabase
   client split into files of their own (Task 4.8).
-- The client's location list and the database's match exactly (33 each).
+- The client's location list and the database's match exactly: 33 each on v1.2.1, and 28 each on
+  `redesign` with `0012` (checked on a local Postgres, 2026-12-23).
 - Every page and room state fits a 320px screen with no sideways scroll, in both themes (the
   redesign's Tasks 5.1 and 5.2, 2026-12-14 and 2026-12-19).
 - Timer expiry is gated by the server clock with a 2-second grace period. The client

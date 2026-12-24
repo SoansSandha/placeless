@@ -64,7 +64,7 @@ What the live game enforces (`supabase/migrations/0001`–`0008`; the rules page
 
 - 3 to 15 players per room; at least 3 players who aren't away to start or continue.
 - The host sets round length (3 to 15 minutes) and number of rounds (1 to 10).
-- 33 locations, one picked at random each round. The list exists in both
+- 28 locations, one picked at random each round. The list exists in both
   `src/data/locations.js` and the database and must match.
 - One Spy per round, re-drawn each round. The Spy may guess the location until a vote
   starts; a guess ends the round, right or wrong.

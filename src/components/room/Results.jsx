@@ -333,8 +333,7 @@ function VerdictTicket({ game, results }) {
               </div>
             </div>
           </div>
-          {/* One fact a line on a narrow phone: two columns there break "Medieval Tournament"
-              and long names mid-word. */}
+          {/* One fact a line on a narrow phone: two columns there break long names mid-word. */}
           <dl
             className={`mt-8 grid grid-cols-1 gap-x-7 gap-y-5 min-[400px]:grid-cols-2 ${
               results.ended_by === 'guess' ? 'min-[760px]:grid-cols-3' : ''

@@ -29,9 +29,9 @@ related_targets: ["src/components/EntryTicket.jsx","src/components/SampleRound.j
   - "A round in thirty seconds" uses the real game pieces in still sample data, four steps; the
     first piece, the stub, can really be held to read "Beach". Pieces 2–4 are inert.
   - The stub's hint reads "four letters or numbers" because room codes include digits.
-  - Below the ticket: the terms line, the sample round, the 33 locations, who wins a round with a
+  - Below the ticket: the terms line, the sample round, the locations, who wins a round with a
     second Create a room, then the footer. Nothing moves on load.
-  - Since 2026-12-23 the 33 locations are one wrapping block of display type with punched holes
+  - Since 2026-12-23 the locations are one wrapping block of display type with punched holes
     between names, and on a laptop both forms sit at the foot of their half of the ticket.
 
 ## Direction contract

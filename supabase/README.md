@@ -19,6 +19,7 @@ extend it. They are written to be **idempotent / safe to re-run**.
 | `migrations/0009_secret_votes.sql` | **Secret votes (D3).** The browser can no longer read `votes`, and the table leaves the realtime feed; `rooms_public` gains `votes_cast` (a count, never who) and `get_my_vote` returns your own vote this round. Once a round ends, `get_results` also returns every vote in the order cast, how the round ended (`rooms.ended_by`: vote, guess or spy_left) and the place the Spy guessed (`rooms.spy_guess`). **Ship with the v1.4.0 client:** the v1.2.x client reads `votes` directly and listens to it on its realtime channel. Once this runs, that channel delivers no events at all, so a v1.2.x room stops updating live (settings, the round starting, votes) until it reloads onto the new client. There's no down migration. |
 | `migrations/0010_name_rules.sql` | **Names that read as names.** `create_room` and `join_room` pass the name through a private `_clean_name`: it drops invisible characters (zero-width spaces, the Hangul fillers and the like) and direction controls, makes every run of spaces one space, then requires 2 to 20 characters, at least one letter or number, and refuses "You", which is what the game calls each player. The client applies the same rules first. Works with both the v1.2.1 and the v1.4.0 client, so it can run at any time. It stops before changing anything if the database's regular expressions don't count non-Latin letters as letters. |
 | `migrations/0011_host_handover_and_stale_actions.sql` | **Bugfix (BUG-21, 22, 25, 27).** `leave_room` hands over host in one guarded `UPDATE` that skips players who are away or leaving too, so a group leaving together no longer empties the host seat. `play_again` resets the players only when it reset the room. `spy_guess` refuses a guess once the vote has started. The hourly cleanup leaves any room where a browser has sent a heartbeat in the last 10 minutes. **Run after `0009`:** it uses columns `0009` adds, and stops without changing anything if they aren't there. Nothing in the client depends on it. |
+| `migrations/0012_locations.sql` | **A shorter list of locations (33 → 28).** Removes Embassy, Medieval Tournament, Ocean Liner, Polar Station and Theater; Movie Studio becomes Movie Theater and Service Station becomes Gas Station. **Ship with the v1.4.0 client:** the list must match `src/data/locations.js`, because the Spy can only guess a place on the client's list. |
 
 ## How to apply
 
@@ -30,7 +31,7 @@ will *replace* the read policies and re-grant column privileges to match this ca
 0001_schema.sql  →  0002_security.sql  →  0003_functions.sql  →  0004_realtime_cron.sql
   →  0005_clear_votes_on_new_game.sql  →  0006_atomic_role_assignment.sql
   →  0007_presence_host_failover.sql  →  0008_away_players.sql  →  0009_secret_votes.sql
-  →  0010_name_rules.sql  →  0011_host_handover_and_stale_actions.sql
+  →  0010_name_rules.sql  →  0011_host_handover_and_stale_actions.sql  →  0012_locations.sql
 ```
 
 `0004` requires the **pg_cron** extension (Database → Extensions). The realtime publication
@@ -105,6 +106,30 @@ Expected: `true` on the first five rows, `0` rooms without a host, and `f, f, f`
 The last row checks that the name forms and this database agree on what a letter is (BUG-26).
 A different answer there breaks nothing: a rare name gets the server's message instead of the
 form's.
+
+### Checking `0012`
+
+Run this in the SQL editor after `0012`. It only reads: it asks the server for 5,000 random
+locations and looks at which ones came up.
+
+```sql
+with draws as (select public._random_location() as place from generate_series(1, 5000))
+select 'different locations' as "check", count(distinct place)::text as result from draws
+union all
+select 'old locations still picked', count(*)::text from draws
+ where place in ('Embassy', 'Medieval Tournament', 'Ocean Liner', 'Polar Station', 'Theater',
+                 'Movie Studio', 'Service Station')
+union all
+select 'Gas Station and Movie Theater are picked', (count(distinct place) = 2)::text from draws
+ where place in ('Gas Station', 'Movie Theater')
+union all
+select 'the browser can call _random_location',
+       has_function_privilege('anon', 'public._random_location()', 'execute')::text
+union all
+select 'the list', string_agg(distinct place, ', ' order by place) from draws;
+```
+
+Expected: `28`, `0`, `true`, `false`, then the 28 names in `src/data/locations.js`.
 
 ## Security model (important)
 

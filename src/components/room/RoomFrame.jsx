@@ -25,7 +25,7 @@ const THREE_COLUMNS = `min-[1024px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_290
  * `beside` (the round's Locations list) opens a third column on laptops (from 1024px):
  * who on the left (the status, the actions and the players, narrowed to a column of
  * rows), where in the middle, and you on the right. Below 1024px it isn't shown. It
- * comes last in the page, so the keyboard reaches your stub before the 33 places.
+ * comes last in the page, so the keyboard reaches your stub before the list of places.
  */
 export function RoomFrame({ game, status, actions, stub, beside, children }) {
   const docked = Boolean(actions || stub);
