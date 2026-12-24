@@ -37,25 +37,24 @@ scores the product 7/10 and the design 4/10. The design scores are low for three
 
 ---
 
-## Where we are (handoff, 2026-12-23)
+## Where we are (handoff, 2026-12-24)
 
 Read this first in a new session. The phase tables further down hold each task's details.
 
-- **Code.** Every screen is in the Ticket stubs look. The work is on the `redesign` branch;
+- **Code.** Every screen is in the Ticket stubs look. The work is on `dev`;
   the last code change is the visual polish pass (2026-12-23, see "The visual polish pass"
   below), after the fixes for BUG-20 to BUG-28 (`404bd21`, `docs/known-issues.md`), the 5.2
-  reviews' fixes (`a520002`) and 5.3's and 5.5's docs. It's 0 behind
-  `origin/dev`, so it merges into `dev` as a fast-forward. Lint and build are clean.
-- **Pushed, with a draft PR.** `redesign` was pushed on 2026-12-15, and draft PR #33
-  (`redesign` → `dev`) is open. Keep it a draft until the release (5.6): merging deploys
-  nothing to players, but after it `dev` can't ship a quick v1.2.x fix.
+  reviews' fixes (`a520002`) and 5.3's and 5.5's docs. Lint and build are clean, and `dev` merges
+  into `main` with no conflicts (checked 2026-12-24).
+- **Merged into `dev`.** PR #33 (`redesign` → `dev`) was merged on 2026-12-24. That deployed
+  nothing to players. New work branches from `dev`; an urgent v1.2.x fix has to branch from `main`.
 - **Production.** https://placeless.vercel.app runs v1.2.1 (`main` @ `5aa4518`). `origin/dev`
-  adds Phase 1 (`2b30149`, PR #32) on top of it, unreleased. The local `main` is 30 commits
+  adds Phase 1 (PR #32) and the redesign (PR #33) on top of it, unreleased. The local `main` is 30 commits
   behind `origin/main`: pull before releasing.
 - **Databases.** Production runs what `0001`–`0004` create. `0013` (secret votes, how a round
   ended, the fixes for BUG-21, 22, 25 and 27, and the 28 locations) waits for the release (F4).
-  The local `.env` points at `placeless-dev`, which has the old `0001`–`0011` and needs `0013`
-  once; it's safe whether or not the old `0012` was run there.
+  The local `.env` points at `placeless-dev`, which has had `0013` since 2026-12-24. The live
+  3-player test and 40 quick rounds passed against it that day.
   Vercel (Production and Preview) points at production, so a preview's room fails until
   Preview points at `placeless-dev` (F5).
 
@@ -78,9 +77,8 @@ Read this first in a new session. The phase tables further down hold each task's
 3. **Run `0010`.** Done 2026-12-19, on `placeless-dev` and then production.
 4. **5.3 Regenerate DESIGN.md.** Done 2026-12-19 (see the 5.3 row).
 5. **5.5 Status docs.** Done 2026-12-19 (see the 5.5 row).
-6. **Run `0013` on `placeless-dev`, before the real-device game (5.4).** Until it or the old
-   `0012` has run there, the server can pick one of the seven old names, which aren't on the
-   client's list, so the Spy can't guess them. Production gets `0013` at the release.
+6. **Merge PR #33 and run `0013` on `placeless-dev`.** Both done 2026-12-24, so the real-device
+   game (5.4) can go ahead. Production gets `0013` at the release.
 7. **5.4 Real devices**, by the maintainer. Run `npm run dev -- --host` and open the LAN
    address it prints on each phone. The checklist is below. To try it on a Vercel preview
    instead, point Preview's Supabase variables at `placeless-dev` first (F5).
@@ -500,7 +498,7 @@ in the 5.4 list.
 | 5.3 | [Docs] Regenerate DESIGN.md from the shipped code | `/impeccable document`, impeccable-documenter, `/learn-taste` (confirm first) | **Done 2026-12-19,** with the maintainer's OK, as a refresh: the North Star, the Overview's voice, the Named Rules and the Do's and Don'ts were kept, and every token, value and component was read again from the code. **Corrected:** button, row and secret-field sizes, rem type sizes and the real fallback faces, the homepage headings (a fixed 56px). **Added, as shipped:** the stub's ink and outline buttons, Stay, the Locations filter, the roomy lobby tile and Settings row, the vote stub's states and Close the vote now, the Spy-side verdict and the outcome stamps, the theme switch, the site header and footer, the outcome board, the room's loading and failed screens; the breakpoints (360 to 1280px, and under 500px tall), long names wrapping, `print-in`, `ease` as the default timing, hover under a fine pointer only, and `press` skipping `aria-disabled`. **Removed:** the serials, the tilt and points during a round. The keyboard wording now says nothing moves (colours still change), in DESIGN.md and in the Hard Rules of CLAUDE.md and GEMINI.md, whose token tables were brought in line (the `press` exemption, `print-in`, the default `ease`, no 70% width, the timer's sizes, which stamps are mono). `.impeccable/design.json` was rewritten to match. **Not canonized, left as found:** the number setting's − and + are glyphs used as icons (DESIGN.md's Don'ts forbid them); `.tnum` in `src/index.css` and the Arial/Roboto stand-in for 700 at 70% width are unused; the direction contract (`.impeccable/surfaces/src-pages-home-jsx.md`) still describes the serials and the tilt. Original note: after the 5.2 fixes. It rewrites DESIGN.md and `.impeccable/design.json`, so ask first. Then check that the CLAUDE.md and GEMINI.md token tables still match it. From the 5.2 motion review: DESIGN.md says nothing animates on a keyboard action (Motion, and the list of what never animates), but colours still change on one; it should say nothing moves. Done when: DESIGN.md describes what shipped. |
 | 5.4 | [Game] Test on real devices | — | By the maintainer, alongside 5.2, with `npm run dev -- --host` on `placeless-dev`. Done when: everything in "Owed on real devices" (Where we are) is checked, which includes the audit's untested list (reduced motion, screen reader, real touch, slow network, 15 players, a full multi-round game with the Spy guessing). |
 | 5.5 | [Docs] Bring the status docs up to date | — | **Done 2026-12-19.** The requirements doc was checked against the code (the client on `redesign` and `0001`–`0010`) and rewritten section by section: the entry and invite tickets, D4 (the Locations list for everyone), away players, the five host-handover paths, the Spy leaving, the next-round minimum, secret votes, name rules, rounds and points, the real schema, grants and functions. `README.md` (F6), `docs/known-issues.md` (F7: statuses for the release, BUG-19 to BUG-22), GEMINI.md's Tech Stack and history lines (F8), the bug-fix plan's status (F9), CLAUDE.md and GEMINI.md's status sections and this plan's Where we are. Also fixed: `supabase/README.md`'s win table (it said the clock running out made the Spy win; it starts the vote) and `docs/placeless-hosting.md` (Preview can use another database; variables take effect on the next deploy). **Found while checking, logged in known-issues as BUG-20 to BUG-28, not fixed:** Next round offered with fewer than 3 players present (20), `leave_room`'s read-then-write host handover (21), `play_again` resetting players outside the end of a game (22), the lobby's − and + glyphs (23), the Leave dialog's "can't rejoin this round" (24; it's until a new game), a guess during the vote and Make host outside the lobby accepted by the server but not offered (25), name length and letters counted differently by the forms and the server (26), idle lobbies deleted with players in them (27, maybe intended), and unused CSS plus a stale design brief (28). Original scope: GEMINI.md and CLAUDE.md status sections (and GEMINI.md's history lines and Tech Stack, F8); the requirements doc (D4, the destination wording, and the rules the live game enforces: away players, host handover, the Spy leaving, the next-round minimum, secret votes); `README.md` (F6); `docs/known-issues.md` (F7: `0009`, secret votes, a fresh review date); the bug-fix plan's status line (F9); this plan's Where we are. |
-| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) Mark PR #33 (`redesign` → `dev`, a draft since 2026-12-15) ready and merge it, a fast-forward. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0013`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0013` on production, then its check (F4; `supabase/README.md` → Checking `0013`). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0013` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
+| 5.6 | [Infra] Release the redesign | — | Steps: (1) Answer D10. (2) Pull `main`. (3) Merge PR #33 (`redesign` → `dev`). Done 2026-12-24. (4) On `dev`, bump the version (`npm version 1.4.0 --no-git-tag-version` if D10 stays v1.4.0) and commit. (5) The maintainer runs the `anon` select checks on production (`supabase/README.md` → Verify; after `0013`, `select * from votes` as `anon` must fail too). (6) At a quiet hour, merge the `dev` → `main` PR, watch the Vercel production deployment, and the moment it reports Ready the maintainer runs `0013` on production, then its check (F4; `supabase/README.md` → Checking `0013`). This order keeps the broken window to seconds, and if the build fails, production stays on v1.2.1 with a database that matches it. Anyone with a room open at that moment must reload. (7) On production, the footer shows the new version and commit, and a 3-player round plays through. (8) Record the release in the status docs. Rollback: reverting `main` to v1.2.1 isn't enough once `0013` has run, because that client then doesn't update live. A real rollback needs a down migration, written and reviewed first (ask). Done when: the version is bumped on `dev`, `dev` → `main` is merged, and production passes step 7. |
 | Later | [Design] Draw the 28 destination pictograms (D7) | `/impeccable shape` | A single-weight SVG set that reads at 24px and full screen. "Ocean Liner" (D5) went on 2026-12-23 |
 
 ### The 5.2 re-audit (2026-12-14)

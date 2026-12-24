@@ -385,10 +385,10 @@ In short:
 - The list went from 33 locations to 28 on 2026-12-23 (`src/data/locations.js` and `0013`; the
   two must match).
 - Twelve migrations became five on 2026-12-24: `0001`–`0004` are what production runs, and
-  `0013` holds everything the release adds. `0013` has to run once on `placeless-dev`. Numbers
-  `0005`–`0012` in older notes are the old files (`supabase/README.md` → The old numbers).
-- `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
-  draft until then.
+  `0013` holds everything the release adds. `0013` has been on `placeless-dev` since 2026-12-24.
+  Numbers `0005`–`0012` in older notes are the old files (`supabase/README.md` → The old numbers).
+- PR #33 merged `redesign` into `dev` on 2026-12-24. New work branches from `dev`. If the live
+  game needs an urgent fix before the release, branch it from `main`.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
 - The release number is D10: `npm version minor` would make 1.3.0, and the docs say v1.4.0.
 - The check scripts and room harness live outside the repo, in a Downloads folder whose path
@@ -402,11 +402,11 @@ site, entry flow, How to Play and the full game room are all live.
 files until 2026-12-24; the later ones were folded in, and `supabase/README.md` → The old
 numbers says where each went. `0013_redesign_release.sql` is the one migration production
 doesn't have. It holds secret votes, how a round ended, the server half of BUG-20 to BUG-28 and
-the 28 locations. The `redesign` client needs it, and the v1.2.1 client stops updating live once
+the 28 locations. The client on `dev` needs it, and the v1.2.1 client stops updating live once
 it runs, so the two must reach production together (the plan's Task 5.6 gives the order).
 A second project, `placeless-dev`, is for local testing; the maintainer's local `.env` points at
-it. It has the old `0001`–`0011` and needs `0013` once, which is safe whether or not the old
-`0012` was run there. After `0013` has run, don't run `0002`, `0003` or `0004` on their own: they
+it. It has had `0013` since 2026-12-24: a live 3-player round and 40 quick ones passed against it
+that day. After `0013` has run, don't run `0002`, `0003` or `0004` on their own: they
 hold the versions from before it. The next new migration is `0014`.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
@@ -459,8 +459,8 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
    plan's Where we are.
    Phase 1, the game-night fixes, was merged into `dev` (PR #32) but never released; it
    ships with this release.
-4. **Run `0013`** (`supabase/migrations/0013_redesign_release.sql`) on `placeless-dev` now, and
-   on production at the release, the moment the new client is live. The check to run after it is
+4. **Run `0013` on production** (`supabase/migrations/0013_redesign_release.sql`) at the release,
+   the moment the new client is live. The check to run after it is
    in `supabase/README.md`.
 
 **Backlog (optional):**

@@ -1,6 +1,6 @@
 # Placeless — App Requirements Document
 
-Last updated 2026-12-24 to match the rules the game enforces: the client on the `redesign` branch and migrations `0001`–`0004` and `0013`.
+Last updated 2026-12-24 to match the rules the game enforces: the client on the `dev` branch and migrations `0001`–`0004` and `0013`.
 
 ---
 

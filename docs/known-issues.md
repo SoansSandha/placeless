@@ -1,6 +1,6 @@
 # Placeless — Known Issues
 
-_Statuses last updated: 2026-12-24, for the redesign release (the `redesign` branch with
+_Statuses last updated: 2026-12-24, for the redesign release (the `dev` branch with
 migrations `0001`–`0004` and `0013`). The full review below was done on 2026-12-12, against `main` @
 `0fc84f0`, the code then running in production._
 
@@ -439,7 +439,7 @@ tilt or a second name field.
   the redesign's real-device list (Task 5.4).
 - Production runs what `0001`–`0004` create; `0013` (secret votes, the fixes for BUG-21, 22, 25 and
   27, and the shorter list of locations) goes live with the redesign's client (Task 5.6 of the
-  redesign plan). It still has to run once on `placeless-dev`.
+  redesign plan). It has been on `placeless-dev` since 2026-12-24.
 
 ## Checked and working
 

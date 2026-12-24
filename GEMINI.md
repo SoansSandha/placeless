@@ -257,7 +257,7 @@ Write clean, production-quality code at all times. These apply to every file you
 
 Update this section at the end of every session. Treat this as the source of truth for what is and isn't done. _Last updated: 2026-12-19._
 
-> **Pick up here:** the **Where we are** section of `docs/superpowers/plans/2026-12-13-design-audit-redesign.md` is the handoff: what's done and left, the order of the next steps, how to run the checks, what's owed on real devices, and the 2026-12-15 repo review (F1–F14). The `redesign` branch is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a draft until then. Left: 5.4 (real devices) and 5.6 (the release).
+> **Pick up here:** the **Where we are** section of `docs/superpowers/plans/2026-12-13-design-audit-redesign.md` is the handoff: what's done and left, the order of the next steps, how to run the checks, what's owed on real devices, and the 2026-12-15 repo review (F1–F14). PR #33 merged `redesign` into `dev` on 2026-12-24: new work branches from `dev`, and an urgent fix for the live game branches from `main`. Left: 5.4 (real devices) and 5.6 (the release).
 
 > **Live** at https://placeless.vercel.app, on v1.2.1 (`main` @ `5aa4518`, deployed by Vercel on 2026-12-13). Vercel deploys every push to `main`.
 
@@ -305,7 +305,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Applied `0007_presence_host_failover.sql` to the live project** (2026-12-12, before the client shipped) — heartbeats + automatic host handover after 90s of host silence (a host who closed the tab without pressing Leave used to freeze the room)
 - [x] **Applied `0008_away_players.sql` to the live project** (2026-12-13, before the client shipped): players with no heartbeat for 90s count as away and are left out of the vote counts; the spy leaving mid-round ends it; `next_round` rechecks the 3-player minimum; room codes drop O/0/I/1
 - [x] **Applied `0010_name_rules.sql` to the live project** (2026-12-19, after `placeless-dev` the same day): names are cleaned (invisible characters and direction controls dropped, spaces collapsed) and need 2 to 20 characters, a letter or number, and not "You". It works with both clients, so it went ahead of the release
-- [ ] **`0013_redesign_release.sql` on `placeless-dev`, once**: it already has the old `0009` to `0011`, and this brings it level whether or not the old `0012` was run there
+- [x] **`0013_redesign_release.sql` on `placeless-dev`** (2026-12-24): a live 3-player round and 40 quick ones passed against it the same day
 - [ ] **`0013_redesign_release.sql` on production**, at the release (Task 5.6), the moment the new client is live. The redesign's client needs it (secret votes), and the v1.2.1 client stops updating live once it runs, so the two go out together. It also fixes the host seat left empty when a group leaves together, a stale New game press clearing a live round, a guess during the vote and quiet lobbies deleted with players in them, and has the 28 locations. Tested on a local Postgres on 2026-12-24. The check to run after it is in `supabase/README.md`
 - New migrations: the maintainer runs them in the Supabase SQL editor. A migration that a new client depends on must be live before that client ships
 

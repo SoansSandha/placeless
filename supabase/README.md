@@ -47,7 +47,7 @@ Run them in the Supabase **SQL editor**. What to run depends on the database:
 |---|---|
 | A new project | `0001` → `0002` → `0003` → `0004` → `0013`, in that order. Turn on **pg_cron** first (Database → Extensions): `0004` needs it |
 | Production | `0013` only, at the moment the v1.4.0 client goes live. Nothing before that |
-| `placeless-dev` | `0013` only, once. It got the same changes in pieces, as the old `0009` to `0012`, and `0013` brings it level whichever of them it has |
+| `placeless-dev` | Nothing: it has had `0013` since 2026-12-24 |
 
 `0013` can be run again safely, and it runs as one transaction: if it stops with an error,
 nothing has changed, so fix the cause and run it again.
