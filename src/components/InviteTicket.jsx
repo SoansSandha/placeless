@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useRoom } from '../hooks/useRoom';
+import { nameMaxLength, useRoom } from '../hooks/useRoom';
 import { useRoomPreview } from '../hooks/useRoomPreview';
 import { getSavedName } from '../lib/player';
 import { PrintedField, Ticket, TicketError, TicketFacts, TicketFields } from './Ticket';
@@ -152,7 +152,7 @@ export function InviteTicket({ code, initialName }) {
             autoComplete="nickname"
             autoCapitalize="words"
             enterKeyHint="go"
-            maxLength={20}
+            maxLength={nameMaxLength(name)}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? 'invite-name-error' : undefined}
             className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}

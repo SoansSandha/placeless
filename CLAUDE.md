@@ -365,7 +365,7 @@ the skills, and they ship with the game.
 ## Status & Tasks
 
 `GEMINI.md` → **Current Status** is the canonical, session-updated checklist; keep the two
-in sync. Snapshot as of 2026-12-19.
+in sync. Snapshot as of 2026-12-23.
 
 **Pick up here.** The plan's **Where we are** section
 (`docs/superpowers/plans/2026-12-13-design-audit-redesign.md`) is the handoff. It says what's
@@ -376,8 +376,9 @@ In short:
   its fixes were built and committed on 2026-12-15 (`56ddf74`). Its reviews (motion,
   animations, break-ui) and their fixes were done on 2026-12-19 (`a520002`), with name rules
   in the forms and in migration `0010`, now on both databases. 5.3 (DESIGN.md regenerated)
-  and 5.5 (status docs) were done the same day. Next: 5.4 real devices, then the release
-  (5.6). The location stamps are Later, with D5.
+  and 5.5 (status docs) were done the same day. BUG-20 to BUG-28 were settled on 2026-12-23.
+  Next: 5.4 real devices, then the release (5.6). The location
+  stamps are Later, with D5.
 - `redesign` is pushed. Draft PR #33 merges it into `dev` at the release (5.6); keep it a
   draft until then.
 - Phase 1 is merged into `dev` but was never released; it ships with the redesign.
@@ -399,6 +400,8 @@ the v1.2.1 client stops updating live once `0009` runs, so the two must reach pr
 together (the plan's Task 5.6 gives the order). `0010` (name rules, 2026-12-19) ran on
 `placeless-dev` and then production the same day; it works with both clients, so it didn't
 have to wait for the release.
+`0011` (the server half of BUG-20 to BUG-28) ran on `placeless-dev` on 2026-12-23. It needs
+`0009`, so production gets it straight after `0009` at the release. No client depends on it.
 Vercel (Production and Preview) still points at production. I can't apply migrations (no
 Supabase access; `service_role` is forbidden): the maintainer runs them in the SQL editor,
 with verification queries I provide. A migration that a new client depends on must be live
@@ -450,13 +453,11 @@ Plan: `docs/superpowers/plans/2026-12-13-design-audit-redesign.md`.
    plan's Where we are.
    Phase 1, the game-night fixes, was merged into `dev` (PR #32) but never released; it
    ships with this release.
-4. **Decide on BUG-20 to BUG-28** (`docs/known-issues.md`, found 2026-12-19). The three that
-   matter most: Next round offered with fewer than 3 players present (client),
-   `leave_room`'s read-then-write host handover and `play_again` resetting players outside
-   the end of a game (both need a migration, so ask first). The rest are small: the lobby's
-   − and + glyphs, the Leave dialog's wording, two server actions the game doesn't offer,
-   name length counting, idle lobbies being cleaned up, and unused CSS. None has been seen
-   in a game.
+4. **Run `0011` on production** (`supabase/migrations/0011_host_handover_and_stale_actions.sql`, written and
+   tested on a local Postgres on 2026-12-23). It's the SQL half of BUG-20 to BUG-28
+   (`docs/known-issues.md`); the client half is on `redesign`. It ran on `placeless-dev`
+   the same day; production gets it straight after `0009` at the release. The check to run after it is in
+   `supabase/README.md`.
 
 **Backlog (optional):**
 

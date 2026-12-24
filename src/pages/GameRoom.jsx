@@ -77,10 +77,11 @@ export default function GameRoom() {
           <div className="mx-auto w-full max-w-[440px] px-5 pt-6 pb-20 font-archivo min-[760px]:pt-10">
             <h1 className="text-headline font-stretch-[66%] text-balance">Check the code</h1>
             {/* The closing rules: leave_room deletes a room when its last player leaves, and
-                the hourly cleanup (0004) one that has been idle for 1 to 4 hours. */}
+                the hourly cleanup (0011) one that has been idle for 1 to 4 hours with nobody
+                in it. */}
             <p className="mt-4 text-body-lg font-medium text-pretty text-quiet">
               There’s no room {code?.toUpperCase()} right now. Rooms close when their last player leaves, or
-              after an hour or more with nothing happening.
+              after an hour or more with nobody there.
             </p>
             <CodeStub idPrefix="closed-code" className="mt-8" />
             {/* The counter carries outline buttons only; filled ones sit on paper. */}

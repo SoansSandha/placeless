@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { normaliseName, useRoom } from '../hooks/useRoom';
+import { nameMaxLength, normaliseName, useRoom } from '../hooks/useRoom';
 import { getSavedName } from '../lib/player';
 import { CodeInput, CODE_LENGTH } from './CodeInput';
 import { Ticket, TicketError, TicketFacts } from './Ticket';
@@ -108,7 +108,7 @@ export function EntryTicket({ initialName, initialCode = '', focusCode = false, 
             autoComplete="nickname"
             autoCapitalize="words"
             enterKeyHint="done"
-            maxLength={20}
+            maxLength={nameMaxLength(name)}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? id('name-error') : undefined}
             className={`${TICKET_INPUT} min-[600px]:min-w-0 min-[600px]:flex-1 min-[980px]:w-[340px] min-[980px]:flex-none`}

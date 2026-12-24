@@ -42,16 +42,6 @@
 @font-face {
   font-family: "Archivo Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT");
-  font-stretch: 68% 72%;
-  font-weight: 1 1000;
-  size-adjust: 72.70%; /* 700 at 70% */
-  ascent-override: 120.77%;
-  descent-override: 28.89%;
-  line-gap-override: 0.00%;
-}
-@font-face {
-  font-family: "Archivo Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT");
   font-stretch: 73% 87%;
   font-weight: 1 749;
   size-adjust: 76.88%; /* 700 at 75% */
@@ -138,17 +128,6 @@
   size-adjust: 82.17%; /* 850 at 66%, figures */
   ascent-override: 106.85%;
   descent-override: 25.56%;
-  line-gap-override: 0.00%;
-}
-@font-face {
-  font-family: "Archivo Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT");
-  font-stretch: 68% 72%;
-  font-weight: 1 1000;
-  unicode-range: U+0030-0039;
-  size-adjust: 82.53%; /* 700 at 70%, figures */
-  ascent-override: 106.38%;
-  descent-override: 25.44%;
   line-gap-override: 0.00%;
 }
 @font-face {
@@ -252,16 +231,6 @@
 @font-face {
   font-family: "Archivo Fallback Roboto";
   src: local("Roboto Bold"), local("Roboto-Bold");
-  font-stretch: 68% 72%;
-  font-weight: 1 1000;
-  size-adjust: 77.59%; /* 700 at 70% */
-  ascent-override: 113.16%;
-  descent-override: 27.07%;
-  line-gap-override: 0.00%;
-}
-@font-face {
-  font-family: "Archivo Fallback Roboto";
-  src: local("Roboto Bold"), local("Roboto-Bold");
   font-stretch: 73% 87%;
   font-weight: 1 749;
   size-adjust: 82.05%; /* 700 at 75% */
@@ -348,17 +317,6 @@
   size-adjust: 79.65%; /* 850 at 66%, figures */
   ascent-override: 110.23%;
   descent-override: 26.36%;
-  line-gap-override: 0.00%;
-}
-@font-face {
-  font-family: "Archivo Fallback Roboto";
-  src: local("Roboto Bold"), local("Roboto-Bold");
-  font-stretch: 68% 72%;
-  font-weight: 1 1000;
-  unicode-range: U+0030-0039;
-  size-adjust: 80.00%; /* 700 at 70%, figures */
-  ascent-override: 109.75%;
-  descent-override: 26.25%;
   line-gap-override: 0.00%;
 }
 @font-face {
@@ -553,7 +511,7 @@
   }
 
   /* Type. Archivo sets the words; its width axis does display and body. Width isn't part
-     of a text token: condensed roles add font-stretch-[66%] (or 70/75%). IBM Plex Mono
+     of a text token: condensed roles add font-stretch-[66%] (or 75%). IBM Plex Mono
      sets data only: room codes, the timer, vote totals, points and the build stamp. */
   --font-archivo: "Archivo", "Archivo Fallback", "Archivo Fallback Roboto", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, monospace;
@@ -710,11 +668,6 @@
   [role="button"] {
     -webkit-user-select: none;
     user-select: none;
-  }
-
-  /* Numeric/Timer content fallback */
-  .tnum {
-    font-feature-settings: "tnum";
   }
 }
 

@@ -21,14 +21,32 @@ export function normaliseName(name) {
   return name.replace(DROPPED, '').replace(/\s+/gu, ' ').trim();
 }
 
+const NAME_MIN = 2;
+const NAME_MAX = 20;
+
+// A name's length as the database counts it: characters (code points) once it's
+// cleaned, not JavaScript's UTF-16 units, where most emoji count as 2.
+function nameLength(name) {
+  return [...normaliseName(name)].length;
+}
+
+// The maxLength for a name field holding `name`. The browser counts UTF-16 units, so a
+// plain maxLength={20} stops a name with emoji in it early. This leaves room for every
+// character the name has left, at up to 2 units each, and none once it has all 20.
+// A long paste can still go over; nameError says so when the form is sent.
+export function nameMaxLength(name) {
+  return name.length + 2 * Math.max(0, NAME_MAX - nameLength(name));
+}
+
 // Client-side checks matching create_room / join_room, so a bad field is caught
-// before the round trip and shown next to that field. Lengths count characters as
-// the database does (code points), not JavaScript's UTF-16 units.
+// before the round trip and shown next to that field.
 export function nameError(name) {
   const clean = normaliseName(name);
-  const length = [...clean].length;
-  if (length < 2 || length > 20) return 'Enter a name of 2 to 20 characters.';
-  if (!/[\p{L}\p{N}]/u.test(clean)) return 'Use at least one letter or number.';
+  const length = nameLength(name);
+  if (length < NAME_MIN || length > NAME_MAX) return 'Enter a name of 2 to 20 characters.';
+  // L and Nd are what [[:alnum:]] matches on our databases (their locale rules are ICU's).
+  // Where the two still differ, the server decides, and its answer shows in the same place.
+  if (!/[\p{L}\p{Nd}]/u.test(clean)) return 'Use at least one letter or number.';
   if (clean.toLowerCase() === 'you') return RESERVED_NAME;
   return null;
 }

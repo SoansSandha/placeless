@@ -64,8 +64,8 @@ export function LeaveConfirm({ instant = false, onStay, onLeave }) {
           Leave this round?
         </h2>
         <p id={bodyId} className="mt-3 text-body text-pretty text-quiet">
-          You’ll leave the room and can’t rejoin this round. If you’re the Spy, the round ends and the other
-          players win.
+          You’ll leave the room and can’t rejoin until the host starts a new game. If you’re the Spy, the round
+          ends and the other players win.
         </p>
         {/* Stacked on a phone with Stay nearest the thumb; on one line from 760px, Stay at
             the end. */}

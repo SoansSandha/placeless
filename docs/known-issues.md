@@ -1,7 +1,7 @@
 # Placeless — Known Issues
 
-_Statuses last updated: 2026-12-19, for the redesign release (the `redesign` branch with
-migrations `0001`–`0010`). The full review below was done on 2026-12-12, against `main` @
+_Statuses last updated: 2026-12-23, for the redesign release (the `redesign` branch with
+migrations `0001`–`0011`). The full review below was done on 2026-12-12, against `main` @
 `0fc84f0`, the code then running in production._
 
 **How this was reviewed.** Every file was read and every game flow traced through the
@@ -41,15 +41,15 @@ and `Results.jsx` were rewritten), so treat them as history.
 | [BUG-17](#bug-17) | Low | Room codes contain look-alike characters | UX | Fixed, live in v1.2.0 (0008 + PR #24) |
 | [BUG-18](#bug-18) | Low | Empty `.env.example`; out-of-date comment | Repo | Fixed, shipped in v1.2.1 (PR #27, released in #29) |
 | [BUG-19](#bug-19) | Low | Names can print as nothing, look like another player's, or be "You" | SQL + client | **Fixed**: 0010 live on production (2026-12-19); the forms' matching check ships with the redesign |
-| [BUG-20](#bug-20) | Low | The host is offered Next round when fewer than 3 players are present | Client | Open (found 2026-12-19) |
-| [BUG-21](#bug-21) | Low | Leaving hands over host with a read-then-write | SQL | Open (found 2026-12-19); the fix is a migration |
-| [BUG-22](#bug-22) | Low | New game resets roles and scores even when the room isn't at the end of a game | SQL | Open (found 2026-12-19); the fix is a migration |
-| [BUG-23](#bug-23) | Low | The lobby's − and + buttons are text characters used as icons | UI | Open (found 2026-12-19) |
-| [BUG-24](#bug-24) | Low | The Leave dialog says you can't rejoin "this round"; it's until a new game | Copy | Open (found 2026-12-19) |
-| [BUG-25](#bug-25) | Low | The server allows a guess during the vote and Make host outside the lobby; the game offers neither | SQL + client | Open (found 2026-12-19); decide which side is right |
-| [BUG-26](#bug-26) | Low | The name fields and the server count a name's length and letters differently | Client | Open (found 2026-12-19) |
-| [BUG-27](#bug-27) | Low | A lobby where nobody acts for an hour is deleted with players still in it | SQL | Open (found 2026-12-19); may be intended |
-| [BUG-28](#bug-28) | Low | Unused CSS and a stale design brief left over from the redesign | Repo | Open (found 2026-12-19) |
+| [BUG-20](#bug-20) | Low | The host is offered Next round when fewer than 3 players are present | Client | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
+| [BUG-21](#bug-21) | Low | Leaving hands over host with a read-then-write | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-22](#bug-22) | Low | New game resets roles and scores even when the room isn't at the end of a game | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-23](#bug-23) | Low | The lobby's − and + buttons are text characters used as icons | UI | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
+| [BUG-24](#bug-24) | Low | The Leave dialog says you can't rejoin "this round"; it's until a new game | Copy | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
+| [BUG-25](#bug-25) | Low | The server allows a guess during the vote and Make host outside the lobby; the game offers neither | SQL + client | **Settled** (2026-12-23): the guess is blocked in `0011`, on `placeless-dev`, with production at the release; Make host stays as it is |
+| [BUG-26](#bug-26) | Low | The name fields and the server count a name's length and letters differently | Client | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
+| [BUG-27](#bug-27) | Low | A lobby where nobody acts for an hour is deleted with players still in it | SQL | **Fixed** in `0011`, on `placeless-dev` since 2026-12-23; production gets it at the release |
+| [BUG-28](#bug-28) | Low | Unused CSS and a stale design brief left over from the redesign | Repo | **Fixed** on `redesign` (2026-12-23); ships with the redesign |
 
 The fix plan for the High issues is in
 [`superpowers/plans/2026-12-12-high-impact-bug-fixes.md`](superpowers/plans/2026-12-12-high-impact-bug-fixes.md).
@@ -334,90 +334,94 @@ controls, makes each run of spaces one space, and requires 2 to 20 characters, a
 letter or number, and not "You". The forms apply the same rules before sending
 (`normaliseName` and `nameError` in `useRoom.js`, on `redesign`, shipping with the
 release). Names already in a room were left as they were. What the forms still count
-differently from the server is BUG-26.
+differently from the server was BUG-26.
 
 BUG-20 to BUG-28 were found on 2026-12-19, while DESIGN.md was regenerated and
-`docs/placeless-requirements.md` was checked against the code. None has been seen in a game.
+`docs/placeless-requirements.md` was checked against the code, and settled on 2026-12-23.
+None had been seen in a game. The four SQL fixes are in one migration,
+`0011_host_handover_and_stale_actions.sql`. It was tested on a local Postgres 17 with
+`0001`–`0010` under it, before and after, with stand-ins for Supabase's realtime publication
+and pg_cron. It ran on `placeless-dev` on 2026-12-23 and goes on production at the release.
 
 <a id="bug-20"></a>**BUG-20 · The host is offered Next round when fewer than 3 players are present.**
-The verdict ticket decides between Next round and New game by counting every seated player
-(`tooFew = players.length < MIN_PLAYERS` in `Results.jsx`), but `next_round` counts only the
-players who aren't away (`0008`). With away players in the room, the host can see Next
-round, press it, and get "You need at least 3 players here to start the next round". Fix
-direction: count only players who aren't away (`is_away` on `players_public`), as the server
-does.
+The verdict ticket decided between Next round and New game by counting every seated player,
+but `next_round` counts only the players who aren't away (`0008`). With away players in the
+room, the host could press Next round and get "You need at least 3 players here to start the
+next round".
+**Fixed** in `Results.jsx`: with 3 or more seated but fewer than 3 here, Next round stays in
+its place but is disabled, a line says why ("The next round needs 3 players: 2 here, 1
+away."), and New game is offered under it. It comes back by itself when someone returns.
+Next round isn't swapped for New game, because a player dropping off could then turn the
+button under the host's finger into the one that clears the points.
 
 <a id="bug-21"></a>**BUG-21 · Leaving hands over host with a read-then-write.**
-When the host leaves, `leave_room` (latest in `0009`) checks that no one else is host, then
-promotes the earliest-joined player in a separate `UPDATE` with no `is_host = false` guard,
-and without the per-room lock the heartbeat failover takes (`0007`). CLAUDE.md forbids a
-read-then-write for host promotion. The window is narrow, but a failover running at the same
-moment could leave two hosts, and the player promoted can be one who is away (the failover
-then moves host on a beat later). Fix direction: promote in one guarded statement, skip away
-players, and take the same lock as the failover. It needs a new migration, so ask first.
+`leave_room` read whether the leaving player was host, then promoted the earliest-joined
+player in a separate `UPDATE` with no `is_host = false` guard. CLAUDE.md forbids a
+read-then-write for host promotion.
+**What it did.** This entry used to say it could leave two hosts. Testing never produced
+that. It left the room with **no** host: if the next player in line was leaving at the same
+moment, host went to a row about to be deleted. With six players leaving together, nearly all
+of 120 test rooms ended with no host, until a heartbeat or another player's browser filled
+the seat. It could also pick a player who was away.
+**Fixed** in `0011`: one guarded `UPDATE` that does nothing while the room has a host, puts
+away players last, and passes over anyone whose row is being changed at that moment. After
+it, both stress tests (120 rooms each) always ended with exactly one host, with no
+deadlocks. It doesn't take the failover's lock, as this entry first suggested: tested, and
+the two deadlocked.
+**Left as is:** Make host given to a player who is leaving at that same moment could still
+leave the seat empty until the next heartbeat (from code, not tested).
 
 <a id="bug-22"></a>**BUG-22 · New game resets roles and scores even when the room isn't at the end of a game.**
-`play_again` (latest in `0005`) guards the room reset and the vote delete on
-`status = 'ended'`, but then resets every player (`is_spy = false`, `score = 0`,
-`wants_vote = false`) whatever the room's state. A stale or repeated New game press that
-lands during a live round would clear the Spy and everyone's points mid-round. Fix
-direction: reset the players only when the room reset happened (`if found`). It needs a new
-migration, so ask first.
+`play_again` (`0005`) reset the room and its votes only when a round had ended, but reset
+every player whatever the room's state. A stale or repeated New game press that landed during
+a round cleared the Spy and everyone's points.
+**Fixed** in `0011`: the players are reset only when the room was.
 
 <a id="bug-23"></a>**BUG-23 · The lobby's − and + buttons are text characters used as icons.**
-The round-length and rounds settings step with buttons that print the characters "−" and
-"+" (`StepButton` in `NumberSetting.jsx`). DESIGN.md's Don'ts forbid emoji or Unicode
-characters as icons. Screen readers aren't affected: each button has a label ("Fewer
-minutes", "More rounds"). Fix direction: draw the two marks with CSS or an inline SVG, at
-the same size; no new dependency.
+The round-length and rounds buttons printed the characters "−" and "+". DESIGN.md's Don'ts
+forbid Unicode characters as icons.
+**Fixed** in `NumberSetting.jsx`: the marks are drawn as an inline SVG in the button's colour.
+The labels for screen readers ("Fewer minutes", "More rounds") are unchanged.
 
 <a id="bug-24"></a>**BUG-24 · The Leave dialog says you can't rejoin "this round"; it's until a new game.**
-The dialog reads "You'll leave the room and can't rejoin this round" (`LeaveConfirm.jsx`).
-But `join_room` admits a new player only while the room is in its lobby, so a player who
-leaves can't come back until the host starts a new game, which can be several rounds later.
-Fix direction: say so, for example "can't rejoin until the host starts a new game".
+`join_room` admits a new player only while the room is in its lobby, so a player who leaves
+can't come back until the host starts a new game, which can be several rounds later.
+**Fixed** in `LeaveConfirm.jsx`: "You'll leave the room and can't rejoin until the host starts
+a new game."
 
 <a id="bug-25"></a>**BUG-25 · The server allows a guess during the vote and Make host outside the lobby; the game offers neither.**
-- `spy_guess` (latest in `0009`) accepts a guess while the room is `voting` as well as
-  `playing`. The game offers the guess only before a vote starts, and the rules page says
-  so ("Until a vote starts"). A Spy who calls the function from the browser's console could
-  guess during the vote, an option no one else knows exists.
-- `transfer_host` (`0003`) accepts any phase. The game offers Make host only in the lobby
-  (`PlayerMenu.jsx`).
-
-Neither has been seen in a game. Fix direction: decide which side is right. Making the server
-match the game needs a migration, so ask first.
+- **The guess: blocked.** `spy_guess` (`0009`) accepted a guess during the vote, which the
+  game never offers and the rules page rules out ("Until a vote starts"). A Spy could have
+  done it from the browser's console. With `0011` the server refuses: "The vote has started,
+  so it's too late to guess".
+- **Make host: left as it is.** `transfer_host` (`0003`) accepts any phase, and the game
+  offers it only in the lobby. Only the host can call it and it gives nobody an advantage,
+  so it's closed as intended.
 
 <a id="bug-26"></a>**BUG-26 · The name fields and the server count a name's length and letters differently.**
-- The name fields use `maxLength={20}` (`EntryTicket.jsx`, `InviteTicket.jsx`), which counts
-  UTF-16 units: an emoji counts as 2. The server counts 20 characters after cleaning
-  (`0010`), so a name with emoji in it stops short of what the server allows.
-- The forms test for a letter or number with `/[\p{L}\p{N}]/u`, and the server with
-  `[[:alnum:]]`, which follows the database's character classes. They may disagree on rare
-  characters; the server's message then shows instead of the form's.
-
-Fix direction: count characters (`[...name].length`) instead of relying on `maxLength`, and
-keep the letter test as close to the server's as the browser allows.
+The fields' `maxLength` of 20 counted UTF-16 units, so an emoji took 2 of the 20 and a name
+with emoji in it stopped short of what the server allows. The forms' test for a letter or
+number also differed from the server's (`[[:alnum:]]`) on rare characters such as "½".
+**Fixed** in `useRoom.js` (`nameMaxLength`, `nameError`): the fields stop at 20 characters
+however many units each takes, and the letter test uses the classes the server's does
+(`\p{L}` and `\p{Nd}`), so "½", "Ⓐ" and "Ⅷ" alone aren't enough for either. Checked against
+`placeless-dev` on 2026-12-23 (`supabase/README.md` → Checking `0011`, last row), and for every
+character on a local Postgres with the same rules: only letters newer than that Postgres differ.
 
 <a id="bug-27"></a>**BUG-27 · A lobby where nobody acts for an hour is deleted with players still in it.**
-The hourly cleanup (`0004`) deletes a lobby whose `last_activity_at` is more than an hour
-old. Heartbeats don't update it (only a host failover does, `0008`), so a group that sits in
-the lobby for an hour without anyone joining, leaving or changing a setting loses the room
-while everyone is still on the page. That may be intended: rooms are meant to be short-lived.
-Fix direction, if not: let `heartbeat` touch the room, or have the cleanup skip lobbies with
-recent presence. Either needs a migration.
+The hourly cleanup (`0004`) went by the room's last activity, which heartbeats don't touch, so
+a group that sat in the lobby for an hour lost the room while everyone was on the page.
+**Fixed** in `0011`: the cleanup leaves any room where someone's browser has checked in within
+the last 10 minutes, in every phase. Empty rooms still go on the old schedule. The
+closed-room page now says "Rooms close when their last player leaves, or after an hour or
+more with nobody there."
 
 <a id="bug-28"></a>**BUG-28 · Unused CSS and a stale design brief left over from the redesign.**
-- The `.tnum` class in `src/index.css` isn't used anywhere.
-- Four stand-in `@font-face` rules for Archivo at 700 and 70% width (two for Arial, two for
-  Roboto, in `src/index.css`) serve a width nothing uses any more; the condensed roles use
-  66% and 75%.
-- The redesign's direction contract (`.impeccable/surfaces/src-pages-home-jsx.md`) still
-  describes the serial numbers and the tilted homepage ticket, which the 5.2 re-audit
-  removed. DESIGN.md says the build wins where they differ.
-
-Fix direction: delete the unused rules (and rerun the font-swap check from Task 4.7), and
-bring the brief in line with DESIGN.md.
+**Fixed:** the `.tnum` class and the four stand-in `@font-face` rules for Archivo at 700 and
+70% width are gone from `src/index.css`. The font-swap check from Task 4.7 was rerun on Slow
+4G at 375 and 1440px: nothing moves when the fonts arrive. The redesign's brief
+(`.impeccable/surfaces/src-pages-home-jsx.md`) no longer describes the serial numbers, the
+tilt or a second name field.
 
 ---
 
@@ -430,7 +434,8 @@ bring the brief in line with DESIGN.md.
   a player who backgrounds the app mid-round (BUG-04) and a refresh mid-game. These are on
   the redesign's real-device list (Task 5.4).
 - Migrations `0001`–`0008` and `0010` are on production; `0009` (secret votes) goes live
-  with the redesign's client (Task 5.6 of the redesign plan).
+  with the redesign's client, and `0011` straight after it (Task 5.6 of the redesign plan).
+  `0011` ran on `placeless-dev` on 2026-12-23.
 
 ## Checked and working
 

@@ -1,6 +1,6 @@
 # Placeless — App Requirements Document
 
-Last updated 2026-12-19 to match the rules the game enforces: the client on the `redesign` branch and migrations `0001`–`0010`.
+Last updated 2026-12-23 to match the rules the game enforces: the client on the `redesign` branch and migrations `0001`–`0011`.
 
 ---
 
@@ -162,14 +162,14 @@ If the room's game is under way, the invite ticket says so: "A game is on in thi
 - Standings: every player's total, ranked (ties share a rank: 1, 1, 3), with You, Host and Away tags, and Winner on the last round
 - On the last round, the ticket leads with the game's winner. Tied top scores share the win; if nobody scored, it says so
 - The host sees **Next round**, or **New game** after the last round. Other players see "Waiting for <host> to start the next round" (or "a new game")
-- Next round needs at least 3 players here (section 6, Player Count). When fewer than 3 players are left in the room, the host is offered New game instead, with "Fewer than 3 players are left, so this game can't go on. A new game lets others join."
+- Next round needs at least 3 players here (section 6, Player Count). When fewer than 3 players are left in the room, the host is offered New game instead, with "Fewer than 3 players are left, so this game can't go on. A new game lets others join." When 3 or more have a seat but fewer than 3 are here, Next round is shown disabled with the reason ("The next round needs 3 players: 2 here, 1 away.") and New game is offered beside it. Next round works again as soon as enough players are back
 - **New game** (`play_again`) returns the room to the lobby with the same players: scores, roles and votes are cleared, the host can change the settings, and new players can join
 
 ### Leaving
 - Leave is in the room bar on every phase
 - In the lobby or on the results, the player leaves at once. During a round or a vote, a dialog asks first: "Leave this round?" (Stay / Leave room)
 - Leaving deletes the player's seat, with their votes and any votes for them. They can come back only as a new player, which needs the room to be in the lobby
-- If the host leaves, the earliest-joined remaining player becomes host
+- If the host leaves, the earliest-joined remaining player becomes host, players who are away coming last (`0011`)
 - **If the Spy leaves during a round or a vote, the round ends at once: the players win and nobody scores**
 - If the last player leaves, the room is deleted
 - With one player fewer, a vote request or a vote may now be complete, so the server checks both
@@ -392,11 +392,11 @@ Anyone can read a room's public columns and its player list without joining. The
 | `call_vote` | A seated player | Playing | Turns the caller's vote request on or off |
 | `cast_vote` | A seated player | Voting | One vote for another player in the room |
 | `skip_vote` | Host | Voting | Closes the vote now |
-| `spy_guess` | The Spy | During play | Ends the round on a guess |
+| `spy_guess` | The Spy | Playing; refused once a vote starts (`0011`) | Ends the round on a guess |
 | `expire_timer` / `expire_vote` | Anyone | When time is up | Starts / closes the vote, if the server's clock agrees |
 | `transfer_host` | Host | Any phase (the client offers it in the lobby) | Passes host to another player in the room |
 | `promote_host` | A seated player | The room has no host | Makes the earliest-joined player host |
-| `play_again` | Host | Results | New game: back to the lobby |
+| `play_again` | Host | Results; does nothing in any other phase (`0011`) | New game: back to the lobby |
 | `leave_room` | A seated player | Any phase | Removes the caller (section 5) |
 | `heartbeat` | A seated player | Any phase | Records presence; may pass host on (section 11) |
 | `get_my_player`, `get_my_vote`, `get_results`, `server_time` | — | — | Reads |
@@ -417,13 +417,14 @@ Without cleanup, the database will accumulate stale rooms, ghost players, and or
 | Rooms with `status = ended` | 2 hours after `last_activity_at` |
 | Rooms stuck in `lobby` with no activity | 1 hour after `last_activity_at` |
 | Rooms stuck in `playing` or `voting` (abandoned mid-game) | 4 hours after `last_activity_at` |
+| Any of the three above with someone still there (a heartbeat in the last 10 minutes) | Kept (`0011`) |
 | A room whose last player leaves | At once (`leave_room`) |
 | Players, votes and events of a deleted room | Cascade delete when the room is deleted |
 | A player's presence row | Cascade delete when the player is deleted |
 
 ### Implementation
 
-A **Supabase scheduled cron job** (pg_cron, `0004`):
+A **Supabase scheduled cron job** (pg_cron, `0004`, latest in `0011`):
 
 ```sql
 -- Run every hour
@@ -431,11 +432,17 @@ SELECT cron.schedule(
   'cleanup-stale-rooms',
   '0 * * * *',
   $$
-    DELETE FROM rooms
-    WHERE
-      (status = 'ended' AND last_activity_at < now() - interval '2 hours')
-      OR (status = 'lobby' AND last_activity_at < now() - interval '1 hour')
-      OR (status IN ('playing', 'voting') AND last_activity_at < now() - interval '4 hours');
+    DELETE FROM rooms r
+    WHERE (
+      (r.status = 'ended' AND r.last_activity_at < now() - interval '2 hours')
+      OR (r.status = 'lobby' AND r.last_activity_at < now() - interval '1 hour')
+      OR (r.status IN ('playing', 'voting') AND r.last_activity_at < now() - interval '4 hours')
+    )
+    AND NOT EXISTS (
+      SELECT 1 FROM players p JOIN player_presence pp ON pp.player_id = p.id
+      WHERE p.room_code = r.room_code
+        AND pp.last_seen_at >= now() - interval '10 minutes'
+    );
   $$
 );
 ```
@@ -453,7 +460,7 @@ A new room starts with `last_activity_at = now()`. These touch it:
 - Host changes hands (Make host, or a silent host replaced)
 - The host starts a new game
 
-Heartbeats don't touch it, so a room where nobody does anything is cleaned up on the schedule above even if players still have it open.
+Heartbeats don't touch it, because every player would then re-read the room every few seconds. The cleanup checks them separately, so a quiet room stays while anyone still has it open.
 
 ### localStorage Cleanup
 
@@ -466,7 +473,7 @@ The `placeless_player_id` in localStorage has no server-side expiry — it lives
 The host sets up the game, starts each round and can close a vote. A room needs one at all times. Host changes hands in five ways, always inside a database function, never by a read-then-write from the client:
 
 1. **Make host (by hand):** in the lobby, the host picks another player who isn't away. `transfer_host` demotes the caller only if they are host (`WHERE is_host = true`), then promotes the target only if not already host (`WHERE is_host = false`), in one transaction. If the target isn't in the room, the whole call is rolled back. Event `host_transfer`
-2. **The host leaves:** `leave_room` makes the earliest-joined remaining player host
+2. **The host leaves:** `leave_room` makes the earliest-joined remaining player host, in one guarded update that does nothing while the room has a host (`0011`). Players who are away come last, and a player who is leaving at the same moment is passed over
 3. **The host goes silent (automatic, `0007`):** when a heartbeat finds that the host hasn't sent one for more than 90 seconds, the server makes the earliest-joined player who is still sending heartbeats host. A per-room lock lets only one handover run at a time, the check is repeated under the lock, and the demote and promote use the same guards as `transfer_host`. A host with no heartbeat on record counts as present. Event `host_failover`
 4. **The host's seat is freed by a join:** when `join_room` frees an away host's seat or name, it makes the earliest-joined player host, only while the room has no host
 5. **Fallback:** a client that sees a player list with no host, and is itself the earliest-joined player, calls `promote_host`: one guarded update that only acts when the room has no host. A heartbeat also fills an empty host seat
@@ -525,7 +532,7 @@ Other room screens:
 
 | Field | Rule |
 |---|---|
-| Name | Cleaned first: invisible characters (soft hyphen, zero-width space, word joiner, byte-order mark, Hangul fillers) and text-direction controls are dropped, and every run of spaces, tabs or line breaks becomes one space, trimmed at the ends. Then it must be 2–20 characters, have at least one letter or number, and not be "You" in any case. Unique in the room, ignoring case. The client (`useRoom.js`) and the server (`_clean_name`, `0010`) apply the same rules; the client sends the cleaned name |
+| Name | Cleaned first: invisible characters (soft hyphen, zero-width space, word joiner, byte-order mark, Hangul fillers) and text-direction controls are dropped, and every run of spaces, tabs or line breaks becomes one space, trimmed at the ends. Then it must be 2–20 characters, have at least one letter or number, and not be "You" in any case. Unique in the room, ignoring case. The client (`useRoom.js`) and the server (`_clean_name`, `0010`) apply the same rules; the client sends the cleaned name. The name fields stop at 20 characters, counting an emoji as one |
 | Room code | Exactly 4 letters or numbers after trimming, auto-uppercased. The client accepts any letter or number, because codes made before `0008` can contain O, 0, I or 1; new codes never do |
 | Room join | Room must exist. Status must be `lobby`, unless the browser already has a seat. At most 15 players (the longest-away seat is freed first) |
 | Round length | 3–15 minutes. Host only, in the lobby |
@@ -534,7 +541,7 @@ Other room screens:
 | Next round | Host only, after a round, with a round left, at least 3 players here |
 | Ask for a vote | During play only. Pressing again cancels |
 | Vote | During a vote only. One per player per round, can't be changed, not for yourself, for a player in the room |
-| Spy guess | The Spy only, during play. The client offers only the 33 locations. Compared ignoring case |
+| Spy guess | The Spy only, during play, until a vote starts. The client offers only the 33 locations. Compared ignoring case |
 | Close the vote | Host only |
 | Make host | Host only. The client offers it in the lobby, for a player who isn't away |
 

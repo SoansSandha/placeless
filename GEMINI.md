@@ -305,6 +305,7 @@ Update this section at the end of every session. Treat this as the source of tru
 - [x] **Applied `0008_away_players.sql` to the live project** (2026-12-13, before the client shipped): players with no heartbeat for 90s count as away and are left out of the vote counts; the spy leaving mid-round ends it; `next_round` rechecks the 3-player minimum; room codes drop O/0/I/1
 - [x] **Applied `0010_name_rules.sql` to the live project** (2026-12-19, after `placeless-dev` the same day): names are cleaned (invisible characters and direction controls dropped, spaces collapsed) and need 2 to 20 characters, a letter or number, and not "You". It works with both clients, so it went ahead of the release
 - [ ] **`0009_secret_votes.sql` on production**, at the release (Task 5.6): the redesign's client needs it, and the v1.2.1 client stops updating live once it runs, so the two go out together. It has run on `placeless-dev` since 2026-12-13
+- [ ] **`0011_host_handover_and_stale_actions.sql` on production**, straight after `0009` at the release. Written, tested on a local Postgres and run on `placeless-dev` on 2026-12-23. It fixes the host seat left empty when a group leaves together, a stale New game press clearing a live round, a guess during the vote, and quiet lobbies deleted with players in them. No client depends on it; the check to run after it is in `supabase/README.md`
 - New migrations: the maintainer runs them in the Supabase SQL editor. A migration that a new client depends on must be live before that client ships
 
 ### 🎨 Redesign prep
@@ -327,7 +328,7 @@ Update this section at the end of every session. Treat this as the source of tru
 ### ⏳ Still open
 - [ ] **Finish the secrecy check.** The realtime half passed in a live game on 2026-12-13: during New Game → Start, no WebSocket message contained `is_spy`, `player_uuid` or `location`. Still to run: the `anon` `select` check in `supabase/README.md`
 - [ ] **Playtest the untested paths:** two games in a row in one room (`0005`'s vote clear-out), a player who backgrounds the app mid-round, and a refresh mid-game. Live games on 2026-12-13 already confirmed the round start and the host handover
-- [ ] **Decide on BUG-20 to BUG-28** (`docs/known-issues.md`, found 2026-12-19). The three that matter most: Next round offered with fewer than 3 players present (client), `leave_room`'s read-then-write host handover and `play_again` resetting players outside the end of a game (both need a migration). The rest are small: the lobby's − and + glyphs, the Leave dialog's wording, two server actions the game doesn't offer, name length counting, idle lobbies being cleaned up, and unused CSS. None has been seen in a game
+- [x] **BUG-20 to BUG-28 settled** (2026-12-23, `docs/known-issues.md`): Next round waits, disabled, while fewer than 3 players are here; the lobby's step buttons are drawn; the Leave dialog says you can't rejoin until a new game; name fields count characters; the unused CSS is gone. The SQL half is `0011`, above. Make host outside the lobby stays as it is on the server
 
 ### 🧊 Backlog / optional
 - [ ] `uipro-cli` is tooling but sits in `dependencies`, so Vercel installs it on every build. Moving or removing it is a dependency change, so ask first

@@ -272,8 +272,8 @@ for the 5.2 re-audit. Every token and value here was read from src/index.css, in
 src/components and src/pages on the redesign branch; the qualitative language (the North
 Star, the Overview, the Named Rules, the Do's and Don'ts) is the user's, kept from the seed
 and reworded only where the code disagrees. The direction contract is in
-.impeccable/surfaces/src-pages-home-jsx.md; where it differs from this file (serial
-numerals, the -1.2deg tilt), the build and this file win. -->
+.impeccable/surfaces/src-pages-home-jsx.md, brought in line with the build on 2026-12-23;
+if the two ever differ, the build and this file win. -->
 
 # Design System: Placeless
 
@@ -551,7 +551,7 @@ happen (status, then the players, then what you can do, then your ticket).
 - **Not found and a closed room:** the headline and a line on the counter, then a lone yellow
   stub (10px corners, notches left and right) with the code boxes and Go to the room, which
   opens the room's own address. A closed room reads "Check the code", says rooms close when
-  their last player leaves or after an hour or more with nothing happening, and adds Create a
+  their last player leaves or after an hour or more with nobody there, and adds Create a
   new room under the stub as a quiet button.
 - **Rules page:** a reference document on the counter, max 1248px. The six steps share one
   left edge; each step's number (condensed, coral printed on the counter, 40–72px) hangs in
@@ -720,9 +720,11 @@ vote now, after the players, which arms into Not yet and Close the vote.
 In the lobby the host's settings sit in one row on the counter: row fill, a "SETTINGS" label
 over "8 min a round · 3 rounds", and Change (Done when open), quiet and underlined. Open, it
 holds two number settings: round length (3–15 minutes) and rounds (1–10). Each is a label over
-a printed value (value style, tabular, "8 min") between two 48px quiet step buttons named
-"Fewer minutes" and "More minutes" (or rounds) for screen readers, each `aria-disabled` at its
-limit. Other players read the summary as plain quiet text ("…, set by the host").
+a printed value (value style, tabular, "8 min") between two 48px quiet step buttons, each
+with a minus or a plus drawn in its text colour (an inline SVG, 3px strokes, never a typed
+character). They're named "Fewer minutes" and "More minutes" (or rounds) for screen readers,
+and are `aria-disabled` at their limit. Other players read the summary as plain quiet text
+("…, set by the host").
 
 ### Theme switch
 Two printed choices, Dark and Light, in a 3px outline-quiet frame (4px corners); the current
@@ -823,7 +825,10 @@ it at title size. The perforated yellow stub holds the vote: one line per voter 
 for Sam") and the totals beside them, names in body large and counts in Plex Mono. Under a
 dotted rule after the votes, the host's Next round (or New game) is an ink button; everyone
 else reads "Waiting for Priya to start the next round". If fewer than 3 players are left, it
-says the game can't go on and offers New game. The foot carries only your name: the room and
+says the game can't go on and offers New game. If 3 or more have a seat but fewer than 3 are
+here, Next round keeps its place but is disabled, New game follows it as an outlined ink button
+(under it on phones, beside it on wider screens), and a small line says why: "The next round
+needs 3 players: 2 here, 1 away." The foot carries only your name: the room and
 round are in the room bar above. The standings follow under the ticket as player rows (two
 columns from 760px), ranks and points in Plex Mono data, the leaders tagged "Winner" after the
 last round.

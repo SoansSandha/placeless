@@ -18,6 +18,7 @@ extend it. They are written to be **idempotent / safe to re-run**.
 | `migrations/0008_away_players.sql` | **Bugfix.** A player with no heartbeat for more than 90s counts as away (`player_is_away`, and a new `is_away` column on `players_public`). Away players don't count toward calling a vote, aren't waited for once a vote has been open 30s, aren't dealt the spy, don't count toward the 3 players a round needs, and give up their name or seat in a lobby if someone needs it. `heartbeat` re-checks both vote rules. Also: the spy leaving mid-round ends it as a players' win with no points, `next_round` rechecks the 3-player minimum, and new room codes leave out O, 0, I and 1. |
 | `migrations/0009_secret_votes.sql` | **Secret votes (D3).** The browser can no longer read `votes`, and the table leaves the realtime feed; `rooms_public` gains `votes_cast` (a count, never who) and `get_my_vote` returns your own vote this round. Once a round ends, `get_results` also returns every vote in the order cast, how the round ended (`rooms.ended_by`: vote, guess or spy_left) and the place the Spy guessed (`rooms.spy_guess`). **Ship with the v1.4.0 client:** the v1.2.x client reads `votes` directly and listens to it on its realtime channel. Once this runs, that channel delivers no events at all, so a v1.2.x room stops updating live (settings, the round starting, votes) until it reloads onto the new client. There's no down migration. |
 | `migrations/0010_name_rules.sql` | **Names that read as names.** `create_room` and `join_room` pass the name through a private `_clean_name`: it drops invisible characters (zero-width spaces, the Hangul fillers and the like) and direction controls, makes every run of spaces one space, then requires 2 to 20 characters, at least one letter or number, and refuses "You", which is what the game calls each player. The client applies the same rules first. Works with both the v1.2.1 and the v1.4.0 client, so it can run at any time. It stops before changing anything if the database's regular expressions don't count non-Latin letters as letters. |
+| `migrations/0011_host_handover_and_stale_actions.sql` | **Bugfix (BUG-21, 22, 25, 27).** `leave_room` hands over host in one guarded `UPDATE` that skips players who are away or leaving too, so a group leaving together no longer empties the host seat. `play_again` resets the players only when it reset the room. `spy_guess` refuses a guess once the vote has started. The hourly cleanup leaves any room where a browser has sent a heartbeat in the last 10 minutes. **Run after `0009`:** it uses columns `0009` adds, and stops without changing anything if they aren't there. Nothing in the client depends on it. |
 
 ## How to apply
 
@@ -29,7 +30,7 @@ will *replace* the read policies and re-grant column privileges to match this ca
 0001_schema.sql  →  0002_security.sql  →  0003_functions.sql  →  0004_realtime_cron.sql
   →  0005_clear_votes_on_new_game.sql  →  0006_atomic_role_assignment.sql
   →  0007_presence_host_failover.sql  →  0008_away_players.sql  →  0009_secret_votes.sql
-  →  0010_name_rules.sql
+  →  0010_name_rules.sql  →  0011_host_handover_and_stale_actions.sql
 ```
 
 `0004` requires the **pg_cron** extension (Database → Extensions). The realtime publication
@@ -66,6 +67,44 @@ Expected: the first six are accepted as `Sam Lee`, `Sam`, `王芳`, `Đức`, `�
 the two fillers and the 21-letter name say "Name must be 2 to 20 characters"; `..` and the two
 flames say "A name needs a letter or number"; both spellings of you say "That name is
 reserved". `anon can call _clean_name` is `false`, and both functions use it (`true`).
+
+### Checking `0011`
+
+Run this in the SQL editor after `0011`. It only reads.
+
+```sql
+select 'leave_room hands over host in one guarded update' as "check",
+       (prosrc like '%for no key update skip locked%' and prosrc like '%is_host = false%')::text as result
+  from pg_proc where oid = 'public.leave_room(uuid, text)'::regprocedure
+union all
+select 'play_again stops if the room was not reset', (prosrc like '%if not found then return%')::text
+  from pg_proc where oid = 'public.play_again(uuid, text)'::regprocedure
+union all
+select 'spy_guess refuses once the vote has started', (prosrc like '%too late to guess%')::text
+  from pg_proc where oid = 'public.spy_guess(uuid, text, text)'::regprocedure
+union all
+select 'the browser can call all three',
+       (has_function_privilege('anon', 'public.leave_room(uuid, text)', 'execute')
+        and has_function_privilege('anon', 'public.play_again(uuid, text)', 'execute')
+        and has_function_privilege('anon', 'public.spy_guess(uuid, text, text)', 'execute'))::text
+union all
+select 'one cleanup job, and it skips rooms with someone there',
+       (count(*) = 1 and bool_and(command like '%player_presence%'))::text
+  from cron.job where jobname = 'cleanup-stale-rooms'
+union all
+select 'rooms with players but no host', count(*)::text from public.rooms r
+ where exists (select 1 from public.players p where p.room_code = r.room_code)
+   and not exists (select 1 from public.players p where p.room_code = r.room_code and p.is_host)
+union all
+select 'letters or numbers: ½, Ⓐ, Ⅷ',
+       concat_ws(', ', '½' ~ '[[:alnum:]]', 'Ⓐ' ~ '[[:alnum:]]', 'Ⅷ' ~ '[[:alnum:]]');
+```
+
+Expected: `true` on the first five rows, `0` rooms without a host, and `f, f, f` on the last
+(what `placeless-dev` gave on 2026-12-23).
+The last row checks that the name forms and this database agree on what a letter is (BUG-26).
+A different answer there breaks nothing: a rare name gets the server's message instead of the
+form's.
 
 ## Security model (important)
 

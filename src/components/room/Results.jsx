@@ -1,8 +1,9 @@
 import { useEffect, useId, useState } from 'react';
 import { RoomFrame } from './RoomFrame';
-import { INK, STUB_BUTTON } from './stubButtons';
+import { DISABLED, INK, INK_OUTLINE, STUB_BUTTON } from './stubButtons';
 
-// The server needs 3 players to start a round; nobody can join mid-game.
+// The server needs 3 players who aren't away to start a round (next_round, 0008); nobody
+// can join mid-game.
 const MIN_PLAYERS = 3;
 // The reveal (DESIGN.md → "Signature: the verdict ticket"): the votes print one at a
 // time, 400ms apart, and all of them within 4 seconds in a big room; then the verdict.
@@ -165,15 +166,24 @@ function TotalRow({ name, count, className = '' }) {
 
 // What comes next, on the stub under the vote: the host's ink button, or who everyone
 // waits for. It sits after the votes so nobody moves on before reading them.
-function NextStep({ game, host, gameOver, tooFew }) {
-  const { me, nextRound, playAgain } = game;
+function NextStep({ game, host, gameOver }) {
+  const { players, me, nextRound, playAgain } = game;
   const [starting, setStarting] = useState(false);
+  const reasonId = useId();
+  const here = players.filter((player) => !player.is_away).length;
+  const away = players.length - here;
+  // With too few seats taken, this game is over. With enough taken but too few players
+  // here, it can go on once someone is back, so Next round waits for them.
+  const tooFew = !gameOver && players.length < MIN_PLAYERS;
+  const waiting = !gameOver && !tooFew && here < MIN_PLAYERS;
   const newGame = gameOver || tooFew;
 
-  const start = async () => {
+  const start = async (action) => {
+    if (starting) return;
     setStarting(true);
-    if (!(await (newGame ? playAgain() : nextRound()))) setStarting(false);
+    if (!(await action())) setStarting(false);
   };
+  const wide = 'w-full px-7 min-[760px]:w-auto min-[760px]:min-w-[240px]';
 
   return (
     <div className="mt-8 border-t-3 border-dotted border-ink pt-5 min-[760px]:mt-9">
@@ -183,17 +193,39 @@ function NextStep({ game, host, gameOver, tooFew }) {
         </p>
       )}
       {me?.is_host ? (
-        <button
-          type="button"
-          aria-disabled={starting}
-          onClick={starting ? undefined : start}
-          className={`${STUB_BUTTON} ${INK} w-full px-7 min-[760px]:w-auto min-[760px]:min-w-[240px]`}
-        >
-          {newGame ? 'New game' : 'Next round'}
-        </button>
+        // Next round keeps its place while it waits, and New game goes after it: someone
+        // going away can't put New game, which clears the points, under a finger that was
+        // reaching for Next round.
+        <div className="flex flex-col gap-2.5 min-[760px]:flex-row">
+          <button
+            type="button"
+            aria-disabled={starting || waiting}
+            aria-describedby={waiting ? reasonId : undefined}
+            onClick={waiting ? undefined : () => start(newGame ? playAgain : nextRound)}
+            className={`${STUB_BUTTON} ${waiting ? DISABLED : INK} ${wide}`}
+          >
+            {newGame ? 'New game' : 'Next round'}
+          </button>
+          {waiting && (
+            <button
+              type="button"
+              aria-disabled={starting}
+              onClick={() => start(playAgain)}
+              className={`${STUB_BUTTON} ${INK_OUTLINE} ${wide}`}
+            >
+              New game
+            </button>
+          )}
+        </div>
       ) : (
         <p role="status" className="text-body font-bold">
           Waiting for {host ? host.username : 'the host'} to start {newGame ? 'a new game' : 'the next round'}
+        </p>
+      )}
+      {waiting && (
+        <p id={reasonId} className="mt-2.5 max-w-[52ch] text-small font-bold text-ink-on-stock">
+          The next round needs {MIN_PLAYERS} players: {here} here, {away} away.
+          {me?.is_host && ' A new game clears the points and lets others join.'}
         </p>
       )}
     </div>
@@ -230,7 +262,6 @@ function VerdictTicket({ game, results }) {
 
   const host = players.find((player) => player.is_host);
   const gameOver = room.current_round >= room.round_count;
-  const tooFew = !gameOver && players.length < MIN_PLAYERS;
   const verdictClass = printClass(verdictPrinted);
   const counting = votes.length > 0 && !verdictPrinted;
   const spyStock = verdictPrinted && results.winner === 'spy';
@@ -361,7 +392,7 @@ function VerdictTicket({ game, results }) {
             </>
           )}
           <div className={afterVerdictClass}>
-            <NextStep game={game} host={host} gameOver={gameOver} tooFew={tooFew} />
+            <NextStep game={game} host={host} gameOver={gameOver} />
           </div>
           {/* The room and round are in the room bar above, so the foot carries only whose
               ticket this is. */}
